@@ -1,4 +1,5 @@
 import { SymbolView } from "expo-symbols";
+import type { TFunction } from "i18next";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text } from "react-native";
@@ -73,7 +74,7 @@ export function StatusSection() {
 
 function formatElapsed(
   seconds: number | null,
-  t: (key: string, options?: Record<string, number>) => string,
+  t: TFunction<"translation", "preferences.sections.status">,
 ) {
   if (seconds === null) {
     return "—";

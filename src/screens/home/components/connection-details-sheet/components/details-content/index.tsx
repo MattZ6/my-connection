@@ -117,7 +117,9 @@ function Value({ value }: { value: DetailValue }) {
       return <Text style={styles.value}>{value.text}</Text>;
 
     case "translated":
-      return <Text style={styles.value}>{t(value.key, value.params)}</Text>;
+      return (
+        <Text style={styles.value}>{t(value.key, value.params ?? {})}</Text>
+      );
 
     case "hidden":
       return (

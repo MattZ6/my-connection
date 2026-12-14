@@ -82,7 +82,7 @@ export function HintCard({ hint, onDismiss }: Props) {
         <View style={styles.texts}>
           <Text style={styles.title}>{t(`${hint.id}.title`)}</Text>
           <Text style={styles.message}>
-            {t(`${hint.id}.message`, hint.params)}
+            {t(`${hint.id}.message`, hint.params ?? {})}
           </Text>
         </View>
 
