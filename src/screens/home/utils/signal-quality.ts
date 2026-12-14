@@ -1,9 +1,5 @@
 export type SignalQualityKey =
-  | "no_signal"
-  | "weak"
-  | "fair"
-  | "good"
-  | "excellent";
+  "no_signal" | "weak" | "fair" | "good" | "excellent";
 
 export type SignalTone = "neutral" | "danger" | "caution" | "success";
 

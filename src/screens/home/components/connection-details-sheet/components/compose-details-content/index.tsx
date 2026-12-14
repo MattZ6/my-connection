@@ -358,7 +358,7 @@ function Value({ value }: { value: DetailValue }) {
       return text(value.text);
 
     case "translated":
-      return text(t(value.key, value.params));
+      return text(t(value.key, value.params ?? {}));
 
     case "hidden":
       return withIcon(
