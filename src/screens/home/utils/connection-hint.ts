@@ -24,9 +24,7 @@ export type HintId =
   | "vpn";
 
 export type HintAction =
-  | "open_network_settings"
-  | "choose_network"
-  | "turn_on_wifi";
+  "open_network_settings" | "choose_network" | "turn_on_wifi";
 
 export type ConnectionHint = {
   id: HintId;
