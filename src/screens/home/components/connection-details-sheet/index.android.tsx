@@ -1,14 +1,10 @@
 import {
-  Column,
   Host,
+  LazyColumn,
   ModalBottomSheet,
   type ModalBottomSheetRef,
 } from "@expo/ui/jetpack-compose";
-import {
-  fillMaxWidth,
-  padding,
-  verticalScroll,
-} from "@expo/ui/jetpack-compose/modifiers";
+import { fillMaxWidth } from "@expo/ui/jetpack-compose/modifiers";
 import { useRef } from "react";
 import { StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -42,39 +38,29 @@ export function ConnectionDetailsSheet({
   }
 
   const handleAllowAccess = async () => {
-    // Close this sheet first so the permission sheet does not stack on top.
     await sheetRef.current?.hide();
     onClose();
     onAllowAccess();
   };
 
   return (
-    // The sheet opens in its own window, so the Host itself must not take any
-    // space in the screen layout (otherwise it paints an empty block there).
     <Host colorScheme={resolvedTheme} style={styles.host}>
       <ModalBottomSheet
         ref={sheetRef}
         onDismissRequest={onClose}
         containerColor={colors.surface.elevated}
         contentColor={colors.content.base}
+        contentWindowInsets={{ bottom: insets.bottom }}
       >
-        {/*
-          Compose content: the sheet measures it and the column scrolls. The
-          sheet draws behind the navigation bar, so the bottom inset keeps the
-          last lines above it (and counts them in the scroll range).
-        */}
-        <Column
-          modifiers={[
-            fillMaxWidth(),
-            verticalScroll(),
-            padding(16, 0, 16, insets.bottom + 1),
-          ]}
+        <LazyColumn
+          modifiers={[fillMaxWidth()]}
+          contentPadding={{ start: 16, end: 16 }}
         >
           <ComposeDetailsContent
             details={details}
             onAllowAccess={handleAllowAccess}
           />
-        </Column>
+        </LazyColumn>
       </ModalBottomSheet>
     </Host>
   );
