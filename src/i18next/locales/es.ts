@@ -540,11 +540,17 @@ export const es = {
       },
       versions: {
         meta: {
+          "v1.0.1": {
+            title: "Pulido y correcciones",
+            date: "2026-12-21",
+            description:
+              "Pequeñas correcciones, sobre todo al ver los detalles de la conexión, además de mejoras de rendimiento.",
+          },
           "v1.0.0": {
-            title: "Llegó la 1.0",
+            title: "¡Llegó la 1.0!",
             date: "2026-11-09",
             description:
-              "Mi Conexión llega a la 1.0. Gracias a todos los que probaron y enviaron comentarios en el camino.",
+              "¡Mi Conexión llega a la 1.0! Gracias a todos los que probaron y enviaron comentarios en el camino.",
           },
           "v0.12.0": {
             title: "Un icono nuevo",
@@ -686,6 +692,40 @@ export const es = {
           },
         },
         content: {
+          "v1.0.1": {
+            paragraphs: [
+              "Esta versión trae algunos ajustes de calidad de vida a los flujos que ya existen.",
+              "La hoja con los detalles de la conexión ahora responde a los toques y se desplaza aunque el contenido sea más alto que la pantalla, y mostrar el nombre de la red te guía por cada paso hasta que esté listo.",
+              "¡Gracias a todos por sus comentarios! Como siempre, su uso y sus comentarios mejoran la app en cada detalle.",
+            ],
+            highlights: [
+              {
+                type: "improvements",
+                title: "Mejoras",
+                items: [
+                  "Tanto la lista de licencias como la lista de versiones se desplazan con más fluidez.",
+                  'El botón "Ahora no" de la hoja del nombre de la red ahora vibra levemente al tocarlo.',
+                ],
+              },
+              {
+                type: "fixes",
+                title: "Correcciones",
+                items: [
+                  "La hoja con los detalles de la conexión vuelve a responder a los toques, como copiar la IP, el SSID y el BSSID o permitir el acceso, y a desplazarse cuando el contenido es más alto que la pantalla.",
+                  "Después de permitir el acceso a la ubicación, la hoja pasa al siguiente paso, como activar la ubicación, y se cierra sola cuando todo está listo.",
+                  "Los colores de la app ahora siguen el cambio del fondo de pantalla del dispositivo.",
+                  "El texto que indica la calidad de la señal ahora cambia de color con el tema y con el fondo de pantalla del dispositivo.",
+                ],
+              },
+              {
+                type: "infrastructure",
+                title: "Infraestructura",
+                items: [
+                  "React Native actualizado a la versión 0.89 y Expo al SDK 59.",
+                ],
+              },
+            ],
+          },
           "v1.0.0": {
             paragraphs: [
               "¡Mi Conexión llega a la 1.0! Lo que empezó como una idea simple para ver la señal de tu Wi-Fi ahora es una app completa, con un nuevo inicio, Ajustes rediseñados, la privacidad primero y un icono nuevo.",

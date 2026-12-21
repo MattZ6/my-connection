@@ -537,11 +537,17 @@ export const en = {
       },
       versions: {
         meta: {
+          "v1.0.1": {
+            title: "Polish and fixes",
+            date: "2026-12-21",
+            description:
+              "Small fixes, mostly when viewing the connection details, plus performance improvements.",
+          },
           "v1.0.0": {
-            title: "1.0 is here",
+            title: "1.0 is here!",
             date: "2026-11-09",
             description:
-              "My Connection reaches 1.0. Thank you to everyone who tested and sent feedback along the way.",
+              "My Connection reaches 1.0! Thank you to everyone who tested and sent feedback along the way.",
           },
           "v0.12.0": {
             title: "A fresh icon",
@@ -683,6 +689,38 @@ export const en = {
           },
         },
         content: {
+          "v1.0.1": {
+            paragraphs: [
+              "This version brings a few quality-of-life tweaks to the flows you already use.",
+              "The connection details sheet now responds to taps and scrolls even when its content is taller than the screen, and showing the network name guides you through each step until it is ready.",
+              "Thank you all for the feedback! As always, your use and feedback make the app better in every detail.",
+            ],
+            highlights: [
+              {
+                type: "improvements",
+                title: "Improvements",
+                items: [
+                  "Both the licenses list and the versions list scroll more smoothly.",
+                  'The "Not now" button in the network name sheet now gives a light vibration when tapped.',
+                ],
+              },
+              {
+                type: "fixes",
+                title: "Fixes",
+                items: [
+                  "The connection details sheet responds to taps again, like copying the IP, SSID and BSSID or allowing access, and scrolls when the content is taller than the screen.",
+                  "After you allow location access, the sheet moves on to the next step, like turning on location, and closes by itself once everything is ready.",
+                  "The app colors now follow a change of the device wallpaper.",
+                  "The text that shows the signal quality now changes color with the theme and the device wallpaper.",
+                ],
+              },
+              {
+                type: "infrastructure",
+                title: "Infrastructure",
+                items: ["React Native updated to 0.89 and Expo to SDK 59."],
+              },
+            ],
+          },
           "v1.0.0": {
             paragraphs: [
               "My Connection reaches 1.0! What started as a simple idea to check your Wi-Fi signal is now a complete app, with a new home, redesigned Settings, privacy first and a fresh icon.",

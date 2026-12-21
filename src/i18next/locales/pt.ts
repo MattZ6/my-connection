@@ -542,11 +542,17 @@ export const pt = {
       },
       versions: {
         meta: {
+          "v1.0.1": {
+            title: "Polimento e correções",
+            date: "2026-12-21",
+            description:
+              "Pequenas correções, principalmente nos detalhes da conexão, além de melhorias de performance.",
+          },
           "v1.0.0": {
-            title: "Chegou a 1.0",
+            title: "Chegou a 1.0!",
             date: "2026-11-09",
             description:
-              "O Minha Conexão chegou à 1.0. Obrigado a todo mundo que testou e mandou feedback pelo caminho.",
+              "O Minha Conexão chegou à 1.0! Obrigado a todo mundo que testou e mandou feedback pelo caminho.",
           },
           "v0.12.0": {
             title: "Um ícone novo",
@@ -688,6 +694,40 @@ export const pt = {
           },
         },
         content: {
+          "v1.0.1": {
+            paragraphs: [
+              "Esta versão traz alguns ajustes de qualidade de vida para os fluxos que já existem.",
+              "A janela com os detalhes da conexão agora responde aos toques e rola mesmo quando o conteúdo é maior que a tela, e mostrar o nome da rede guia você por cada passo até ficar pronto.",
+              "Obrigado a todos pelo feedback! Como sempre, o uso e o feedback de vocês melhoram o app em cada detalhe.",
+            ],
+            highlights: [
+              {
+                type: "improvements",
+                title: "Melhorias",
+                items: [
+                  "Tanto a lista de licenças quanto a lista de versões rolam de forma mais suave.",
+                  'O botão "Agora não" da janela do nome da rede agora vibra levemente ao tocar.',
+                ],
+              },
+              {
+                type: "fixes",
+                title: "Correções",
+                items: [
+                  "A janela com os detalhes da conexão voltou a responder aos toques, como copiar IP, SSID e BSSID ou permitir o acesso, e a rolar quando o conteúdo é maior que a tela.",
+                  "Depois que você permite o acesso à localização, a janela passa para o próximo passo, como ligar a localização, e fecha sozinha quando tudo está pronto.",
+                  "As cores do app agora acompanham a troca do papel de parede do dispositivo.",
+                  "O texto que indica a qualidade do sinal agora muda de cor com o tema e com o papel de parede do dispositivo.",
+                ],
+              },
+              {
+                type: "infrastructure",
+                title: "Infraestrutura",
+                items: [
+                  "React Native atualizado para a versão 0.89 e Expo para o SDK 59.",
+                ],
+              },
+            ],
+          },
           "v1.0.0": {
             paragraphs: [
               "O Minha Conexão chegou à 1.0! O que começou como uma ideia simples para ver o sinal do seu Wi-Fi agora é um app completo, com uma nova Início, Configurações redesenhadas, privacidade em primeiro lugar e um ícone novo.",
