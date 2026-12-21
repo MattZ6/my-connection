@@ -14,10 +14,7 @@ export const es = {
 
     quick_actions: {
       details: "Detalles",
-      network_updates: {
-        short: "Actualizaciones",
-        long: "Actualizaciones de red",
-      },
+      network_updates: "Actualizaciones",
       whats_new: "Novedades",
       feedback: {
         title: "Comentarios",
