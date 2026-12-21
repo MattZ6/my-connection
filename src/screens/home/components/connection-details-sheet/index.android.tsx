@@ -1,17 +1,12 @@
 import {
-  Column,
   Host,
+  LazyColumn,
   ModalBottomSheet,
   type ModalBottomSheetRef,
 } from "@expo/ui/jetpack-compose";
-import {
-  fillMaxWidth,
-  padding,
-  verticalScroll,
-} from "@expo/ui/jetpack-compose/modifiers";
+import { fillMaxWidth } from "@expo/ui/jetpack-compose/modifiers";
 import { useRef } from "react";
 import { StyleSheet } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/hooks/use-theme";
 
@@ -35,7 +30,6 @@ export function ConnectionDetailsSheet({
 }: Props) {
   const sheetRef = useRef<ModalBottomSheetRef>(null);
   const { resolvedTheme, colors } = useTheme();
-  const insets = useSafeAreaInsets();
 
   if (!isOpen || !details) {
     return null;
@@ -52,34 +46,28 @@ export function ConnectionDetailsSheet({
     // The sheet opens in its own window, so the Host itself must not take any
     // space in the screen layout (otherwise it paints an empty block there).
     <Host colorScheme={resolvedTheme} style={styles.host}>
-      {/*
-        No half-open state: once the sheet expanded from it, taps stopped
-        reaching the rows and the button until it was opened again.
-      */}
       <ModalBottomSheet
         ref={sheetRef}
-        skipPartiallyExpanded
         onDismissRequest={onClose}
         containerColor={colors.surface.elevated}
         contentColor={colors.content.base}
       >
         {/*
-          Compose content: the sheet measures it and the column scrolls. The
-          sheet draws behind the navigation bar, so the bottom inset keeps the
-          last lines above it (and counts them in the scroll range).
+          The sheet already keeps its content clear of the navigation bar
+          (`BottomSheetDefaults.modalWindowInsets`), so only the sides get
+          padding here. Adding the bottom inset again made tall content (with
+          the location note) reach the sheet's max height, and taps stopped
+          working once the sheet expanded.
         */}
-        <Column
-          modifiers={[
-            fillMaxWidth(),
-            verticalScroll(),
-            padding(16, 0, 16, insets.bottom + 1),
-          ]}
+        <LazyColumn
+          modifiers={[fillMaxWidth()]}
+          contentPadding={{ start: 16, end: 16 }}
         >
           <ComposeDetailsContent
             details={details}
             onAllowAccess={handleAllowAccess}
           />
-        </Column>
+        </LazyColumn>
       </ModalBottomSheet>
     </Host>
   );
