@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/react-native";
 import * as ExpoApplication from "expo-application";
 import * as ExpoDevice from "expo-device";
 import * as QuickActions from "expo-quick-actions";
@@ -44,8 +45,9 @@ export function useQuickActions({ onOpenDetails }: Options) {
         title: t("feedback.title"),
         icon: "quick_action_feedback",
       },
-    ]).catch(() => {
-      // Launchers without shortcuts: nothing to set.
+    ]).catch((error) => {
+      // Only reaches Sentry when crash reports are on (no-op otherwise).
+      Sentry.captureException(error);
     });
     // `t` changes with the language, so the titles follow it.
   }, [t]);
