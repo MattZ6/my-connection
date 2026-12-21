@@ -19,6 +19,7 @@ import { type AndroidSymbol, SymbolView } from "expo-symbols";
 import type { Ref } from "react";
 import { StyleSheet, View } from "react-native";
 
+import { useHaptics } from "@/hooks/use-haptics";
 import { useTheme } from "@/hooks/use-theme";
 
 type Props = {
@@ -47,10 +48,17 @@ export function LocationBottomSheet({
   footnote,
 }: Props) {
   const { colors, fontSizes, fontFamily, radii } = useTheme();
+  const { performTapFeedback } = useHaptics();
 
   if (!isOpen) {
     return null;
   }
+
+  // Only the button gives feedback; a swipe or a tap outside closes silently.
+  const handleDismiss = () => {
+    performTapFeedback();
+    onCloseRequest();
+  };
 
   return (
     <ModalBottomSheet
@@ -153,7 +161,7 @@ export function LocationBottomSheet({
                 modifiers={[fillMaxWidth()]}
                 contentPadding={{ bottom: 16, top: 16 }}
                 colors={{ contentColor: colors.content.base }}
-                onClick={onCloseRequest}
+                onClick={handleDismiss}
               >
                 <Text
                   style={{
