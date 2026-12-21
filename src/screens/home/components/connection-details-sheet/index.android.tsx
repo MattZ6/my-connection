@@ -1,10 +1,14 @@
 import {
+  Column,
   Host,
-  LazyColumn,
   ModalBottomSheet,
   type ModalBottomSheetRef,
 } from "@expo/ui/jetpack-compose";
-import { fillMaxWidth } from "@expo/ui/jetpack-compose/modifiers";
+import {
+  fillMaxWidth,
+  padding,
+  verticalScroll,
+} from "@expo/ui/jetpack-compose/modifiers";
 import { useRef } from "react";
 import { StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -48,27 +52,34 @@ export function ConnectionDetailsSheet({
     // The sheet opens in its own window, so the Host itself must not take any
     // space in the screen layout (otherwise it paints an empty block there).
     <Host colorScheme={resolvedTheme} style={styles.host}>
+      {/*
+        No half-open state: once the sheet expanded from it, taps stopped
+        reaching the rows and the button until it was opened again.
+      */}
       <ModalBottomSheet
         ref={sheetRef}
+        skipPartiallyExpanded
         onDismissRequest={onClose}
         containerColor={colors.surface.elevated}
         contentColor={colors.content.base}
       >
         {/*
-          A lazy list, the scroll container Material 3 pairs with a
-          ModalBottomSheet (a `verticalScroll` column lost taps once the sheet
-          expanded). The sheet draws behind the navigation bar, so the bottom
-          inset keeps the last lines above it and in the scroll range.
+          Compose content: the sheet measures it and the column scrolls. The
+          sheet draws behind the navigation bar, so the bottom inset keeps the
+          last lines above it (and counts them in the scroll range).
         */}
-        <LazyColumn
-          modifiers={[fillMaxWidth()]}
-          contentPadding={{ start: 16, end: 16, bottom: insets.bottom }}
+        <Column
+          modifiers={[
+            fillMaxWidth(),
+            verticalScroll(),
+            padding(16, 0, 16, insets.bottom + 1),
+          ]}
         >
           <ComposeDetailsContent
             details={details}
             onAllowAccess={handleAllowAccess}
           />
-        </LazyColumn>
+        </Column>
       </ModalBottomSheet>
     </Host>
   );
