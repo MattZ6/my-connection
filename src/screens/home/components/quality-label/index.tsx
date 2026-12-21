@@ -45,6 +45,18 @@ export function QualityLabel({ label, level, color }: Props) {
 
   useEffect(() => {
     if (label === slots.next.label) {
+      // Same text, new color (theme or dynamic colors changed): repaint the
+      // visible text without animating. An outgoing text keeps its own color.
+      if (color !== slots.next.color) {
+        setSlots((state) => ({
+          current:
+            state.current.label === state.next.label
+              ? { ...state.current, color }
+              : state.current,
+          next: { ...state.next, color },
+        }));
+      }
+
       return;
     }
 
@@ -73,6 +85,7 @@ export function QualityLabel({ label, level, color }: Props) {
     color,
     slots.current.level,
     slots.next.label,
+    slots.next.color,
     direction,
     progress,
   ]);
