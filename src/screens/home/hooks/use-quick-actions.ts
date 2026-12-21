@@ -50,10 +50,8 @@ export function useQuickActions({ onOpenDetails }: Options) {
         icon: "quick_action_feedback",
       },
     ]).catch((error) => {
-      // Only reaches Sentry when crash reports are on (no-op otherwise).
       Sentry.captureException(error);
     });
-    // `t` changes with the language, so the titles follow it.
   }, [t]);
 
   const handleAction = (action: QuickActions.Action) => {
