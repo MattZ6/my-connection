@@ -12,6 +12,15 @@ export const en = {
       },
     },
 
+    quick_actions: {
+      details: "Connection details",
+      update_frequency: "Update frequency",
+      whats_new: "What's new",
+      feedback: {
+        title: "Send feedback",
+        subject: "My Connection feedback",
+      },
+    },
     tabs: {
       home: { title: "Home" },
       settings: { title: "Settings" },

@@ -55,6 +55,7 @@
     "expo-linking": "59.0.1",
     "expo-localization": "59.0.0",
     "expo-location": "59.0.3",
+    "expo-quick-actions": "6.0.2",
     "expo-router": "59.0.5",
     "expo-splash-screen": "59.0.3",
     "expo-status-bar": "59.0.0",

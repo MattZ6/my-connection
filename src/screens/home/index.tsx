@@ -18,6 +18,7 @@ import { NetworkNameSheet } from "./components/network-name-sheet";
 import { ToolbarActions } from "./components/toolbar-actions";
 import { useConnectionHint } from "./hooks/use-connection-hint";
 import { useNetworkNameRequest } from "./hooks/use-network-name-request";
+import { useQuickActions } from "./hooks/use-quick-actions";
 import { getStyles } from "./styles";
 import { getConnectionDetails } from "./utils/connection-details";
 
@@ -29,6 +30,8 @@ export function HomeScreen() {
   const { hint, dismiss } = useConnectionHint(netInfo);
   const networkName = useNetworkNameRequest();
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+
+  useQuickActions({ onOpenDetails: () => setIsDetailsOpen(true) });
 
   const details = useMemo(() => getConnectionDetails(netInfo), [netInfo]);
 

@@ -260,6 +260,19 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     ["expo-dev-client", { launchMode: "launcher" }],
     [
+      "./plugins/with-quick-action-icons.js",
+      {
+        icons: {
+          quick_action_details: "info",
+          quick_action_update_frequency: "update",
+          quick_action_whats_new: "campaign",
+          quick_action_feedback: "mail",
+        },
+        backgroundColor: "#F0F0F3",
+        glyphColor: "#1C2024",
+      },
+    ],
+    [
       "@sentry/react-native/expo",
       {
         url: "https://sentry.io/",
