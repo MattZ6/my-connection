@@ -9,6 +9,11 @@ type Variant = "development" | "preview" | "production";
 const variantConfig = {
   development: {
     package: `${basePackageName}.dev`,
+    // Quick action icons: Radix blue 3 (background) and 11 (glyph), light and dark.
+    quickActionColors: {
+      light: { background: "#E6F4FE", glyph: "#0D74CE" },
+      dark: { background: "#0D2847", glyph: "#70B8FF" },
+    },
     primaryColor: "#1458E8",
     splash: {
       android: {
@@ -61,6 +66,11 @@ const variantConfig = {
   },
   preview: {
     package: `${basePackageName}.preview`,
+    // Quick action icons: Radix gray 3 (background) and 11 (glyph), light and dark.
+    quickActionColors: {
+      light: { background: "#F0F0F3", glyph: "#60646C" },
+      dark: { background: "#212225", glyph: "#B0B4BA" },
+    },
     primaryColor: "#B0B4BA",
     splash: {
       android: {
@@ -113,6 +123,11 @@ const variantConfig = {
   },
   production: {
     package: basePackageName,
+    // Quick action icons: Radix green 3 (background) and 11 (glyph), light and dark.
+    quickActionColors: {
+      light: { background: "#E6F6EB", glyph: "#218358" },
+      dark: { background: "#132D21", glyph: "#3DD68C" },
+    },
     primaryColor: "#FCFCFD",
     splash: {
       android: {
@@ -268,11 +283,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
           quick_action_whats_new: "release_alert",
           quick_action_feedback: "mail",
         },
-        // Radix green 3 (background) and 11 (glyph), light and dark.
-        colors: {
-          light: { background: "#E6F6EB", glyph: "#218358" },
-          dark: { background: "#132D21", glyph: "#3DD68C" },
-        },
+        colors: variant.quickActionColors,
       },
     ],
     [

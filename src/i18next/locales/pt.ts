@@ -13,12 +13,11 @@ export const pt = {
     },
 
     quick_actions: {
-      details: { short: "Detalhes", long: "Ver detalhes" },
-      network_updates: { short: "Atualizações", long: "Atualizações de rede" },
-      whats_new: { short: "Novidades", long: "Novidades" },
+      details: "Detalhes",
+      network_updates: "Atualizações",
+      whats_new: "Novidades",
       feedback: {
-        short: "Feedback",
-        long: "Enviar feedback",
+        title: "Feedback",
         subject: "Feedback do Minha Conexão",
       },
     },

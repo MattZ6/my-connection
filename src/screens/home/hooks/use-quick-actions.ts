@@ -28,31 +28,25 @@ export function useQuickActions({ onOpenDetails }: Options) {
   });
 
   useEffect(() => {
-    // `title` is the short label and `subtitle` the long one: the launcher
-    // shows the long label when it fits (see patches/expo-quick-actions).
     QuickActions.setItems([
       {
         id: "details",
-        title: t("details.short"),
-        subtitle: t("details.long"),
+        title: t("details"),
         icon: "quick_action_details",
       },
       {
         id: "network_updates",
-        title: t("network_updates.short"),
-        subtitle: t("network_updates.long"),
+        title: t("network_updates"),
         icon: "quick_action_network_updates",
       },
       {
         id: "whats_new",
-        title: t("whats_new.short"),
-        subtitle: t("whats_new.long"),
+        title: t("whats_new"),
         icon: "quick_action_whats_new",
       },
       {
         id: "feedback",
-        title: t("feedback.short"),
-        subtitle: t("feedback.long"),
+        title: t("feedback.title"),
         icon: "quick_action_feedback",
       },
     ]).catch((error) => {
