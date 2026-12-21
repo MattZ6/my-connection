@@ -1,14 +1,10 @@
 import {
-  Column,
   Host,
+  LazyColumn,
   ModalBottomSheet,
   type ModalBottomSheetRef,
 } from "@expo/ui/jetpack-compose";
-import {
-  fillMaxWidth,
-  padding,
-  verticalScroll,
-} from "@expo/ui/jetpack-compose/modifiers";
+import { fillMaxWidth } from "@expo/ui/jetpack-compose/modifiers";
 import { useRef } from "react";
 import { StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -59,22 +55,20 @@ export function ConnectionDetailsSheet({
         contentColor={colors.content.base}
       >
         {/*
-          Compose content: the sheet measures it and the column scrolls. The
-          sheet draws behind the navigation bar, so the bottom inset keeps the
-          last lines above it (and counts them in the scroll range).
+          A lazy list, the scroll container Material 3 pairs with a
+          ModalBottomSheet (a `verticalScroll` column lost taps once the sheet
+          expanded). The sheet draws behind the navigation bar, so the bottom
+          inset keeps the last lines above it and in the scroll range.
         */}
-        <Column
-          modifiers={[
-            fillMaxWidth(),
-            verticalScroll(),
-            padding(16, 0, 16, insets.bottom + 1),
-          ]}
+        <LazyColumn
+          modifiers={[fillMaxWidth()]}
+          contentPadding={{ start: 16, end: 16, bottom: insets.bottom }}
         >
           <ComposeDetailsContent
             details={details}
             onAllowAccess={handleAllowAccess}
           />
-        </Column>
+        </LazyColumn>
       </ModalBottomSheet>
     </Host>
   );
