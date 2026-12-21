@@ -1,6 +1,6 @@
 import { NetInfoStateType } from "@react-native-community/netinfo";
 import { Stack } from "expo-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -30,8 +30,7 @@ export function HomeScreen() {
   const { hint, dismiss } = useConnectionHint(netInfo);
   const networkName = useNetworkNameRequest();
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
-
-  useQuickActions({ onOpenDetails: () => setIsDetailsOpen(true) });
+  const [isDetailsPending, setIsDetailsPending] = useState(false);
 
   const details = useMemo(() => getConnectionDetails(netInfo), [netInfo]);
 
@@ -40,6 +39,34 @@ export function HomeScreen() {
     !!details &&
     netInfo?.type !== NetInfoStateType.none &&
     netInfo?.type !== NetInfoStateType.unknown;
+
+  // The "Details" quick action only opens the sheet when there is something
+  // to show. On a cold start the first network read may not be in yet, so the
+  // request waits for it.
+  useQuickActions({
+    onOpenDetails: () => {
+      if (!netInfo) {
+        setIsDetailsPending(true);
+        return;
+      }
+
+      if (hasDetails) {
+        setIsDetailsOpen(true);
+      }
+    },
+  });
+
+  useEffect(() => {
+    if (!isDetailsPending || !netInfo) {
+      return;
+    }
+
+    setIsDetailsPending(false);
+
+    if (hasDetails) {
+      setIsDetailsOpen(true);
+    }
+  }, [isDetailsPending, netInfo, hasDetails]);
 
   return (
     <>
