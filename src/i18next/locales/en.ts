@@ -541,7 +541,7 @@ export const en = {
             title: "Polish and fixes",
             date: "2026-12-21",
             description:
-              "A maintenance update that fixes View details, the network name steps and colors, on an updated foundation.",
+              "Small fixes, mostly when viewing the connection details, plus performance improvements.",
           },
           "v1.0.0": {
             title: "1.0 is here",
@@ -691,32 +691,33 @@ export const en = {
         content: {
           "v1.0.1": {
             paragraphs: [
-              "A maintenance release that smooths out a few rough edges found after 1.0 and updates the foundation of the app.",
-              "View details now responds to taps and scrolls even when its content is taller than the screen, and showing the network name guides you through each step until it is ready.",
+              "This version brings a few quality-of-life tweaks to the flows you already use.",
+              "The connection details sheet now responds to taps and scrolls even when its content is taller than the screen, and showing the network name guides you through each step until it is ready.",
+              "Thank you all for the feedback! As always, your use and feedback make the app better in every detail.",
             ],
             highlights: [
               {
                 type: "improvements",
                 title: "Improvements",
                 items: [
-                  "The Not now button in the network name sheet now gives haptic feedback.",
-                  "Licenses and Changelog scroll more smoothly.",
+                  "Both the licenses list and the versions list scroll more smoothly.",
+                  'The "Not now" button in the network name sheet now gives a light vibration when tapped.',
                 ],
               },
               {
                 type: "fixes",
                 title: "Fixes",
                 items: [
-                  "Taps and scrolling in View details keep working after the sheet expands, even when the content is taller than the screen.",
-                  "After you allow location access, the network name sheet moves on to the next step, like turning on location, and closes by itself once everything is ready.",
-                  "The signal quality label now changes color with the theme and with Dynamic Colors.",
-                  "Dynamic Colors now update right after you change the wallpaper.",
+                  "The connection details sheet responds to taps again, like copying the IP, SSID and BSSID or allowing access, and scrolls when the content is taller than the screen.",
+                  "After you allow location access, the sheet moves on to the next step, like turning on location, and closes by itself once everything is ready.",
+                  "The app colors now follow a change of the device wallpaper.",
+                  "The text that shows the signal quality now changes color with the theme and the device wallpaper.",
                 ],
               },
               {
                 type: "infrastructure",
                 title: "Infrastructure",
-                items: ["Updated to Expo SDK 59 and React Native 0.89."],
+                items: ["React Native updated to 0.89 and Expo to SDK 59."],
               },
             ],
           },

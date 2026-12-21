@@ -541,10 +541,10 @@ export const es = {
       versions: {
         meta: {
           "v1.0.1": {
-            title: "Ajustes y correcciones",
+            title: "Pulido y correcciones",
             date: "2026-12-21",
             description:
-              "Una actualización de mantenimiento que corrige Ver detalles, los pasos para mostrar el nombre de la red y los colores, sobre una base actualizada.",
+              "Pequeñas correcciones, sobre todo al ver los detalles de la conexión, además de mejoras de rendimiento.",
           },
           "v1.0.0": {
             title: "Llegó la 1.0",
@@ -694,32 +694,35 @@ export const es = {
         content: {
           "v1.0.1": {
             paragraphs: [
-              "Una versión de mantenimiento que pule algunos detalles encontrados después de la 1.0 y actualiza la base de la app.",
-              "Ver detalles ahora responde a los toques y se desplaza aunque el contenido sea más alto que la pantalla, y mostrar el nombre de la red te guía por cada paso hasta que esté listo.",
+              "Esta versión trae algunos ajustes de calidad de vida a los flujos que ya existen.",
+              "La hoja con los detalles de la conexión ahora responde a los toques y se desplaza aunque el contenido sea más alto que la pantalla, y mostrar el nombre de la red te guía por cada paso hasta que esté listo.",
+              "¡Gracias a todos por sus comentarios! Como siempre, su uso y sus comentarios mejoran la app en cada detalle.",
             ],
             highlights: [
               {
                 type: "improvements",
                 title: "Mejoras",
                 items: [
-                  "El botón Ahora no de la hoja del nombre de la red ahora vibra al tocarlo.",
-                  "Licencias y Changelog se desplazan con más fluidez.",
+                  "Tanto la lista de licencias como la lista de versiones se desplazan con más fluidez.",
+                  'El botón "Ahora no" de la hoja del nombre de la red ahora vibra levemente al tocarlo.',
                 ],
               },
               {
                 type: "fixes",
                 title: "Correcciones",
                 items: [
-                  "Los toques y el desplazamiento en Ver detalles siguen funcionando después de que la hoja se expande, aunque el contenido sea más alto que la pantalla.",
-                  "Después de permitir el acceso a la ubicación, la hoja del nombre de la red pasa al siguiente paso, como activar la ubicación, y se cierra sola cuando todo está listo.",
-                  "La etiqueta de calidad de la señal ahora cambia de color con el tema y con Dynamic Colors.",
-                  "Dynamic Colors ahora se actualiza justo después de cambiar el fondo de pantalla.",
+                  "La hoja con los detalles de la conexión vuelve a responder a los toques, como copiar la IP, el SSID y el BSSID o permitir el acceso, y a desplazarse cuando el contenido es más alto que la pantalla.",
+                  "Después de permitir el acceso a la ubicación, la hoja pasa al siguiente paso, como activar la ubicación, y se cierra sola cuando todo está listo.",
+                  "Los colores de la app ahora siguen el cambio del fondo de pantalla del dispositivo.",
+                  "El texto que indica la calidad de la señal ahora cambia de color con el tema y con el fondo de pantalla del dispositivo.",
                 ],
               },
               {
                 type: "infrastructure",
                 title: "Infraestructura",
-                items: ["Actualizado a Expo SDK 59 y React Native 0.89."],
+                items: [
+                  "React Native actualizado a la versión 0.89 y Expo al SDK 59.",
+                ],
               },
             ],
           },
