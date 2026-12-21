@@ -116,6 +116,7 @@ export function LicensesScreen() {
         fadingEdgeLength={32}
         style={styles.container}
         contentContainerStyle={styles.scrollContainer}
+        recycleItems
       />
     </>
   );

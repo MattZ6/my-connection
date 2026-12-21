@@ -128,6 +128,7 @@ export function ChangelogScreen() {
         fadingEdgeLength={32}
         style={styles.container}
         contentContainerStyle={styles.scrollContainer}
+        recycleItems
       />
     </>
   );
