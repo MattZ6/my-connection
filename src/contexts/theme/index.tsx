@@ -6,11 +6,12 @@ import {
   useMemo,
   useState,
 } from "react";
-import { Platform, useColorScheme } from "react-native";
+import { AppState, Platform, useColorScheme } from "react-native";
 import { SettingsRepository } from "@/repositories/settings";
 
 import { darkTheme } from "@/theme/dark";
 import { lightTheme } from "@/theme/light";
+import { generateSystemColors } from "@/theme/semantic/colors";
 import { generateSystemTheme } from "@/theme/system";
 
 import type { ThemeContextTypes, ThemeProviderTypes } from "./types";
@@ -44,6 +45,44 @@ export function ThemeProvider({ children }: ThemeProviderTypes.Props) {
       return storedTheme ?? "system";
     });
 
+  /**
+   * Dynamic colors are resolved once, when the theme is generated. Changing the
+   * wallpaper doesn't change any of the values above, so we bump this revision
+   * when the app comes back to the foreground with a different palette.
+   */
+  const [dynamicColorsRevision, setDynamicColorsRevision] = useState(0);
+
+  const isFollowingDynamicColors =
+    appColorScheme === "system" && isUsingAndroidDynamicColors;
+
+  useEffect(() => {
+    if (!isFollowingDynamicColors) {
+      return;
+    }
+
+    const getPaletteSignature = () =>
+      JSON.stringify(generateSystemColors({ useDynamicColors: true }));
+
+    let lastPaletteSignature = getPaletteSignature();
+
+    const subscription = AppState.addEventListener("change", (nextState) => {
+      if (nextState !== "active") {
+        return;
+      }
+
+      const paletteSignature = getPaletteSignature();
+
+      if (paletteSignature === lastPaletteSignature) {
+        return;
+      }
+
+      lastPaletteSignature = paletteSignature;
+      setDynamicColorsRevision((previousValue) => previousValue + 1);
+    });
+
+    return () => subscription.remove();
+  }, [isFollowingDynamicColors]);
+
   const resolvedMode = useMemo(() => {
     if (appColorScheme === "system") {
       if (deviceColorScheme !== "dark" && deviceColorScheme !== "light") {
@@ -56,6 +95,7 @@ export function ThemeProvider({ children }: ThemeProviderTypes.Props) {
     return appColorScheme;
   }, [appColorScheme, deviceColorScheme]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: dynamicColorsRevision forces the dynamic palette to be read again after a wallpaper change
   const themeConfig = useMemo(() => {
     if (appColorScheme === "system") {
       if (isUsingAndroidDynamicColors) {
@@ -74,7 +114,12 @@ export function ThemeProvider({ children }: ThemeProviderTypes.Props) {
     }
 
     return darkTheme;
-  }, [appColorScheme, deviceColorScheme, isUsingAndroidDynamicColors]);
+  }, [
+    appColorScheme,
+    deviceColorScheme,
+    isUsingAndroidDynamicColors,
+    dynamicColorsRevision,
+  ]);
 
   const changeTheme = useCallback((input: ThemeContextTypes.ThemeOption) => {
     setAppColorScheme(input);
