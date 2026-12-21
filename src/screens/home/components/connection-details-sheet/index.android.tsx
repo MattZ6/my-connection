@@ -7,6 +7,7 @@ import {
 import { fillMaxWidth } from "@expo/ui/jetpack-compose/modifiers";
 import { useRef } from "react";
 import { StyleSheet } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/hooks/use-theme";
 
@@ -30,6 +31,7 @@ export function ConnectionDetailsSheet({
 }: Props) {
   const sheetRef = useRef<ModalBottomSheetRef>(null);
   const { resolvedTheme, colors } = useTheme();
+  const insets = useSafeAreaInsets();
 
   if (!isOpen || !details) {
     return null;
@@ -51,14 +53,14 @@ export function ConnectionDetailsSheet({
         onDismissRequest={onClose}
         containerColor={colors.surface.elevated}
         contentColor={colors.content.base}
+        // Fixed insets instead of the default `modalWindowInsets`. Material 3
+        // shrinks the default top inset as the sheet nears the status bar. With
+        // tall content that changes the sheet height while it expands, and the
+        // sheet stopped taking taps and scrolls once expanded. Fixed values keep
+        // the height stable; the bottom one keeps the content above the
+        // navigation bar.
+        contentWindowInsets={{ bottom: insets.bottom }}
       >
-        {/*
-          The sheet already keeps its content clear of the navigation bar
-          (`BottomSheetDefaults.modalWindowInsets`), so only the sides get
-          padding here. Adding the bottom inset again made tall content (with
-          the location note) reach the sheet's max height, and taps stopped
-          working once the sheet expanded.
-        */}
         <LazyColumn
           modifiers={[fillMaxWidth()]}
           contentPadding={{ start: 16, end: 16 }}
