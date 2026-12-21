@@ -549,10 +549,10 @@ export const pt = {
               "Pequenas correções, principalmente nos detalhes da conexão, além de melhorias de performance.",
           },
           "v1.0.0": {
-            title: "Chegou a 1.0",
+            title: "Chegou a 1.0!",
             date: "2026-11-09",
             description:
-              "O Minha Conexão chegou à 1.0. Obrigado a todo mundo que testou e mandou feedback pelo caminho.",
+              "O Minha Conexão chegou à 1.0! Obrigado a todo mundo que testou e mandou feedback pelo caminho.",
           },
           "v0.12.0": {
             title: "Um ícone novo",

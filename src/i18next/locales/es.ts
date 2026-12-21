@@ -547,10 +547,10 @@ export const es = {
               "Pequeñas correcciones, sobre todo al ver los detalles de la conexión, además de mejoras de rendimiento.",
           },
           "v1.0.0": {
-            title: "Llegó la 1.0",
+            title: "¡Llegó la 1.0!",
             date: "2026-11-09",
             description:
-              "Mi Conexión llega a la 1.0. Gracias a todos los que probaron y enviaron comentarios en el camino.",
+              "¡Mi Conexión llega a la 1.0! Gracias a todos los que probaron y enviaron comentarios en el camino.",
           },
           "v0.12.0": {
             title: "Un icono nuevo",

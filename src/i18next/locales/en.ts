@@ -544,10 +544,10 @@ export const en = {
               "Small fixes, mostly when viewing the connection details, plus performance improvements.",
           },
           "v1.0.0": {
-            title: "1.0 is here",
+            title: "1.0 is here!",
             date: "2026-11-09",
             description:
-              "My Connection reaches 1.0. Thank you to everyone who tested and sent feedback along the way.",
+              "My Connection reaches 1.0! Thank you to everyone who tested and sent feedback along the way.",
           },
           "v0.12.0": {
             title: "A fresh icon",
