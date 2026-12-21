@@ -263,13 +263,16 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       "./plugins/with-quick-action-icons.js",
       {
         icons: {
-          quick_action_details: "info",
-          quick_action_update_frequency: "update",
-          quick_action_whats_new: "campaign",
+          quick_action_details: "wifi",
+          quick_action_network_updates: "autorenew",
+          quick_action_whats_new: "release_alert",
           quick_action_feedback: "mail",
         },
-        backgroundColor: "#F0F0F3",
-        glyphColor: "#1C2024",
+        // Radix green 3 (background) and 11 (glyph), light and dark.
+        colors: {
+          light: { background: "#E6F6EB", glyph: "#218358" },
+          dark: { background: "#132D21", glyph: "#3DD68C" },
+        },
       },
     ],
     [

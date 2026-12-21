@@ -9,7 +9,7 @@ import { Linking } from "react-native";
 
 const FEEDBACK_EMAIL = "matheus@zanin.dev";
 
-type QuickActionId = "details" | "update_frequency" | "whats_new" | "feedback";
+type QuickActionId = "details" | "network_updates" | "whats_new" | "feedback";
 
 type Options = {
   /** Opens the connection details sheet on the Home screen. */
@@ -28,21 +28,31 @@ export function useQuickActions({ onOpenDetails }: Options) {
   });
 
   useEffect(() => {
+    // `title` is the short label and `subtitle` the long one: the launcher
+    // shows the long label when it fits (see patches/expo-quick-actions).
     QuickActions.setItems([
-      { id: "details", title: t("details"), icon: "quick_action_details" },
       {
-        id: "update_frequency",
-        title: t("update_frequency"),
-        icon: "quick_action_update_frequency",
+        id: "details",
+        title: t("details.short"),
+        subtitle: t("details.long"),
+        icon: "quick_action_details",
+      },
+      {
+        id: "network_updates",
+        title: t("network_updates.short"),
+        subtitle: t("network_updates.long"),
+        icon: "quick_action_network_updates",
       },
       {
         id: "whats_new",
-        title: t("whats_new"),
+        title: t("whats_new.short"),
+        subtitle: t("whats_new.long"),
         icon: "quick_action_whats_new",
       },
       {
         id: "feedback",
-        title: t("feedback.title"),
+        title: t("feedback.short"),
+        subtitle: t("feedback.long"),
         icon: "quick_action_feedback",
       },
     ]).catch((error) => {
@@ -61,7 +71,7 @@ export function useQuickActions({ onOpenDetails }: Options) {
         onOpenDetails();
         return;
 
-      case "update_frequency":
+      case "network_updates":
         router.navigate("/settings/preferences");
         return;
 

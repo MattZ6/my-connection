@@ -13,11 +13,15 @@ export const es = {
     },
 
     quick_actions: {
-      details: "Detalles de la conexión",
-      update_frequency: "Frecuencia de actualización",
-      whats_new: "Novedades",
+      details: { short: "Detalles", long: "Ver detalles" },
+      network_updates: {
+        short: "Actualizaciones",
+        long: "Actualizaciones de red",
+      },
+      whats_new: { short: "Novedades", long: "Novedades" },
       feedback: {
-        title: "Enviar comentarios",
+        short: "Comentarios",
+        long: "Enviar comentarios",
         subject: "Comentarios sobre Mi Conexión",
       },
     },

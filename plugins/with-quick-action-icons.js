@@ -21,7 +21,7 @@ function readPathData(symbol) {
   return match[1];
 }
 
-function foreground(pathData, glyphColor) {
+function foreground(name, pathData) {
   const scale = GLYPH_SIZE / 960;
   const offset = (ICON_SIZE - GLYPH_SIZE) / 2;
 
@@ -36,21 +36,21 @@ function foreground(pathData, glyphColor) {
       android:scaleX="${scale}"
       android:scaleY="${scale}">
     <path
-        android:fillColor="${glyphColor}"
+        android:fillColor="@color/${name}_glyph"
         android:pathData="${pathData}"/>
   </group>
 </vector>
 `;
 }
 
-function plain(pathData, glyphColor) {
+function plain(name, pathData) {
   return `<vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="960"
     android:viewportHeight="960">
   <path
-      android:fillColor="${glyphColor}"
+      android:fillColor="@color/${name}_glyph"
       android:pathData="${pathData}"/>
 </vector>
 `;
@@ -64,17 +64,19 @@ function adaptive(name) {
 `;
 }
 
-function color(name, backgroundColor) {
+function colors(name, { background, glyph }) {
   return `<?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <color name="${name}_background">${backgroundColor}</color>
+  <color name="${name}_background">${background}</color>
+  <color name="${name}_glyph">${glyph}</color>
 </resources>
 `;
 }
 
 /**
  * @param {import("expo/config").ExpoConfig} config
- * @param {{ icons: Record<string, string>, backgroundColor: string, glyphColor: string }} props
+ * @typedef {{ background: string, glyph: string }} IconColors
+ * @param {{ icons: Record<string, string>, colors: { light: IconColors, dark: IconColors } }} props
  *   `icons` maps the drawable name (used as the action `icon`) to a Material Symbol name.
  */
 module.exports = function withQuickActionIcons(config, props) {
@@ -93,17 +95,15 @@ module.exports = function withQuickActionIcons(config, props) {
       for (const [name, symbol] of Object.entries(props.icons)) {
         const pathData = readPathData(symbol);
 
-        write("drawable", `${name}.xml`, plain(pathData, props.glyphColor));
-        write(
-          "drawable",
-          `${name}_foreground.xml`,
-          foreground(pathData, props.glyphColor),
-        );
+        write("drawable", `${name}.xml`, plain(name, pathData));
+        write("drawable", `${name}_foreground.xml`, foreground(name, pathData));
         write("drawable-anydpi-v26", `${name}.xml`, adaptive(name));
+        // Colors live in resources so the launcher follows the dark theme.
+        write("values", `${name}_colors.xml`, colors(name, props.colors.light));
         write(
-          "values",
+          "values-night",
           `${name}_colors.xml`,
-          color(name, props.backgroundColor),
+          colors(name, props.colors.dark),
         );
       }
 

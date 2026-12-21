@@ -11,3 +11,16 @@ index 4db980ea180b6879f7cb66de6bbc156f54e2b706..74e0d302b888375c27109191593ce790
        val mainActivityAlias = context.packageName + MAIN_ACTIVITY_ALIAS
        val currentIcon = if (SharedObject.icon.isNotEmpty()) SharedObject.icon else mainActivityAlias
  
+diff --git a/android/src/main/java/expo/modules.quickactions/ExpoQuickActionsModule.kt b/android/src/main/java/expo/modules.quickactions/ExpoQuickActionsModule.kt
+index 66dc4a06c7fe4b91bfefb7a300449e463af5f745..52a8173c076e48199c0a2de395d98188ce8ba4b9 100644
+--- a/android/src/main/java/expo/modules.quickactions/ExpoQuickActionsModule.kt
++++ b/android/src/main/java/expo/modules.quickactions/ExpoQuickActionsModule.kt
+@@ -234,7 +234,7 @@ class ExpoQuickActionsModule : Module() {
+             intent.putExtra("shortcut_data", it.toBundle());
+             val builder = ShortcutInfo.Builder(context, it.id)
+                     .setShortLabel(it.title)
+-                    .setLongLabel(it.title)
++                    .setLongLabel(it.subtitle ?: it.title)
+ 
+             val iconRes = loadIconRes(it.icon)
+             if (iconRes > 0) {
