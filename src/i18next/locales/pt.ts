@@ -542,6 +542,12 @@ export const pt = {
       },
       versions: {
         meta: {
+          "v1.0.1": {
+            title: "Ajustes e correções",
+            date: "2026-12-21",
+            description:
+              "Uma atualização de manutenção que corrige Ver detalhes, os passos para mostrar o nome da rede e as cores, com uma base atualizada.",
+          },
           "v1.0.0": {
             title: "Chegou a 1.0",
             date: "2026-11-09",
@@ -688,6 +694,37 @@ export const pt = {
           },
         },
         content: {
+          "v1.0.1": {
+            paragraphs: [
+              "Uma versão de manutenção que acerta alguns detalhes encontrados depois da 1.0 e atualiza a base do app.",
+              "Ver detalhes agora responde aos toques e rola mesmo quando o conteúdo é maior que a tela, e mostrar o nome da rede guia você por cada passo até ficar pronto.",
+            ],
+            highlights: [
+              {
+                type: "improvements",
+                title: "Melhorias",
+                items: [
+                  "O botão Agora não da janela do nome da rede agora vibra ao tocar.",
+                  "Licenças e Changelog rolam de forma mais suave.",
+                ],
+              },
+              {
+                type: "fixes",
+                title: "Correções",
+                items: [
+                  "Os toques e a rolagem em Ver detalhes continuam funcionando depois que a janela se expande, mesmo quando o conteúdo é maior que a tela.",
+                  "Depois que você permite o acesso à localização, a janela do nome da rede passa para o próximo passo, como ligar a localização, e fecha sozinha quando tudo estiver pronto.",
+                  "O rótulo de qualidade do sinal agora muda de cor com o tema e com as Dynamic Colors.",
+                  "As Dynamic Colors agora se atualizam logo depois que você troca o papel de parede.",
+                ],
+              },
+              {
+                type: "infrastructure",
+                title: "Infraestrutura",
+                items: ["Atualizado para o Expo SDK 59 e o React Native 0.89."],
+              },
+            ],
+          },
           "v1.0.0": {
             paragraphs: [
               "O Minha Conexão chegou à 1.0! O que começou como uma ideia simples para ver o sinal do seu Wi-Fi agora é um app completo, com uma nova Início, Configurações redesenhadas, privacidade em primeiro lugar e um ícone novo.",

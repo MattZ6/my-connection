@@ -537,6 +537,12 @@ export const en = {
       },
       versions: {
         meta: {
+          "v1.0.1": {
+            title: "Polish and fixes",
+            date: "2026-12-21",
+            description:
+              "A maintenance update that fixes View details, the network name steps and colors, on an updated foundation.",
+          },
           "v1.0.0": {
             title: "1.0 is here",
             date: "2026-11-09",
@@ -683,6 +689,37 @@ export const en = {
           },
         },
         content: {
+          "v1.0.1": {
+            paragraphs: [
+              "A maintenance release that smooths out a few rough edges found after 1.0 and updates the foundation of the app.",
+              "View details now responds to taps and scrolls even when its content is taller than the screen, and showing the network name guides you through each step until it is ready.",
+            ],
+            highlights: [
+              {
+                type: "improvements",
+                title: "Improvements",
+                items: [
+                  "The Not now button in the network name sheet now gives haptic feedback.",
+                  "Licenses and Changelog scroll more smoothly.",
+                ],
+              },
+              {
+                type: "fixes",
+                title: "Fixes",
+                items: [
+                  "Taps and scrolling in View details keep working after the sheet expands, even when the content is taller than the screen.",
+                  "After you allow location access, the network name sheet moves on to the next step, like turning on location, and closes by itself once everything is ready.",
+                  "The signal quality label now changes color with the theme and with Dynamic Colors.",
+                  "Dynamic Colors now update right after you change the wallpaper.",
+                ],
+              },
+              {
+                type: "infrastructure",
+                title: "Infrastructure",
+                items: ["Updated to Expo SDK 59 and React Native 0.89."],
+              },
+            ],
+          },
           "v1.0.0": {
             paragraphs: [
               "My Connection reaches 1.0! What started as a simple idea to check your Wi-Fi signal is now a complete app, with a new home, redesigned Settings, privacy first and a fresh icon.",
