@@ -1,5 +1,6 @@
 import { StyleSheet } from "react-native";
 
+import { SEGMENT_GAP, SEGMENT_RADIUS } from "@/theme/segments";
 import type { ThemeConfig } from "@/theme/types";
 
 export function getStyles(theme: ThemeConfig) {
@@ -29,11 +30,10 @@ export function getStyles(theme: ThemeConfig) {
       opacity: 0.7,
     },
     card: {
-      borderRadius: theme.radii["7"],
-      backgroundColor: theme.colors.surface.elevated,
-      overflow: "hidden",
+      gap: SEGMENT_GAP,
     },
     item: {
+      borderRadius: SEGMENT_RADIUS,
       backgroundColor: theme.colors.surface.elevated,
       overflow: "hidden",
     },
@@ -46,8 +46,7 @@ export function getStyles(theme: ThemeConfig) {
       borderBottomRightRadius: theme.radii["7"],
     },
     divider: {
-      height: 2,
-      backgroundColor: theme.colors.surface.base,
+      height: SEGMENT_GAP,
     },
   });
 }

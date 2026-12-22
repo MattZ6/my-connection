@@ -11,7 +11,6 @@ import {
   Column,
   EnterTransition,
   ExitTransition,
-  HorizontalDivider,
   Icon,
   Row,
   Shape,
@@ -30,6 +29,7 @@ import { useTranslation } from "react-i18next";
 import type { ColorValue, ImageSourcePropType } from "react-native";
 
 import { useTheme } from "@/hooks/use-theme";
+import { getSegmentCorners, SEGMENT_GAP } from "@/theme/segments";
 
 import { useCopyToClipboard } from "../../../../hooks/use-copy-to-clipboard";
 import type {
@@ -92,57 +92,56 @@ export function ComposeDetailsContent({ details, onAllowAccess }: Props) {
               {t(`sections.${group.title}`).toUpperCase()}
             </Text>
 
-            <Surface
-              color={colors.surface.base}
-              shape={cardShape}
-              modifiers={[fillMaxWidth()]}
-            >
-              <Column>
-                {group.rows.map((row, index) => {
-                  const { copyValue } = row;
-                  const isCopied = isRowCopied(row.label);
+            <Column verticalArrangement={{ spacedBy: SEGMENT_GAP }}>
+              {group.rows.map((row, index) => {
+                const { copyValue } = row;
+                const isCopied = isRowCopied(row.label);
 
-                  return (
-                    <Fragment key={row.label}>
-                      {index > 0 && (
-                        <HorizontalDivider
-                          thickness={2}
-                          color={colors.surface.elevated}
-                        />
-                      )}
+                return (
+                  <Surface
+                    key={row.label}
+                    color={colors.surface.base}
+                    shape={Shape.RoundedCorner({
+                      cornerRadii: getSegmentCorners(
+                        index,
+                        group.rows.length,
+                        radii[6],
+                      ),
+                    })}
+                    modifiers={[fillMaxWidth()]}
+                  >
+                    <Row
+                      verticalAlignment="center"
+                      horizontalArrangement={{ spacedBy: 8 }}
+                      modifiers={[
+                        fillMaxWidth(),
+                        // Always tappable; `copy` ignores taps while this
+                        // row shows its "Copied" feedback.
+                        ...(copyValue
+                          ? [clickable(() => copy(row.label, copyValue))]
+                          : []),
+                        paddingAll(16),
+                      ]}
+                    >
+                      <RowLabel
+                        label={t(`fields.${row.label}`)}
+                        copiedLabel={t("copied")}
+                        isCopied={isCopied}
+                      />
                       <Row
+                        horizontalArrangement="end"
                         verticalAlignment="center"
-                        horizontalArrangement={{ spacedBy: 8 }}
-                        modifiers={[
-                          fillMaxWidth(),
-                          // Always tappable; `copy` ignores taps while this
-                          // row shows its "Copied" feedback.
-                          ...(copyValue
-                            ? [clickable(() => copy(row.label, copyValue))]
-                            : []),
-                          paddingAll(16),
-                        ]}
+                        modifiers={[weight(1)]}
                       >
-                        <RowLabel
-                          label={t(`fields.${row.label}`)}
-                          copiedLabel={t("copied")}
-                          isCopied={isCopied}
-                        />
-                        <Row
-                          horizontalArrangement="end"
-                          verticalAlignment="center"
-                          modifiers={[weight(1)]}
-                        >
-                          <Value value={row.value} />
-                        </Row>
-                        {/* Outside the weighted row, so a long value never pushes it out. */}
-                        {copyValue && <CopyIcon isCopied={isCopied} />}
+                        <Value value={row.value} />
                       </Row>
-                    </Fragment>
-                  );
-                })}
-              </Column>
-            </Surface>
+                      {/* Outside the weighted row, so a long value never pushes it out. */}
+                      {copyValue && <CopyIcon isCopied={isCopied} />}
+                    </Row>
+                  </Surface>
+                );
+              })}
+            </Column>
           </Column>
 
           {/* The hidden network note sits right below the Network group. */}
