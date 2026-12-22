@@ -21,9 +21,8 @@ import { useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-
+import { SheetDragHandle } from "@/components/ui/sheet-drag-handle";
 import type { NetworkUpdatesContextTypes } from "@/contexts/network-updates/types";
-
 import { useHaptics } from "@/hooks/use-haptics";
 import { useTheme } from "@/hooks/use-theme";
 import { getSegmentCorners, SEGMENT_GAP } from "@/theme/segments";
@@ -82,6 +81,7 @@ export function UpdateFrequencySheet({
         containerColor={colors.surface.elevated}
         contentColor={colors.content.base}
       >
+        <SheetDragHandle />
         <Column
           verticalArrangement={{ spacedBy: 16 }}
           modifiers={[fillMaxWidth(), padding(16, 0, 16, 24 + insets.bottom)]}

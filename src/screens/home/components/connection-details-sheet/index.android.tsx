@@ -9,6 +9,7 @@ import { useRef } from "react";
 import { StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { SheetDragHandle } from "@/components/ui/sheet-drag-handle";
 import { useTheme } from "@/hooks/use-theme";
 
 import type { ConnectionDetails } from "../../utils/connection-details";
@@ -52,6 +53,7 @@ export function ConnectionDetailsSheet({
         contentColor={colors.content.base}
         contentWindowInsets={{ bottom: insets.bottom }}
       >
+        <SheetDragHandle />
         <LazyColumn
           modifiers={[fillMaxWidth()]}
           contentPadding={{ start: 16, end: 16 }}

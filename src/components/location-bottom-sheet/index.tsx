@@ -19,7 +19,7 @@ import {
 } from "@expo/ui/jetpack-compose/modifiers";
 import type { Ref } from "react";
 import type { ImageSourcePropType } from "react-native";
-
+import { SheetDragHandle } from "@/components/ui/sheet-drag-handle";
 import { useHaptics } from "@/hooks/use-haptics";
 import { useTheme } from "@/hooks/use-theme";
 
@@ -69,6 +69,7 @@ export function LocationBottomSheet({
       containerColor={colors.surface.elevated}
       contentColor={colors.content.base}
     >
+      <SheetDragHandle />
       <Column
         modifiers={[padding(24, 16, 24, 32)]}
         horizontalAlignment="center"
