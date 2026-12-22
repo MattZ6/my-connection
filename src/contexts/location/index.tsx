@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/react-native";
 import * as ExpoLocation from "expo-location";
 import {
   createContext,
@@ -51,8 +52,9 @@ export function LocationProvider({ children }: LocationProviderTypes.Props) {
       setIsReady(true);
 
       return status;
-    } catch (_error) {
-      // TODO: O que fazer?
+    } catch (error) {
+      // Only reaches Sentry when crash reports are on (no-op otherwise).
+      Sentry.captureException(error);
       return null;
     }
   }, []);
