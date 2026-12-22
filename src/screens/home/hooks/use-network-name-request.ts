@@ -2,7 +2,7 @@ import type { ModalBottomSheetRef } from "@expo/ui/jetpack-compose";
 import type { AndroidSymbol } from "expo-symbols";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-
+import type { LocationContextTypes } from "@/contexts/location/types";
 import { useHaptics } from "@/hooks/use-haptics";
 import { useLocation } from "@/hooks/use-location";
 import { useNetworkUpdates } from "@/hooks/use-network-updates";
@@ -35,6 +35,7 @@ export function useNetworkNameRequest() {
     canAskAgain,
     locationServicesEnabled,
     requestPermission,
+    refreshStatus,
   } = useLocation();
   const { refresh } = useNetworkUpdates();
   const { performTapFeedback } = useHaptics();
@@ -64,10 +65,17 @@ export function useNetworkNameRequest() {
     close();
   }, [close, performTapFeedback]);
 
+  const stepKey = getMissingStep({
+    permission,
+    precision,
+    canAskAgain,
+    locationServicesEnabled,
+  });
+
   /** The step still missing, or `null` when the network name can be read. */
   const step = useMemo<NetworkNameSheet | null>(() => {
-    if (permission !== "granted") {
-      if (canAskAgain) {
+    switch (stepKey) {
+      case "permission_request":
         return {
           icon: "network_manage",
           title: t("permission_request.title"),
@@ -75,43 +83,35 @@ export function useNetworkNameRequest() {
           actionTitle: t("permission_request.action.title"),
           onAction: handleRequestPermission,
         };
-      }
-
-      return {
-        icon: "wifi_lock",
-        title: t("permission_blocked.title"),
-        message: t("permission_blocked.message"),
-        actionTitle: t("permission_blocked.action.title"),
-        onAction: handleOpenAppSettings,
-      };
+      case "permission_blocked":
+        return {
+          icon: "wifi_lock",
+          title: t("permission_blocked.title"),
+          message: t("permission_blocked.message"),
+          actionTitle: t("permission_blocked.action.title"),
+          onAction: handleOpenAppSettings,
+        };
+      case "precision_required":
+        return {
+          icon: "network_manage",
+          title: t("precision_required.title"),
+          message: t("precision_required.message"),
+          actionTitle: t("precision_required.action.title"),
+          onAction: handleOpenAppSettings,
+        };
+      case "location_off":
+        return {
+          icon: "wifi_off",
+          title: t("location_off.title"),
+          message: t("location_off.message"),
+          actionTitle: t("location_off.action.title"),
+          onAction: handleOpenLocationSettings,
+        };
+      default:
+        return null;
     }
-
-    if (precision !== "precise") {
-      return {
-        icon: "network_manage",
-        title: t("precision_required.title"),
-        message: t("precision_required.message"),
-        actionTitle: t("precision_required.action.title"),
-        onAction: handleOpenAppSettings,
-      };
-    }
-
-    if (!locationServicesEnabled) {
-      return {
-        icon: "wifi_off",
-        title: t("location_off.title"),
-        message: t("location_off.message"),
-        actionTitle: t("location_off.action.title"),
-        onAction: handleOpenLocationSettings,
-      };
-    }
-
-    return null;
   }, [
-    permission,
-    precision,
-    canAskAgain,
-    locationServicesEnabled,
+    stepKey,
     handleRequestPermission,
     handleOpenAppSettings,
     handleOpenLocationSettings,
@@ -127,16 +127,21 @@ export function useNetworkNameRequest() {
   // While it hides after the last step, it keeps showing that step.
   const sheet = isOpen ? (step ?? lastSheetRef.current) : null;
 
-  const request = useCallback(() => {
+  const request = useCallback(async () => {
     performTapFeedback();
 
-    if (step) {
+    // The state may be stale: location can be turned on from the quick
+    // settings without the app noticing, so read it again before choosing.
+    const status = await refreshStatus();
+    const missingStep = status ? getMissingStep(status) : stepKey;
+
+    if (missingStep) {
       setIsOpen(true);
       return;
     }
 
     refresh();
-  }, [step, performTapFeedback, refresh]);
+  }, [stepKey, performTapFeedback, refresh, refreshStatus]);
 
   // Everything is granted now: close the sheet and read the network again.
   useEffect(() => {
@@ -146,4 +151,29 @@ export function useNetworkNameRequest() {
   }, [isOpen, step, close, refresh]);
 
   return { sheet, sheetRef, request, close };
+}
+
+type MissingStep =
+  | "permission_request"
+  | "permission_blocked"
+  | "precision_required"
+  | "location_off";
+
+/** The first step still missing before Android shares the network name. */
+function getMissingStep(
+  status: LocationContextTypes.Status,
+): MissingStep | null {
+  if (status.permission !== "granted") {
+    return status.canAskAgain ? "permission_request" : "permission_blocked";
+  }
+
+  if (status.precision !== "precise") {
+    return "precision_required";
+  }
+
+  if (!status.locationServicesEnabled) {
+    return "location_off";
+  }
+
+  return null;
 }

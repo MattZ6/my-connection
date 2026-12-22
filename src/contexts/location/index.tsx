@@ -30,6 +30,33 @@ export function LocationProvider({ children }: LocationProviderTypes.Props) {
   const [locationServicesEnabled, setLocationServicesEnabled] =
     useState<boolean>(false);
 
+  const readStatus = useCallback(async () => {
+    try {
+      const [permission, locationEnabled] = await Promise.all([
+        ExpoLocation.getForegroundPermissionsAsync(),
+        ExpoLocation.hasServicesEnabledAsync(),
+      ]);
+
+      const status: LocationContextTypes.Status = {
+        permission: mapPermissionStatusToLocationPermission(permission.status),
+        precision: resolvePrecision(permission),
+        canAskAgain: permission.canAskAgain,
+        locationServicesEnabled: locationEnabled,
+      };
+
+      setPermission(status.permission);
+      setPrecision(status.precision);
+      setCanAskAgain(status.canAskAgain);
+      setLocationServicesEnabled(status.locationServicesEnabled);
+      setIsReady(true);
+
+      return status;
+    } catch (_error) {
+      // TODO: O que fazer?
+      return null;
+    }
+  }, []);
+
   const checkPermission = useCallback(async () => {
     const now = Date.now();
 
@@ -39,24 +66,14 @@ export function LocationProvider({ children }: LocationProviderTypes.Props) {
 
     lastSyncRef.current = now;
 
-    try {
-      const [permission, locationEnabled] = await Promise.all([
-        ExpoLocation.getForegroundPermissionsAsync(),
-        ExpoLocation.hasServicesEnabledAsync(),
-      ]);
+    await readStatus();
+  }, [readStatus]);
 
-      const status = mapPermissionStatusToLocationPermission(permission.status);
-      const precision = resolvePrecision(permission);
+  const refreshStatus = useCallback(() => {
+    lastSyncRef.current = Date.now();
 
-      setPermission(status);
-      setPrecision(precision);
-      setCanAskAgain(permission.canAskAgain);
-      setLocationServicesEnabled(locationEnabled);
-      setIsReady(true);
-    } catch (_error) {
-      // TODO: O que fazer?
-    }
-  }, []);
+    return readStatus();
+  }, [readStatus]);
 
   const requestPermission = useCallback(async () => {
     const [permission, locationEnabled] = await Promise.all([
@@ -81,6 +98,7 @@ export function LocationProvider({ children }: LocationProviderTypes.Props) {
       canAskAgain,
       locationServicesEnabled,
       requestPermission,
+      refreshStatus,
       isReady,
     }),
     [
@@ -89,6 +107,7 @@ export function LocationProvider({ children }: LocationProviderTypes.Props) {
       canAskAgain,
       locationServicesEnabled,
       requestPermission,
+      refreshStatus,
       isReady,
     ],
   );
