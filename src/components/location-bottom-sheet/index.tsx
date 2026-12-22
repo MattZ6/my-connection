@@ -1,9 +1,11 @@
+import ShieldIcon from "@expo/material-symbols/shield.xml";
 import {
+  Box,
   Button,
   Column,
+  Icon,
   ModalBottomSheet,
   type ModalBottomSheetRef,
-  RNHostView,
   Row,
   Shape,
   Surface,
@@ -15,9 +17,8 @@ import {
   padding,
   size,
 } from "@expo/ui/jetpack-compose/modifiers";
-import { type AndroidSymbol, SymbolView } from "expo-symbols";
 import type { Ref } from "react";
-import { StyleSheet, View } from "react-native";
+import type { ImageSourcePropType } from "react-native";
 
 import { useHaptics } from "@/hooks/use-haptics";
 import { useTheme } from "@/hooks/use-theme";
@@ -25,7 +26,8 @@ import { useTheme } from "@/hooks/use-theme";
 type Props = {
   ref: Ref<ModalBottomSheetRef>;
   isOpen: boolean;
-  icon?: AndroidSymbol;
+  /** Material Symbol (`@expo/material-symbols`), drawn by Compose. */
+  icon?: ImageSourcePropType;
   title: string;
   description: string;
   onCloseRequest: () => void;
@@ -86,16 +88,10 @@ export function LocationBottomSheet({
               },
             })}
           >
-            {/* The RN view fills the whole surface and centers the symbol. */}
-            <RNHostView matchContents>
-              <View style={styles.iconBox}>
-                <SymbolView
-                  name={{ android: icon }}
-                  tintColor={colors.content.muted}
-                  size={40}
-                />
-              </View>
-            </RNHostView>
+            {/* Pure Compose: an RNHostView here would swallow the sheet's taps. */}
+            <Box contentAlignment="center" modifiers={[size(72, 72)]}>
+              <Icon source={icon} tint={colors.content.muted} size={40} />
+            </Box>
           </Surface>
         )}
 
@@ -182,13 +178,7 @@ export function LocationBottomSheet({
             verticalAlignment="center"
             horizontalArrangement={{ spacedBy: 6 }}
           >
-            <RNHostView matchContents>
-              <SymbolView
-                name={{ android: "shield" }}
-                tintColor={colors.content.muted}
-                size={16}
-              />
-            </RNHostView>
+            <Icon source={ShieldIcon} tint={colors.content.muted} size={16} />
             <Text
               style={{
                 fontFamily: fontFamily.regular,
@@ -205,12 +195,3 @@ export function LocationBottomSheet({
     </ModalBottomSheet>
   );
 }
-
-const styles = StyleSheet.create({
-  iconBox: {
-    width: 72,
-    height: 72,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
