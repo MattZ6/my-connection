@@ -94,7 +94,8 @@ export const pt = {
         fields: {
           ssid: "Nome (SSID)",
           bssid: "BSSID",
-          frequency: "Frequência",
+          band: "Banda",
+          channel: "Canal",
           strength: "Intensidade",
           link_speed: "Velocidade ↓ / ↑",
           ip_address: "Endereço IP",
@@ -111,7 +112,7 @@ export const pt = {
           no: "Não",
           unknown: "—",
           hidden: "Oculto",
-          frequency: "{{ value }} GHz",
+          band: { "2_4": "2,4 GHz", "5": "5 GHz", "6": "6 GHz" },
           strength: "{{ value }}%",
           link_speed: "{{ download }} / {{ upload }} Mbps",
         },
