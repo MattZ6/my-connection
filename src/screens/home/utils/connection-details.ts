@@ -3,7 +3,7 @@ import {
   NetInfoStateType,
 } from "@react-native-community/netinfo";
 
-import { formatFrequency, getLinkSpeeds } from "./format";
+import { getLinkSpeeds, getWifiBand, getWifiChannel } from "./format";
 
 export type DetailValue =
   | { kind: "text"; text: string }
@@ -19,7 +19,8 @@ export type DetailRow = {
   label:
     | "ssid"
     | "bssid"
-    | "frequency"
+    | "band"
+    | "channel"
     | "strength"
     | "link_speed"
     | "ip_address"
@@ -106,6 +107,10 @@ export function getConnectionDetails(
       const { details } = netInfo;
       const isHidden = !details.ssid;
       const speeds = getLinkSpeeds(details);
+      const band =
+        details.frequency !== null ? getWifiBand(details.frequency) : null;
+      const channel =
+        details.frequency !== null ? getWifiChannel(details.frequency) : null;
 
       const signalRows: DetailRow[] = [];
 
@@ -151,15 +156,14 @@ export function getConnectionDetails(
               copyValue: isHidden ? undefined : copyable(details.bssid),
             },
             {
-              label: "frequency",
-              value:
-                details.frequency !== null
-                  ? {
-                      kind: "translated",
-                      key: "details.values.frequency",
-                      params: { value: formatFrequency(details.frequency) },
-                    }
-                  : EMPTY,
+              label: "band",
+              value: band
+                ? { kind: "translated", key: `details.values.band.${band}` }
+                : EMPTY,
+            },
+            {
+              label: "channel",
+              value: mono(channel !== null ? String(channel) : null),
             },
           ],
         },
