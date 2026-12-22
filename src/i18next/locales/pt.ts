@@ -629,6 +629,12 @@ export const pt = {
       },
       versions: {
         meta: {
+          "v1.1.0": {
+            title: "Atalhos e detalhes",
+            date: "2026-12-22",
+            description:
+              "Atalhos no ícone do app, a banda e o canal do Wi-Fi e um visual mais caprichado.",
+          },
           "v1.0.1": {
             title: "Polimento e correções",
             date: "2026-12-21",
@@ -781,6 +787,46 @@ export const pt = {
           },
         },
         content: {
+          "v1.1.0": {
+            paragraphs: [
+              "Esta versão traz atalhos no ícone do app e mais alguns detalhes sobre o seu Wi-Fi.",
+              "Toque e segure o ícone do app para ir direto para os detalhes da conexão, as atualizações de rede, as novidades ou o feedback. Nos detalhes da conexão, a frequência deu lugar à banda e ao canal do Wi-Fi, que são mais fáceis de comparar com o seu roteador.",
+              "Os atalhos no ícone eram uma vontade antiga, e é muito bom ver eles finalmente saindo do papel. Tem ideia de outro atalho? Manda pelo próprio atalho de feedback.",
+            ],
+            highlights: [
+              {
+                type: "features",
+                title: "Novidades",
+                items: [
+                  "Atalhos no ícone do app: detalhes da conexão, atualizações de rede, novidades e feedback.",
+                  "Os detalhes da conexão mostram a banda (2,4, 5 ou 6 GHz) e o canal do Wi-Fi no lugar da frequência.",
+                ],
+              },
+              {
+                type: "improvements",
+                title: "Melhorias",
+                items: [
+                  "Listas e cards agora têm linhas separadas com cantos arredondados, mais perto do visual do Android.",
+                  "As janelas usam os ícones do próprio app e uma alça de arrastar que acompanha o tema.",
+                ],
+              },
+              {
+                type: "fixes",
+                title: "Correções",
+                items: [
+                  'Se você liga a localização pelas configurações rápidas com a janela aberta, o "Permitir acesso" agora percebe e já mostra o nome da rede.',
+                ],
+              },
+              {
+                type: "infrastructure",
+                title: "Infraestrutura",
+                items: [
+                  "Versões fixas nas verificações automáticas do projeto.",
+                  "Saiu o código que o app não usava mais, deixando o projeto mais enxuto e fácil de evoluir.",
+                ],
+              },
+            ],
+          },
           "v1.0.1": {
             paragraphs: [
               "Esta versão traz alguns ajustes de qualidade de vida para os fluxos que já existem.",
