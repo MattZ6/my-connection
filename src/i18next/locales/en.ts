@@ -27,6 +27,7 @@ export const en = {
     },
 
     home: {
+      simulation_badge: "Simulating: {{scenario}}",
       header: {
         type: {
           wifi: "Wi-Fi",
@@ -238,6 +239,15 @@ export const en = {
             title: "Preview build",
             description:
               "This is a preview version of the app. Some features may still be evolving.",
+          },
+        },
+        testing: {
+          title: "Testing",
+          links: {
+            network_simulation: {
+              title: "Network simulation",
+              off: "Off",
+            },
           },
         },
         network: {
@@ -528,6 +538,69 @@ export const en = {
             },
           },
         },
+      },
+    },
+
+    network_simulation: {
+      meta: { title: "Network simulation" },
+      groups: {
+        real: "Network",
+        wifi: "Wi-Fi",
+        wifi_issues: "Wi-Fi issues",
+        cellular: "Mobile network",
+        other: "Other connections",
+      },
+      real: {
+        title: "Real network",
+        description: "Shows what the phone reads right now",
+      },
+      scenarios: {
+        wifi_excellent: "Excellent Wi-Fi",
+        wifi_good: "Good Wi-Fi",
+        wifi_fair: "Fair Wi-Fi",
+        wifi_weak: "Weak Wi-Fi",
+        wifi_2_4: "2.4 GHz Wi-Fi",
+        wifi_6: "6 GHz Wi-Fi",
+        wifi_no_internet: "Wi-Fi without internet",
+        wifi_slow_link: "Slow link",
+        wifi_metered: "Metered Wi-Fi",
+        wifi_hidden: "Without network name",
+        wifi_disconnected: "Wi-Fi on, not connected",
+        cellular_5g: "5G",
+        cellular_4g_wifi_off: "4G with Wi-Fi off",
+        cellular_3g: "3G",
+        cellular_no_internet: "Mobile without internet",
+        ethernet: "Ethernet",
+        vpn: "VPN",
+        bluetooth: "Bluetooth tethering",
+        other: "Other",
+        offline: "Offline",
+        unknown: "Unknown",
+        checking: "Checking",
+      },
+      descriptions: {
+        wifi_excellent: "92% · 5 GHz · 866 Mbps",
+        wifi_good: "55% · 5 GHz · 433 Mbps",
+        wifi_fair: "30% · 5 GHz · 144 Mbps",
+        wifi_weak: "12% · 5 GHz · 24 Mbps",
+        wifi_2_4: "78% · 2.4 GHz · 144 Mbps",
+        wifi_6: "88% · 6 GHz · 1201 Mbps",
+        wifi_no_internet: "Connected, but the internet doesn't answer",
+        wifi_slow_link: "70% · 5 GHz · 12 Mbps",
+        wifi_metered: "Network marked as metered",
+        wifi_hidden: "As if location access was not allowed",
+        wifi_disconnected: "Wi-Fi turned on, no network joined",
+        cellular_5g: "Wi-Fi on",
+        cellular_4g_wifi_off: "Shows the turn on Wi-Fi tip",
+        cellular_3g: "Shows the slow network tip",
+        cellular_no_internet: "Connected, but the internet doesn't answer",
+        ethernet: "Wired connection",
+        vpn: "Traffic through a VPN",
+        bluetooth: "Internet shared over Bluetooth",
+        other: "Type the app doesn't know",
+        offline: "Wi-Fi and mobile data off",
+        unknown: "The system couldn't tell the type",
+        checking: "Before the first reading",
       },
     },
 

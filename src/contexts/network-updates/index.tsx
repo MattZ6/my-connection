@@ -11,6 +11,10 @@ import { AppState } from "react-native";
 
 import { SettingsRepository } from "@/repositories/settings";
 
+import { isTestingBuild } from "@/utils/environment";
+
+import { getSimulatedNetInfo, type SimulationScenario } from "./simulation";
+
 import type {
   NetworkUpdatesContextTypes,
   NetworkUpdatesProviderTypes,
@@ -56,6 +60,28 @@ export function NetworkUpdatesProvider({
     });
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
+  // Kept in memory only: restarting the app goes back to the real network.
+  const [simulation, setSimulation] = useState<SimulationScenario | null>(null);
+  const simulationRef = useRef(simulation);
+
+  const changeSimulation = useCallback(
+    (scenario: SimulationScenario | null) => {
+      if (!isTestingBuild) {
+        return;
+      }
+
+      simulationRef.current = scenario;
+      setSimulation(scenario);
+
+      if (scenario) {
+        setLastUpdated(new Date());
+      } else {
+        NetInfo.refresh();
+      }
+    },
+    [],
+  );
+
   const toggleAutomaticUpdates = useCallback(() => {
     setAutomaticUpdatesOn((prev) => !prev);
   }, []);
@@ -68,6 +94,11 @@ export function NetworkUpdatesProvider({
   );
 
   const refresh = useCallback(async () => {
+    if (simulationRef.current) {
+      setLastUpdated(new Date());
+      return;
+    }
+
     await NetInfo.refresh();
   }, []);
 
@@ -119,10 +150,11 @@ export function NetworkUpdatesProvider({
 
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener((state) => {
-      const now = new Date();
-
       setNetInfo(state);
-      setLastUpdated(now);
+
+      if (!simulationRef.current) {
+        setLastUpdated(new Date());
+      }
     });
 
     return () => unsubscribe();
@@ -140,9 +172,16 @@ export function NetworkUpdatesProvider({
     [updateFrequency],
   );
 
+  const simulatedNetInfo = useMemo(
+    () => (simulation ? getSimulatedNetInfo(simulation) : null),
+    [simulation],
+  );
+
   const contextValue = useMemo<NetworkUpdatesContextTypes.Context>(
     () => ({
-      netInfo,
+      netInfo: simulation ? simulatedNetInfo : netInfo,
+      simulation,
+      changeSimulation,
       automaticUpdatesOn,
       updateFrequency,
       lastUpdated,
@@ -152,6 +191,9 @@ export function NetworkUpdatesProvider({
     }),
     [
       netInfo,
+      simulation,
+      simulatedNetInfo,
+      changeSimulation,
       automaticUpdatesOn,
       updateFrequency,
       lastUpdated,

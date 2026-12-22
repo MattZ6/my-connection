@@ -27,6 +27,7 @@ export const pt = {
     },
 
     home: {
+      simulation_badge: "Simulando: {{scenario}}",
       header: {
         type: {
           wifi: "Wi-Fi",
@@ -241,6 +242,15 @@ export const pt = {
             title: "Versão de prévia",
             description:
               "Esta é uma versão de prévia do app. Algumas funcionalidades ainda estão em evolução.",
+          },
+        },
+        testing: {
+          title: "Testes",
+          links: {
+            network_simulation: {
+              title: "Simular rede",
+              off: "Desligada",
+            },
           },
         },
         network: {
@@ -533,6 +543,69 @@ export const pt = {
             },
           },
         },
+      },
+    },
+
+    network_simulation: {
+      meta: { title: "Simular rede" },
+      groups: {
+        real: "Rede",
+        wifi: "Wi-Fi",
+        wifi_issues: "Problemas no Wi-Fi",
+        cellular: "Rede móvel",
+        other: "Outras conexões",
+      },
+      real: {
+        title: "Rede real",
+        description: "Mostra o que o celular lê agora",
+      },
+      scenarios: {
+        wifi_excellent: "Wi-Fi excelente",
+        wifi_good: "Wi-Fi bom",
+        wifi_fair: "Wi-Fi razoável",
+        wifi_weak: "Wi-Fi fraco",
+        wifi_2_4: "Wi-Fi 2,4 GHz",
+        wifi_6: "Wi-Fi 6 GHz",
+        wifi_no_internet: "Wi-Fi sem internet",
+        wifi_slow_link: "Link lento",
+        wifi_metered: "Wi-Fi limitado",
+        wifi_hidden: "Sem nome da rede",
+        wifi_disconnected: "Wi-Fi ligado, sem rede",
+        cellular_5g: "5G",
+        cellular_4g_wifi_off: "4G com Wi-Fi desligado",
+        cellular_3g: "3G",
+        cellular_no_internet: "Rede móvel sem internet",
+        ethernet: "Ethernet",
+        vpn: "VPN",
+        bluetooth: "Ancoragem Bluetooth",
+        other: "Outra",
+        offline: "Sem conexão",
+        unknown: "Desconhecida",
+        checking: "Verificando",
+      },
+      descriptions: {
+        wifi_excellent: "92% · 5 GHz · 866 Mbps",
+        wifi_good: "55% · 5 GHz · 433 Mbps",
+        wifi_fair: "30% · 5 GHz · 144 Mbps",
+        wifi_weak: "12% · 5 GHz · 24 Mbps",
+        wifi_2_4: "78% · 2,4 GHz · 144 Mbps",
+        wifi_6: "88% · 6 GHz · 1201 Mbps",
+        wifi_no_internet: "Conectado, mas a internet não responde",
+        wifi_slow_link: "70% · 5 GHz · 12 Mbps",
+        wifi_metered: "Rede marcada como limitada",
+        wifi_hidden: "Como se a localização não estivesse permitida",
+        wifi_disconnected: "Wi-Fi ligado, sem nenhuma rede",
+        cellular_5g: "Wi-Fi ligado",
+        cellular_4g_wifi_off: "Mostra a dica de ligar o Wi-Fi",
+        cellular_3g: "Mostra a dica de rede lenta",
+        cellular_no_internet: "Conectado, mas a internet não responde",
+        ethernet: "Conexão por cabo",
+        vpn: "Tráfego passando por uma VPN",
+        bluetooth: "Internet compartilhada por Bluetooth",
+        other: "Tipo que o app não conhece",
+        offline: "Wi-Fi e dados móveis desligados",
+        unknown: "O sistema não soube dizer o tipo",
+        checking: "Antes da primeira leitura",
       },
     },
 

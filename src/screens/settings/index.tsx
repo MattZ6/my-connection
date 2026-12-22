@@ -12,6 +12,7 @@ import { GeneralSection } from "./components/general-section";
 import { NetworkSection } from "./components/network-section";
 import { PrivacyDisclaimer } from "./components/privacy-disclaimer";
 import { PrivacySection } from "./components/privacy-section";
+import { TestingSection } from "./components/testing-section";
 
 import { getStyles } from "./styles";
 
@@ -46,6 +47,7 @@ export function SettingsScreen() {
         fadingEdgeLength={32}
       >
         <EnvironmentBanner variant={environment} />
+        <TestingSection />
         <NetworkSection />
         <GeneralSection />
         <PrivacySection />
