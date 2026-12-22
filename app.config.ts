@@ -9,6 +9,10 @@ type Variant = "development" | "preview" | "production";
 const variantConfig = {
   development: {
     package: `${basePackageName}.dev`,
+    quickActionColors: {
+      light: { background: "#E6F4FE", glyph: "#0D74CE" },
+      dark: { background: "#0D2847", glyph: "#70B8FF" },
+    },
     primaryColor: "#1458E8",
     splash: {
       android: {
@@ -61,6 +65,10 @@ const variantConfig = {
   },
   preview: {
     package: `${basePackageName}.preview`,
+    quickActionColors: {
+      light: { background: "#F0F0F3", glyph: "#60646C" },
+      dark: { background: "#212225", glyph: "#B0B4BA" },
+    },
     primaryColor: "#B0B4BA",
     splash: {
       android: {
@@ -113,6 +121,10 @@ const variantConfig = {
   },
   production: {
     package: basePackageName,
+    quickActionColors: {
+      light: { background: "#E6F6EB", glyph: "#218358" },
+      dark: { background: "#132D21", glyph: "#3DD68C" },
+    },
     primaryColor: "#FCFCFD",
     splash: {
       android: {
@@ -259,6 +271,18 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
     ["expo-dev-client", { launchMode: "launcher" }],
+    [
+      "./plugins/with-quick-action-icons.js",
+      {
+        icons: {
+          quick_action_details: "wifi",
+          quick_action_network_updates: "autorenew",
+          quick_action_whats_new: "release_alert",
+          quick_action_feedback: "mail",
+        },
+        colors: variant.quickActionColors,
+      },
+    ],
     [
       "@sentry/react-native/expo",
       {

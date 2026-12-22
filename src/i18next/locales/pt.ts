@@ -12,6 +12,15 @@ export const pt = {
       },
     },
 
+    quick_actions: {
+      details: "Detalhes",
+      network_updates: "Atualizações",
+      whats_new: "Novidades",
+      feedback: {
+        title: "Feedback",
+        subject: "Feedback do Minha Conexão",
+      },
+    },
     tabs: {
       home: { title: "Início" },
       settings: { title: "Configurações" },

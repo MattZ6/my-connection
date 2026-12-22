@@ -12,6 +12,15 @@ export const es = {
       },
     },
 
+    quick_actions: {
+      details: "Detalles",
+      network_updates: "Actualizaciones",
+      whats_new: "Novedades",
+      feedback: {
+        title: "Comentarios",
+        subject: "Comentarios sobre Mi Conexión",
+      },
+    },
     tabs: {
       home: { title: "Inicio" },
       settings: { title: "Configuración" },

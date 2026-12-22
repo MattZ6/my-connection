@@ -107,6 +107,12 @@
     "licenseUrl": "https://github.com/expo/expo/raw/master/LICENSE",
     "parents": "my-connection"
   },
+  "expo-quick-actions@6.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/evanbacon/expo-quick-actions",
+    "licenseUrl": "https://github.com/evanbacon/expo-quick-actions/raw/master/LICENSE",
+    "parents": "my-connection"
+  },
   "expo-router@59.0.5": {
     "licenses": "MIT",
     "repository": "https://github.com/expo/expo",
