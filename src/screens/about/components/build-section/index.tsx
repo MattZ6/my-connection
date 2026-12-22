@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { SettingsRow } from "@/components/ui/settings-row";
 import { SettingsSection } from "@/components/ui/settings-section";
 
-import { isDevelopment } from "../../environment";
+import { isDevelopment } from "@/utils/environment";
 
 /** Extra build details, only in development builds. */
 export function BuildSection() {

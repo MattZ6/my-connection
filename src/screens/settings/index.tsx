@@ -6,6 +6,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useStyles } from "@/hooks/use-styles";
 import { useTheme } from "@/hooks/use-theme";
 
+import { environment } from "@/utils/environment";
+
 import { AboutSection } from "./components/about-section";
 import { EnvironmentBanner } from "./components/environment-banner";
 import { GeneralSection } from "./components/general-section";
@@ -15,10 +17,6 @@ import { PrivacySection } from "./components/privacy-section";
 import { TestingSection } from "./components/testing-section";
 
 import { getStyles } from "./styles";
-
-const environment = String(
-  process.env.EXPO_PUBLIC_APP_VARIANT || "development",
-) as "development" | "preview" | "production";
 
 export function SettingsScreen() {
   const { colors, fontFamily } = useTheme();

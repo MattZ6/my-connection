@@ -4,12 +4,11 @@ import ExpoConstants from "expo-constants";
 
 import { scrubBreadcrumb, scrubEvent } from "@/libs/sentry/scrubber";
 
+import { environment } from "@/utils/environment";
+
 const sentryDsn = String(process.env.EXPO_PUBLIC_SENTRY_DSN || "");
 const packageName = String(ExpoConstants.expoConfig?.slug || "");
 const packageVersion = String(ExpoConstants.expoConfig?.version || "");
-const environment = String(
-  process.env.EXPO_PUBLIC_APP_VARIANT || "development",
-);
 
 export const isCrashReportingAvailable = Boolean(sentryDsn);
 

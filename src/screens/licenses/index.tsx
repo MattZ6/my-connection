@@ -15,7 +15,8 @@ import {
 import { useStyles } from "@/hooks/use-styles";
 import { useTheme } from "@/hooks/use-theme";
 
-import { environment } from "../about/environment";
+import { environment } from "@/utils/environment";
+
 import { LicenseRow } from "./components/license-row";
 
 import { getStyles } from "./styles";

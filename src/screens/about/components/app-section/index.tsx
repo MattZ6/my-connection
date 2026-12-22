@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { SettingsRow } from "@/components/ui/settings-row";
 import { SettingsSection } from "@/components/ui/settings-section";
 
-import { environment } from "../../environment";
+import { environment } from "@/utils/environment";
 import { useInstallDates } from "../../hooks/use-install-dates";
 
 const version = `${ExpoApplication.nativeApplicationVersion} (${ExpoApplication.nativeBuildVersion})`;
