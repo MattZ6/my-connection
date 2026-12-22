@@ -6,12 +6,13 @@ import { Card } from "@/components/ui/card";
 
 import { useStyles } from "@/hooks/use-styles";
 
+import type { Environment } from "@/utils/environment";
+
 import { getStyles } from "./styles";
 
-type Variant = "development" | "preview" | "production";
 type Icon = { ios?: SFSymbol; android?: AndroidSymbol };
 
-const iconMap: Record<Exclude<Variant, "production">, Icon> = {
+const iconMap: Record<Exclude<Environment, "production">, Icon> = {
   development: {
     android: "construction",
   },
@@ -21,7 +22,7 @@ const iconMap: Record<Exclude<Variant, "production">, Icon> = {
 };
 
 type Props = {
-  variant: Variant;
+  variant: Environment;
 };
 
 export function EnvironmentBanner({ variant }: Props) {

@@ -4,7 +4,7 @@ import { Image, Text, View } from "react-native";
 
 import { useStyles } from "@/hooks/use-styles";
 
-import { environment } from "../../environment";
+import { environment } from "@/utils/environment";
 
 import { getStyles } from "./styles";
 
