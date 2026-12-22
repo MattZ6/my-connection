@@ -15,6 +15,7 @@ import { DetailsButton } from "./components/details-button";
 import { HintCard } from "./components/hint-card";
 import { InternetStatus } from "./components/internet-status";
 import { NetworkNameSheet } from "./components/network-name-sheet";
+import { SimulationControls } from "./components/simulation-controls";
 import { ToolbarActions } from "./components/toolbar-actions";
 import { useConnectionHint } from "./hooks/use-connection-hint";
 import { useNetworkNameRequest } from "./hooks/use-network-name-request";
@@ -94,6 +95,8 @@ export function HomeScreen() {
         </View>
 
         <View style={styles.footer}>
+          <SimulationControls />
+
           {hint && (
             <HintCard
               key={hint.id}

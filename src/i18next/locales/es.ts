@@ -27,6 +27,11 @@ export const es = {
     },
 
     home: {
+      simulation: {
+        active: "Simulando: {{scenario}}",
+        previous: "Estado de red anterior",
+        next: "Siguiente estado de red",
+      },
       header: {
         type: {
           wifi: "Wi-Fi",
@@ -239,6 +244,15 @@ export const es = {
             title: "Versión preliminar",
             description:
               "Esta es una versión preliminar de la app. Algunas funciones aún están en evolución.",
+          },
+        },
+        testing: {
+          title: "Pruebas",
+          links: {
+            network_simulation: {
+              title: "Simular red",
+              off: "Desactivada",
+            },
           },
         },
         network: {
@@ -531,6 +545,69 @@ export const es = {
             },
           },
         },
+      },
+    },
+
+    network_simulation: {
+      meta: { title: "Simular red" },
+      groups: {
+        real: "Red",
+        wifi: "Wi-Fi",
+        wifi_issues: "Problemas de Wi-Fi",
+        cellular: "Red móvil",
+        other: "Otras conexiones",
+      },
+      real: {
+        title: "Red real",
+        description: "Muestra lo que el teléfono lee ahora",
+      },
+      scenarios: {
+        wifi_excellent: "Wi-Fi excelente",
+        wifi_good: "Wi-Fi bueno",
+        wifi_fair: "Wi-Fi regular",
+        wifi_weak: "Wi-Fi débil",
+        wifi_2_4: "Wi-Fi 2,4 GHz",
+        wifi_6: "Wi-Fi 6 GHz",
+        wifi_no_internet: "Wi-Fi sin internet",
+        wifi_slow_link: "Enlace lento",
+        wifi_metered: "Wi-Fi medido",
+        wifi_hidden: "Sin nombre de red",
+        wifi_disconnected: "Wi-Fi activado, sin red",
+        cellular_5g: "5G",
+        cellular_4g_wifi_off: "4G con Wi-Fi desactivado",
+        cellular_3g: "3G",
+        cellular_no_internet: "Red móvil sin internet",
+        ethernet: "Ethernet",
+        vpn: "VPN",
+        bluetooth: "Anclaje por Bluetooth",
+        other: "Otra",
+        offline: "Sin conexión",
+        unknown: "Desconocida",
+        checking: "Comprobando",
+      },
+      descriptions: {
+        wifi_excellent: "92% · 5 GHz · 866 Mbps",
+        wifi_good: "55% · 5 GHz · 433 Mbps",
+        wifi_fair: "30% · 5 GHz · 144 Mbps",
+        wifi_weak: "12% · 5 GHz · 24 Mbps",
+        wifi_2_4: "78% · 2,4 GHz · 144 Mbps",
+        wifi_6: "88% · 6 GHz · 1201 Mbps",
+        wifi_no_internet: "Conectado, pero internet no responde",
+        wifi_slow_link: "70% · 5 GHz · 12 Mbps",
+        wifi_metered: "Red marcada como medida",
+        wifi_hidden: "Como si la ubicación no estuviera permitida",
+        wifi_disconnected: "Wi-Fi activado, sin ninguna red",
+        cellular_5g: "Wi-Fi activado",
+        cellular_4g_wifi_off: "Muestra el consejo de activar el Wi-Fi",
+        cellular_3g: "Muestra el consejo de red lenta",
+        cellular_no_internet: "Conectado, pero internet no responde",
+        ethernet: "Conexión por cable",
+        vpn: "Tráfico a través de una VPN",
+        bluetooth: "Internet compartido por Bluetooth",
+        other: "Tipo que la app no conoce",
+        offline: "Wi-Fi y datos móviles desactivados",
+        unknown: "El sistema no supo decir el tipo",
+        checking: "Antes de la primera lectura",
       },
     },
 
