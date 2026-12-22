@@ -627,6 +627,12 @@ export const pt = {
           title: "Versões anteriores",
         },
       },
+      highlight_types: {
+        features: "Novidades",
+        improvements: "Melhorias",
+        fixes: "Correções",
+        infrastructure: "Bastidores",
+      },
       versions: {
         meta: {
           "v1.1.0": {
@@ -796,7 +802,6 @@ export const pt = {
             highlights: [
               {
                 type: "features",
-                title: "Novidades",
                 items: [
                   "Atalhos no ícone do app: detalhes da conexão, atualizações de rede, novidades e feedback.",
                   "Os detalhes da conexão mostram a banda (2,4, 5 ou 6 GHz) e o canal do Wi-Fi no lugar da frequência.",
@@ -804,7 +809,6 @@ export const pt = {
               },
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Listas e cards agora têm linhas separadas com cantos arredondados, mais perto do visual do Android.",
                   "As janelas usam os ícones do próprio app e uma alça de arrastar que acompanha o tema.",
@@ -812,14 +816,12 @@ export const pt = {
               },
               {
                 type: "fixes",
-                title: "Correções",
                 items: [
                   'Se você liga a localização pelas configurações rápidas com a janela aberta, o "Permitir acesso" agora percebe e já mostra o nome da rede.',
                 ],
               },
               {
                 type: "infrastructure",
-                title: "Infraestrutura",
                 items: [
                   "Versões fixas nas verificações automáticas do projeto.",
                   "Saiu o código que o app não usava mais, deixando o projeto mais enxuto e fácil de evoluir.",
@@ -836,7 +838,6 @@ export const pt = {
             highlights: [
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Tanto a lista de licenças quanto a lista de versões rolam de forma mais suave.",
                   'O botão "Agora não" da janela do nome da rede agora vibra levemente ao tocar.',
@@ -844,7 +845,6 @@ export const pt = {
               },
               {
                 type: "fixes",
-                title: "Correções",
                 items: [
                   "A janela com os detalhes da conexão voltou a responder aos toques, como copiar IP, SSID e BSSID ou permitir o acesso, e a rolar quando o conteúdo é maior que a tela.",
                   "Depois que você permite o acesso à localização, a janela passa para o próximo passo, como ligar a localização, e fecha sozinha quando tudo está pronto.",
@@ -854,7 +854,6 @@ export const pt = {
               },
               {
                 type: "infrastructure",
-                title: "Infraestrutura",
                 items: [
                   "React Native atualizado para a versão 0.89 e Expo para o SDK 59.",
                 ],
@@ -870,7 +869,6 @@ export const pt = {
             highlights: [
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Novo aviso de privacidade no fim das Configurações.",
                   "Os links do Google Play e do site em Sobre agora mostram o logo do Google Play e o ícone do app.",
@@ -881,7 +879,6 @@ export const pt = {
               },
               {
                 type: "fixes",
-                title: "Correções",
                 items: [
                   "Os toques em Ver detalhes continuam funcionando quando a janela se expande, por exemplo quando aparece o aviso de localização.",
                   "As últimas linhas de Ver detalhes agora rolam acima da barra de navegação.",
@@ -890,7 +887,6 @@ export const pt = {
               },
               {
                 type: "infrastructure",
-                title: "Infraestrutura",
                 items: [
                   "Licenças e Changelog agora usam uma lista mais rápida.",
                 ],
@@ -906,14 +902,12 @@ export const pt = {
             highlights: [
               {
                 type: "features",
-                title: "Novidades",
                 items: [
                   "Novo ícone do app, com um anel de sinal em volta do símbolo do Wi-Fi.",
                 ],
               },
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Copie de novo o nome da rede, o BSSID e o endereço IP nos detalhes da conexão.",
                   "A seção do autor agora fica no fim da tela Sobre.",
@@ -922,7 +916,6 @@ export const pt = {
               },
               {
                 type: "fixes",
-                title: "Correções",
                 items: ["Corrigida a posição da foto do autor na tela Sobre."],
               },
             ],
@@ -936,7 +929,6 @@ export const pt = {
             highlights: [
               {
                 type: "features",
-                title: "Novidades",
                 items: [
                   "Configurações redesenhadas e organizadas em seções.",
                   "Nova seção Privacidade com relatórios de erro opcionais, desativados por padrão.",
@@ -946,7 +938,6 @@ export const pt = {
               },
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Telas de Atualizações de rede, Acesso à localização, Aparência, Idioma, Sobre e Licenças redesenhadas.",
                   "Novo visual do switch em todo o app.",
@@ -956,7 +947,6 @@ export const pt = {
               },
               {
                 type: "infrastructure",
-                title: "Infraestrutura",
                 items: [
                   "Os relatórios de erro não incluem mais gravações de tela e removem os detalhes da rede antes do envio.",
                   "Remoção do Expo Insights e do Expo Observe.",
@@ -973,7 +963,6 @@ export const pt = {
             highlights: [
               {
                 type: "features",
-                title: "Novas funcionalidades",
                 items: [
                   "Tela inicial redesenhada com um anel de intensidade do sinal.",
                   "Dicas para sinal fraco, falta de acesso à internet, link lento e mais.",
@@ -983,7 +972,6 @@ export const pt = {
               },
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Removida a barra de abas: as configurações ficam a um toque da tela inicial.",
                   "Nova fonte Geist em todo o app.",
@@ -993,7 +981,6 @@ export const pt = {
               },
               {
                 type: "infrastructure",
-                title: "Infraestrutura",
                 items: [
                   "Atualizado para o Expo SDK 58.",
                   "Dependências do projeto atualizadas.",
@@ -1009,7 +996,6 @@ export const pt = {
             highlights: [
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Interface das preferências refinada.",
                   "Melhorado o posicionamento dos controles nas configurações.",
@@ -1027,7 +1013,6 @@ export const pt = {
             highlights: [
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Melhoramos a documentação e as diretrizes do projeto open source.",
                   "Atualizamos dependências e ferramentas de desenvolvimento.",
@@ -1037,7 +1022,6 @@ export const pt = {
               },
               {
                 type: "fixes",
-                title: "Correções",
                 items: [
                   "Corrigimos um link externo incorreto na página de política de privacidade.",
                   "Corrigimos problemas de lint no projeto.",
@@ -1054,7 +1038,6 @@ export const pt = {
             highlights: [
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Melhoria da estabilidade geral do projeto.",
                   "Refinamento da qualidade e consistência interna do código.",
@@ -1063,7 +1046,6 @@ export const pt = {
               },
               {
                 type: "fixes",
-                title: "Correções",
                 items: [
                   "Correção de um problema relacionado à seção do autor.",
                 ],
@@ -1079,7 +1061,6 @@ export const pt = {
             highlights: [
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Reorganização das seções de Configurações para facilitar a navegação.",
                   "Melhoria na verificação de disponibilidade das Dynamic Colors em dispositivos Android compatíveis.",
@@ -1088,7 +1069,6 @@ export const pt = {
               },
               {
                 type: "infrastructure",
-                title: "Infraestrutura",
                 items: [
                   "Configuração do Expo Observe para observabilidade do aplicativo.",
                   "Melhorias nos diagnósticos do fluxo de envio para produção no Android.",
@@ -1107,7 +1087,6 @@ export const pt = {
             highlights: [
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Expansão do suporte a cores dinâmicas no Android para SDK 31 ou superior.",
                   "Adicionadas traduções ausentes relacionadas à conexão celular.",
@@ -1117,7 +1096,6 @@ export const pt = {
               },
               {
                 type: "infrastructure",
-                title: "Infraestrutura",
                 items: [
                   "Migração do projeto para o Expo SDK 56.",
                   "Migração dos imports de navegação do React Navigation para Expo Router.",
@@ -1128,7 +1106,6 @@ export const pt = {
               },
               {
                 type: "fixes",
-                title: "Correções",
                 items: [
                   "Removidas descrições não utilizadas da seção celular.",
                   "Melhorado o comportamento da bottom sheet de permissões após conceder permissões.",
@@ -1144,7 +1121,6 @@ export const pt = {
             highlights: [
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Removida permissão desnecessária de foreground location no Android",
                   "Atualizado o nome de pacote do projeto para o novo namespace",
@@ -1161,7 +1137,6 @@ export const pt = {
             highlights: [
               {
                 type: "features",
-                title: "Novas Funcionalidades",
                 items: [
                   "Animação adicionada ao botão de atualização de rede",
                   "Animações suaves de entrada nos cards da tela inicial",
@@ -1171,7 +1146,6 @@ export const pt = {
               },
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Ajustes de espaçamento nos itens do changelog",
                   "Nova paleta de cores para melhor consistência visual",
@@ -1179,7 +1153,6 @@ export const pt = {
               },
               {
                 type: "infrastructure",
-                title: "Infraestrutura",
                 items: [
                   "Novo ícone e splash screen do app",
                   "Melhoria na qualidade e proporção dos ícones",
@@ -1196,12 +1169,10 @@ export const pt = {
             highlights: [
               {
                 type: "features",
-                title: "Novas funcionalidades",
                 items: ["Adição do changelog dentro do app"],
               },
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Ajustes tipográficos com melhor espaçamento entre letras",
                   "Melhoria na estrutura dos metadados do changelog",
@@ -1209,7 +1180,6 @@ export const pt = {
               },
               {
                 type: "infrastructure",
-                title: "Infraestrutura",
                 items: [
                   "Refatoração dos providers em uma única estrutura",
                   "Atualização de dependências",
@@ -1225,12 +1195,10 @@ export const pt = {
             highlights: [
               {
                 type: "features",
-                title: "Novas funcionalidades",
                 items: ["Adição da seção de autor na tela About"],
               },
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Melhoria nas seções da tela About",
                   "Banner de ambiente (dev/preview)",
@@ -1239,7 +1207,6 @@ export const pt = {
               },
               {
                 type: "fixes",
-                title: "Correções",
                 items: ["Melhoria no comportamento de atualização de rede"],
               },
             ],
@@ -1252,7 +1219,6 @@ export const pt = {
             highlights: [
               {
                 type: "features",
-                title: "Novas funcionalidades",
                 items: [
                   "Gerenciador de atualizações de rede",
                   "Cópia do BSSID",
@@ -1262,7 +1228,6 @@ export const pt = {
               },
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Melhoria no feedback de toque no Android",
                   "Preferência de haptics",
@@ -1272,7 +1237,6 @@ export const pt = {
               },
               {
                 type: "fixes",
-                title: "Correções",
                 items: ["Correção na exibição de valores de download"],
               },
             ],
@@ -1285,7 +1249,6 @@ export const pt = {
             highlights: [
               {
                 type: "features",
-                title: "Novas funcionalidades",
                 items: [
                   "Aviso de privacidade nas configurações",
                   "Exibição do SSID no Android",
@@ -1293,7 +1256,6 @@ export const pt = {
               },
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Adição de botão de atualização",
                   "Melhorias no sistema de temas",
@@ -1303,7 +1265,6 @@ export const pt = {
               },
               {
                 type: "fixes",
-                title: "Correções",
                 items: [
                   "Correção de traduções na tela inicial",
                   "Correção de valores de download e exibição",
@@ -1320,7 +1281,6 @@ export const pt = {
             highlights: [
               {
                 type: "features",
-                title: "Novas funcionalidades",
                 items: [
                   "Suporte a temas com persistência",
                   "Adição de feedback háptico",
@@ -1329,7 +1289,6 @@ export const pt = {
               },
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Melhoria na estrutura e layout da tela inicial",
                   "Ajustes nos headers do iOS e consistência visual",
@@ -1338,7 +1297,6 @@ export const pt = {
               },
               {
                 type: "infrastructure",
-                title: "Infraestrutura",
                 items: [
                   "Migração da lista de licenças para lista virtualizada",
                   "Melhorias na configuração do app",
@@ -1355,7 +1313,6 @@ export const pt = {
             highlights: [
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Melhoria nos nomes e estilos das configurações no Android",
                   "Refinamento da estrutura das configurações",
@@ -1372,7 +1329,6 @@ export const pt = {
             highlights: [
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Uso de cores dinâmicas Material 3 no Android",
                   "Adição de informações do dispositivo Android",
@@ -1380,7 +1336,6 @@ export const pt = {
               },
               {
                 type: "fixes",
-                title: "Correções",
                 items: [
                   "Correção de importação inválida de cores na tela About",
                 ],
@@ -1394,7 +1349,6 @@ export const pt = {
             highlights: [
               {
                 type: "fixes",
-                title: "Correções",
                 items: [
                   "Rollback da dependência do Sentry para uma versão estável",
                 ],
@@ -1408,7 +1362,6 @@ export const pt = {
             highlights: [
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: ["Adição de navegação baseada em abas"],
               },
             ],
@@ -1420,7 +1373,6 @@ export const pt = {
             highlights: [
               {
                 type: "infrastructure",
-                title: "Infraestrutura",
                 items: ["Adição do Sentry para monitoramento de falhas"],
               },
             ],
@@ -1433,7 +1385,6 @@ export const pt = {
             highlights: [
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Configuração do ícone do app baseada na variante",
                   "Configuração da splash screen baseada na variante",
@@ -1448,7 +1399,6 @@ export const pt = {
             highlights: [
               {
                 type: "infrastructure",
-                title: "Infraestrutura",
                 items: [
                   "Remoção das definições de cores da configuração do app",
                 ],
@@ -1464,7 +1414,6 @@ export const pt = {
             highlights: [
               {
                 type: "improvements",
-                title: "Melhorias",
                 items: [
                   "Migração para Expo SDK 55",
                   "Configuração de builds de desenvolvimento e preview",
@@ -1476,7 +1425,6 @@ export const pt = {
               },
               {
                 type: "infrastructure",
-                title: "Infraestrutura",
                 items: [
                   "Configuração de versionamento remoto via EAS",
                   "Workflows de CI para builds de preview",
