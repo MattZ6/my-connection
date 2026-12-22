@@ -1,9 +1,10 @@
+import CheckIcon from "@expo/material-symbols/check.xml";
 import {
   Column,
   Host,
+  Icon,
   ModalBottomSheet,
   type ModalBottomSheetRef,
-  RNHostView,
   Row,
   Shape,
   Spacer,
@@ -16,7 +17,6 @@ import {
   weight,
   width,
 } from "@expo/ui/jetpack-compose/modifiers";
-import { SymbolView } from "expo-symbols";
 import { useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native";
@@ -186,13 +186,11 @@ export function UpdateFrequencySheet({
                   <Spacer modifiers={[width(16)]} />
 
                   {option === value ? (
-                    <RNHostView matchContents>
-                      <SymbolView
-                        name={{ android: "check" }}
-                        size={22}
-                        tintColor={colors.content.base}
-                      />
-                    </RNHostView>
+                    <Icon
+                      source={CheckIcon}
+                      tint={colors.content.base}
+                      size={22}
+                    />
                   ) : (
                     <Spacer modifiers={[width(22)]} />
                   )}

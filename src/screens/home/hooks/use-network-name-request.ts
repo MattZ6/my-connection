@@ -1,7 +1,10 @@
+import NetworkManageIcon from "@expo/material-symbols/network_manage.xml";
+import WifiLockIcon from "@expo/material-symbols/wifi_lock.xml";
+import WifiOffIcon from "@expo/material-symbols/wifi_off.xml";
 import type { ModalBottomSheetRef } from "@expo/ui/jetpack-compose";
-import type { AndroidSymbol } from "expo-symbols";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import type { ImageSourcePropType } from "react-native";
 import type { LocationContextTypes } from "@/contexts/location/types";
 import { useHaptics } from "@/hooks/use-haptics";
 import { useLocation } from "@/hooks/use-location";
@@ -10,7 +13,8 @@ import { useNetworkUpdates } from "@/hooks/use-network-updates";
 import { LocationUtils } from "@/utils/location";
 
 export type NetworkNameSheet = {
-  icon: AndroidSymbol;
+  /** Material Symbol drawn by Compose inside the sheet. */
+  icon: ImageSourcePropType;
   title: string;
   message: string;
   actionTitle: string;
@@ -77,7 +81,7 @@ export function useNetworkNameRequest() {
     switch (stepKey) {
       case "permission_request":
         return {
-          icon: "network_manage",
+          icon: NetworkManageIcon,
           title: t("permission_request.title"),
           message: t("permission_request.message"),
           actionTitle: t("permission_request.action.title"),
@@ -85,7 +89,7 @@ export function useNetworkNameRequest() {
         };
       case "permission_blocked":
         return {
-          icon: "wifi_lock",
+          icon: WifiLockIcon,
           title: t("permission_blocked.title"),
           message: t("permission_blocked.message"),
           actionTitle: t("permission_blocked.action.title"),
@@ -93,7 +97,7 @@ export function useNetworkNameRequest() {
         };
       case "precision_required":
         return {
-          icon: "network_manage",
+          icon: NetworkManageIcon,
           title: t("precision_required.title"),
           message: t("precision_required.message"),
           actionTitle: t("precision_required.action.title"),
@@ -101,7 +105,7 @@ export function useNetworkNameRequest() {
         };
       case "location_off":
         return {
-          icon: "wifi_off",
+          icon: WifiOffIcon,
           title: t("location_off.title"),
           message: t("location_off.message"),
           actionTitle: t("location_off.action.title"),
