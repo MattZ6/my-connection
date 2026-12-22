@@ -789,7 +789,7 @@ export const es = {
             paragraphs: [
               "Esta versión trae atajos en el icono de la app y algunos detalles más sobre tu Wi-Fi.",
               "Mantén presionado el icono de la app para ir directo a los detalles de la conexión, las actualizaciones de red, las novedades o los comentarios. En los detalles de la conexión, la frecuencia dio lugar a la banda y al canal del Wi-Fi, que son más fáciles de comparar con tu router.",
-              "¡Gracias a todos por los comentarios! Como siempre, su uso y sus comentarios mejoran la app en cada detalle.",
+              "Los atajos en el icono eran algo que quería desde hace tiempo, y es muy bueno verlos por fin. ¿Tienes una idea para otro atajo? Envíala desde el propio atajo de comentarios.",
             ],
             highlights: [
               {
@@ -820,7 +820,7 @@ export const es = {
                 title: "Infraestructura",
                 items: [
                   "Versiones fijas en las verificaciones automáticas del proyecto.",
-                  "Una limpieza en el código.",
+                  "Se fue el código que la app ya no usaba, dejando el proyecto más ligero y fácil de evolucionar.",
                 ],
               },
             ],

@@ -791,7 +791,7 @@ export const pt = {
             paragraphs: [
               "Esta versão traz atalhos no ícone do app e mais alguns detalhes sobre o seu Wi-Fi.",
               "Toque e segure o ícone do app para ir direto para os detalhes da conexão, as atualizações de rede, as novidades ou o feedback. Nos detalhes da conexão, a frequência deu lugar à banda e ao canal do Wi-Fi, que são mais fáceis de comparar com o seu roteador.",
-              "Obrigado a todos pelo feedback! Como sempre, o uso e o feedback de vocês melhoram o app em cada detalhe.",
+              "Os atalhos no ícone eram uma vontade antiga, e é muito bom ver eles finalmente saindo do papel. Tem ideia de outro atalho? Manda pelo próprio atalho de feedback.",
             ],
             highlights: [
               {
@@ -822,7 +822,7 @@ export const pt = {
                 title: "Infraestrutura",
                 items: [
                   "Versões fixas nas verificações automáticas do projeto.",
-                  "Uma faxina no código.",
+                  "Saiu o código que o app não usava mais, deixando o projeto mais enxuto e fácil de evoluir.",
                 ],
               },
             ],

@@ -786,7 +786,7 @@ export const en = {
             paragraphs: [
               "This version brings shortcuts to the app icon and a few more details about your Wi-Fi.",
               "Touch and hold the app icon to jump straight to the connection details, network updates, what's new or feedback. In the connection details, the frequency gave way to the Wi-Fi band and channel, which are easier to compare with your router.",
-              "Thank you all for the feedback! As always, your use and feedback make the app better in every detail.",
+              "Shortcuts on the app icon were something I'd wanted for a while, and it's great to finally see them out. Have an idea for another shortcut? Send it through the feedback shortcut itself.",
             ],
             highlights: [
               {
@@ -817,7 +817,7 @@ export const en = {
                 title: "Infrastructure",
                 items: [
                   "Pinned versions in the project's automated checks.",
-                  "Some code cleanup.",
+                  "Code the app no longer used is gone, leaving the project leaner and easier to evolve.",
                 ],
               },
             ],
