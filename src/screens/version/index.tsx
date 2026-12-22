@@ -27,7 +27,6 @@ type HighlightType = "features" | "improvements" | "fixes" | "infrastructure";
 
 type Highlight = {
   type: HighlightType;
-  title: string;
   items: string[];
 };
 
@@ -42,14 +41,14 @@ export function VersionScreen({ version }: Props) {
   const insets = useSafeAreaInsets();
   const styles = useStyles((s) => getStyles(s, insets));
   const { t, i18n } = useTranslation("translation", {
-    keyPrefix: "changelog.versions",
+    keyPrefix: "changelog",
   });
 
-  const meta = t(`meta.${version}`, {
+  const meta = t(`versions.meta.${version}`, {
     returnObjects: true,
   }) as VersionMeta;
 
-  const content = t(`content.${version}`, {
+  const content = t(`versions.content.${version}`, {
     returnObjects: true,
   }) as VersionContent;
 
@@ -96,7 +95,7 @@ export function VersionScreen({ version }: Props) {
         {content.highlights.map((section) => (
           <HighlightSection
             key={section.type}
-            title={section.title}
+            title={t(`highlight_types.${section.type}`)}
             items={section.items}
           />
         ))}

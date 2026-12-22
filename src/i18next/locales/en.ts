@@ -622,6 +622,12 @@ export const en = {
           title: "Previous versions",
         },
       },
+      highlight_types: {
+        features: "New",
+        improvements: "Improvements",
+        fixes: "Fixes",
+        infrastructure: "Behind the scenes",
+      },
       versions: {
         meta: {
           "v1.1.0": {
@@ -791,7 +797,6 @@ export const en = {
             highlights: [
               {
                 type: "features",
-                title: "New features",
                 items: [
                   "Shortcuts on the app icon: connection details, network updates, what's new and feedback.",
                   "The connection details show the Wi-Fi band (2.4, 5 or 6 GHz) and channel in place of the frequency.",
@@ -799,7 +804,6 @@ export const en = {
               },
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Lists and cards now have separated rows with rounded corners, closer to the Android look.",
                   "Sheets use the app's own icons and a drag handle that follows the theme.",
@@ -807,14 +811,12 @@ export const en = {
               },
               {
                 type: "fixes",
-                title: "Fixes",
                 items: [
                   'If you turn on location from the quick settings with the sheet open, "Allow access" now notices it and shows the network name right away.',
                 ],
               },
               {
                 type: "infrastructure",
-                title: "Infrastructure",
                 items: [
                   "Pinned versions in the project's automated checks.",
                   "Code the app no longer used is gone, leaving the project leaner and easier to evolve.",
@@ -831,7 +833,6 @@ export const en = {
             highlights: [
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Both the licenses list and the versions list scroll more smoothly.",
                   'The "Not now" button in the network name sheet now gives a light vibration when tapped.',
@@ -839,7 +840,6 @@ export const en = {
               },
               {
                 type: "fixes",
-                title: "Fixes",
                 items: [
                   "The connection details sheet responds to taps again, like copying the IP, SSID and BSSID or allowing access, and scrolls when the content is taller than the screen.",
                   "After you allow location access, the sheet moves on to the next step, like turning on location, and closes by itself once everything is ready.",
@@ -849,7 +849,6 @@ export const en = {
               },
               {
                 type: "infrastructure",
-                title: "Infrastructure",
                 items: ["React Native updated to 0.89 and Expo to SDK 59."],
               },
             ],
@@ -863,7 +862,6 @@ export const en = {
             highlights: [
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "New privacy note at the end of Settings.",
                   "The Google Play and website links in About now show the Google Play logo and the app icon.",
@@ -873,7 +871,6 @@ export const en = {
               },
               {
                 type: "fixes",
-                title: "Fixes",
                 items: [
                   "Taps in View details keep working when the sheet expands, for example when the location note shows up.",
                   "The last lines in View details now scroll above the navigation bar.",
@@ -882,7 +879,6 @@ export const en = {
               },
               {
                 type: "infrastructure",
-                title: "Infrastructure",
                 items: [
                   "Licenses and Changelog now render with a faster list.",
                 ],
@@ -898,14 +894,12 @@ export const en = {
             highlights: [
               {
                 type: "features",
-                title: "New features",
                 items: [
                   "New app icon with a signal ring around the Wi-Fi symbol.",
                 ],
               },
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Copy the network name, BSSID and IP address from the connection details again.",
                   "The author section now sits at the end of the About screen.",
@@ -914,7 +908,6 @@ export const en = {
               },
               {
                 type: "fixes",
-                title: "Fixes",
                 items: [
                   "Fixed the position of the author photo on the About screen.",
                 ],
@@ -930,7 +923,6 @@ export const en = {
             highlights: [
               {
                 type: "features",
-                title: "New features",
                 items: [
                   "Redesigned Settings, organized in sections.",
                   "New Privacy section with optional crash reports, off by default.",
@@ -940,7 +932,6 @@ export const en = {
               },
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Redesigned Network updates, Location access, Appearance, Language, About and Licenses screens.",
                   "New switch design across the app.",
@@ -950,7 +941,6 @@ export const en = {
               },
               {
                 type: "infrastructure",
-                title: "Infrastructure",
                 items: [
                   "Crash reports no longer include screen recordings and remove network details before sending.",
                   "Removed Expo Insights and Expo Observe.",
@@ -967,7 +957,6 @@ export const en = {
             highlights: [
               {
                 type: "features",
-                title: "New features",
                 items: [
                   "Redesigned home screen with a signal strength ring.",
                   "Tips for weak signal, no internet access, slow links and more.",
@@ -977,7 +966,6 @@ export const en = {
               },
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Removed the tab bar: settings are one tap away from the home screen.",
                   "New Geist typeface across the app.",
@@ -987,7 +975,6 @@ export const en = {
               },
               {
                 type: "infrastructure",
-                title: "Infrastructure",
                 items: [
                   "Upgraded to Expo SDK 58.",
                   "Updated project dependencies.",
@@ -1003,7 +990,6 @@ export const en = {
             highlights: [
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Refined the preferences interface.",
                   "Improved the placement of settings controls.",
@@ -1021,7 +1007,6 @@ export const en = {
             highlights: [
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Improved project documentation and open-source guidelines.",
                   "Updated dependencies and development tooling.",
@@ -1031,7 +1016,6 @@ export const en = {
               },
               {
                 type: "fixes",
-                title: "Fixes",
                 items: [
                   "Fixed an incorrect external link on the privacy policy page.",
                   "Fixed lint issues across the project.",
@@ -1048,7 +1032,6 @@ export const en = {
             highlights: [
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Improved overall project stability.",
                   "Refined internal code quality and consistency.",
@@ -1057,7 +1040,6 @@ export const en = {
               },
               {
                 type: "fixes",
-                title: "Fixes",
                 items: ["Fixed an issue affecting the author section."],
               },
             ],
@@ -1071,7 +1053,6 @@ export const en = {
             highlights: [
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Reorganized Settings sections to improve navigation and discoverability.",
                   "Improved Dynamic Colors availability checks on supported Android devices.",
@@ -1080,7 +1061,6 @@ export const en = {
               },
               {
                 type: "infrastructure",
-                title: "Infrastructure",
                 items: [
                   "Configured Expo Observe for app observability.",
                   "Improved Android production submission workflow diagnostics.",
@@ -1099,7 +1079,6 @@ export const en = {
             highlights: [
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Expanded Android dynamic color support for SDK 31 and above.",
                   "Added missing cellular connection translations.",
@@ -1109,7 +1088,6 @@ export const en = {
               },
               {
                 type: "infrastructure",
-                title: "Infrastructure",
                 items: [
                   "Migrated the project to Expo SDK 56.",
                   "Migrated navigation imports from React Navigation to Expo Router.",
@@ -1120,7 +1098,6 @@ export const en = {
               },
               {
                 type: "fixes",
-                title: "Fixes",
                 items: [
                   "Removed unused descriptions from the cellular section.",
                   "Improved permission bottom sheet behavior after granting permissions.",
@@ -1136,7 +1113,6 @@ export const en = {
             highlights: [
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Removed unnecessary Android foreground location service permission",
                   "Updated project package name to the new namespace",
@@ -1153,7 +1129,6 @@ export const en = {
             highlights: [
               {
                 type: "features",
-                title: "New Features",
                 items: [
                   "Added animations to the refresh action",
                   "Added subtle entry animations to home cards",
@@ -1163,7 +1138,6 @@ export const en = {
               },
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Refined spacing in changelog items",
                   "Updated color palette for better visual consistency",
@@ -1171,7 +1145,6 @@ export const en = {
               },
               {
                 type: "infrastructure",
-                title: "Infrastructure",
                 items: [
                   "Revamped app icon and splash screen",
                   "Improved icon quality and sizing",
@@ -1188,14 +1161,12 @@ export const en = {
             highlights: [
               {
                 type: "features",
-                title: "New features",
                 items: [
                   "Added in-app changelog to track updates directly in the app",
                 ],
               },
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Improved typography with better letter spacing",
                   "Refined changelog metadata structure",
@@ -1203,7 +1174,6 @@ export const en = {
               },
               {
                 type: "infrastructure",
-                title: "Infrastructure",
                 items: [
                   "Refactored providers into a single structure",
                   "Updated dependencies",
@@ -1219,12 +1189,10 @@ export const en = {
             highlights: [
               {
                 type: "features",
-                title: "New features",
                 items: ["Added author section in About screen"],
               },
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Improved About screen sections",
                   "Added environment banner for dev and preview builds",
@@ -1233,7 +1201,6 @@ export const en = {
               },
               {
                 type: "fixes",
-                title: "Fixes",
                 items: ["Improved network updates behavior using refresh"],
               },
             ],
@@ -1246,7 +1213,6 @@ export const en = {
             highlights: [
               {
                 type: "features",
-                title: "New features",
                 items: [
                   "Added network updates manager",
                   "Added BSSID copy functionality",
@@ -1256,7 +1222,6 @@ export const en = {
               },
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Improved pressable feedback on Android",
                   "Added haptics preference setting",
@@ -1266,7 +1231,6 @@ export const en = {
               },
               {
                 type: "fixes",
-                title: "Fixes",
                 items: ["Fixed download value display issues"],
               },
             ],
@@ -1279,7 +1243,6 @@ export const en = {
             highlights: [
               {
                 type: "features",
-                title: "New features",
                 items: [
                   "Added privacy disclaimer in settings",
                   "Added SSID display on Android",
@@ -1287,7 +1250,6 @@ export const en = {
               },
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Added refresh button to home screen",
                   "Improved theme system and selection colors",
@@ -1297,7 +1259,6 @@ export const en = {
               },
               {
                 type: "fixes",
-                title: "Fixes",
                 items: [
                   "Fixed broken translations on the home screen",
                   "Fixed download speed and display issues",
@@ -1314,7 +1275,6 @@ export const en = {
             highlights: [
               {
                 type: "features",
-                title: "New features",
                 items: [
                   "Added theme support with persistence",
                   "Introduced haptic feedback",
@@ -1323,7 +1283,6 @@ export const en = {
               },
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Improved home screen layout and structure",
                   "Enhanced iOS headers and visual consistency",
@@ -1332,7 +1291,6 @@ export const en = {
               },
               {
                 type: "infrastructure",
-                title: "Infrastructure",
                 items: [
                   "Migrated licenses list to a virtualized list",
                   "Improved app configuration and platform targeting",
@@ -1349,7 +1307,6 @@ export const en = {
             highlights: [
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Improved settings naming and styles on Android",
                   "Refined settings structure and separation",
@@ -1366,7 +1323,6 @@ export const en = {
             highlights: [
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Adopted Material 3 dynamic colors on Android",
                   "Added Android device information details",
@@ -1374,7 +1330,6 @@ export const en = {
               },
               {
                 type: "fixes",
-                title: "Fixes",
                 items: ["Fixed invalid color token import in About screen"],
               },
             ],
@@ -1386,7 +1341,6 @@ export const en = {
             highlights: [
               {
                 type: "fixes",
-                title: "Fixes",
                 items: ["Rolled back Sentry dependency to a stable version"],
               },
             ],
@@ -1398,7 +1352,6 @@ export const en = {
             highlights: [
               {
                 type: "improvements",
-                title: "Improvements",
                 items: ["Added tabs navigation structure"],
               },
             ],
@@ -1410,7 +1363,6 @@ export const en = {
             highlights: [
               {
                 type: "infrastructure",
-                title: "Infrastructure",
                 items: ["Added Sentry for crash reporting and error tracking"],
               },
             ],
@@ -1423,7 +1375,6 @@ export const en = {
             highlights: [
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Configured app icon based on build variant",
                   "Configured splash screen based on build variant",
@@ -1438,7 +1389,6 @@ export const en = {
             highlights: [
               {
                 type: "infrastructure",
-                title: "Infrastructure",
                 items: ["Removed color definitions from app configuration"],
               },
             ],
@@ -1452,7 +1402,6 @@ export const en = {
             highlights: [
               {
                 type: "improvements",
-                title: "Improvements",
                 items: [
                   "Migrated to Expo SDK 55",
                   "Set up development and preview build pipelines",
@@ -1464,7 +1413,6 @@ export const en = {
               },
               {
                 type: "infrastructure",
-                title: "Infrastructure",
                 items: [
                   "Remote versioning setup via EAS",
                   "CI workflows for preview builds",
