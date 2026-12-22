@@ -27,7 +27,11 @@ export const en = {
     },
 
     home: {
-      simulation_badge: "Simulating: {{scenario}}",
+      simulation: {
+        active: "Simulating: {{scenario}}",
+        previous: "Previous network state",
+        next: "Next network state",
+      },
       header: {
         type: {
           wifi: "Wi-Fi",

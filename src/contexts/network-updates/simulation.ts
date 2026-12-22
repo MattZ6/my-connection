@@ -229,3 +229,20 @@ export function getSimulatedNetInfo(
       return null;
   }
 }
+
+/** Every scenario in list order, with `null` (the real network) first. */
+export const SIMULATION_ORDER: Array<SimulationScenario | null> = [
+  null,
+  ...Object.values(SIMULATION_SCENARIOS).flat(),
+];
+
+/** The scenario before or after the given one, wrapping around the ends. */
+export function getAdjacentScenario(
+  current: SimulationScenario | null,
+  step: 1 | -1,
+): SimulationScenario | null {
+  const index = SIMULATION_ORDER.indexOf(current);
+  const total = SIMULATION_ORDER.length;
+
+  return SIMULATION_ORDER[(index + step + total) % total];
+}

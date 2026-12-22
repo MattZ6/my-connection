@@ -27,7 +27,11 @@ export const pt = {
     },
 
     home: {
-      simulation_badge: "Simulando: {{scenario}}",
+      simulation: {
+        active: "Simulando: {{scenario}}",
+        previous: "Estado de rede anterior",
+        next: "Próximo estado de rede",
+      },
       header: {
         type: {
           wifi: "Wi-Fi",
