@@ -1,4 +1,4 @@
-import { Children, Fragment, isValidElement, type ReactNode } from "react";
+import { Children, isValidElement, type ReactNode } from "react";
 import { Text, View } from "react-native";
 
 import { useStyles } from "@/hooks/use-styles";
@@ -35,8 +35,9 @@ type ItemProps = {
 };
 
 /**
- * One row of a section card rendered by a list, where each row is its own
- * cell. Together with `SettingsSectionDivider` it looks like `SettingsSection`.
+ * One row (segment) of a section card: small corners, with the card's corners
+ * on the first and last rows. Lists render it per cell with
+ * `SettingsSectionDivider` in between, so they look like `SettingsSection`.
  */
 export function SettingsSectionItem({ index, total, children }: ItemProps) {
   const styles = useStyles(getStyles);
@@ -54,7 +55,7 @@ export function SettingsSectionItem({ index, total, children }: ItemProps) {
   );
 }
 
-/** The gap between two rows of a section card. */
+/** The gap between two rows of a section card, for list separators. */
 export function SettingsSectionDivider() {
   const styles = useStyles(getStyles);
 
@@ -82,10 +83,13 @@ export function SettingsSection({ title, count, children, footer }: Props) {
 
       <View style={styles.card}>
         {items.map((item, index) => (
-          <Fragment key={item.key ?? index}>
-            {index > 0 && <SettingsSectionDivider />}
+          <SettingsSectionItem
+            key={item.key ?? index}
+            index={index}
+            total={items.length}
+          >
             {item}
-          </Fragment>
+          </SettingsSectionItem>
         ))}
       </View>
 

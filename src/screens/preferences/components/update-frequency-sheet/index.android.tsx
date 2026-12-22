@@ -1,6 +1,5 @@
 import {
   Column,
-  HorizontalDivider,
   Host,
   ModalBottomSheet,
   type ModalBottomSheetRef,
@@ -18,7 +17,7 @@ import {
   width,
 } from "@expo/ui/jetpack-compose/modifiers";
 import { SymbolView } from "expo-symbols";
-import { Fragment, useCallback, useRef } from "react";
+import { useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -27,6 +26,7 @@ import type { NetworkUpdatesContextTypes } from "@/contexts/network-updates/type
 
 import { useHaptics } from "@/hooks/use-haptics";
 import { useTheme } from "@/hooks/use-theme";
+import { getSegmentCorners, SEGMENT_GAP } from "@/theme/segments";
 
 import {
   DEFAULT_UPDATE_FREQUENCY,
@@ -63,15 +63,6 @@ export function UpdateFrequencySheet({
   if (!isOpen) {
     return null;
   }
-
-  const cardShape = Shape.RoundedCorner({
-    cornerRadii: {
-      topStart: radii[6],
-      topEnd: radii[6],
-      bottomStart: radii[6],
-      bottomEnd: radii[6],
-    },
-  });
 
   const chipShape = Shape.RoundedCorner({
     cornerRadii: {
@@ -121,101 +112,94 @@ export function UpdateFrequencySheet({
             </Text>
           </Column>
 
-          <Surface
-            color={colors.surface.base}
-            shape={cardShape}
-            modifiers={[fillMaxWidth()]}
-          >
-            <Column>
-              {UPDATE_FREQUENCY_OPTIONS.map((option, index) => (
-                <Fragment key={option}>
-                  {index > 0 && (
-                    <HorizontalDivider
-                      thickness={2}
-                      color={colors.surface.elevated}
-                    />
-                  )}
-
-                  <Surface
-                    color="transparent"
-                    selected={option === value}
-                    onClick={() => handleSelect(option)}
-                    modifiers={[fillMaxWidth()]}
+          <Column verticalArrangement={{ spacedBy: SEGMENT_GAP }}>
+            {UPDATE_FREQUENCY_OPTIONS.map((option, index) => (
+              <Surface
+                key={option}
+                color={colors.surface.base}
+                shape={Shape.RoundedCorner({
+                  cornerRadii: getSegmentCorners(
+                    index,
+                    UPDATE_FREQUENCY_OPTIONS.length,
+                    radii[6],
+                  ),
+                })}
+                selected={option === value}
+                onClick={() => handleSelect(option)}
+                modifiers={[fillMaxWidth()]}
+              >
+                <Row
+                  verticalAlignment="center"
+                  modifiers={[fillMaxWidth(), padding(16, 14, 16, 14)]}
+                >
+                  <Column
+                    verticalArrangement={{ spacedBy: 2 }}
+                    modifiers={[weight(1)]}
                   >
                     <Row
                       verticalAlignment="center"
-                      modifiers={[fillMaxWidth(), padding(16, 14, 16, 14)]}
+                      horizontalArrangement={{ spacedBy: 8 }}
                     >
-                      <Column
-                        verticalArrangement={{ spacedBy: 2 }}
-                        modifiers={[weight(1)]}
+                      <Text
+                        color={colors.content.base.toString()}
+                        style={{
+                          fontFamily: fontFamily.mono.regular,
+                          fontSize: 15,
+                          lineHeight: 20,
+                        }}
                       >
-                        <Row
-                          verticalAlignment="center"
-                          horizontalArrangement={{ spacedBy: 8 }}
+                        {option}
+                      </Text>
+
+                      {option === DEFAULT_UPDATE_FREQUENCY && (
+                        <Surface
+                          color={colors.surface.elevated}
+                          shape={chipShape}
                         >
                           <Text
-                            color={colors.content.base.toString()}
+                            color={colors.content.muted.toString()}
                             style={{
-                              fontFamily: fontFamily.mono.regular,
-                              fontSize: 15,
-                              lineHeight: 20,
+                              fontFamily: fontFamily.regular,
+                              fontSize: 11,
+                              lineHeight: 16,
                             }}
+                            modifiers={[padding(8, 1, 8, 1)]}
                           >
-                            {option}
+                            {t("default")}
                           </Text>
-
-                          {option === DEFAULT_UPDATE_FREQUENCY && (
-                            <Surface
-                              color={colors.surface.elevated}
-                              shape={chipShape}
-                            >
-                              <Text
-                                color={colors.content.muted.toString()}
-                                style={{
-                                  fontFamily: fontFamily.regular,
-                                  fontSize: 11,
-                                  lineHeight: 16,
-                                }}
-                                modifiers={[padding(8, 1, 8, 1)]}
-                              >
-                                {t("default")}
-                              </Text>
-                            </Surface>
-                          )}
-                        </Row>
-
-                        <Text
-                          color={colors.content.muted.toString()}
-                          style={{
-                            fontFamily: fontFamily.regular,
-                            fontSize: 13,
-                            lineHeight: 18,
-                          }}
-                        >
-                          {t(`options.${option}`)}
-                        </Text>
-                      </Column>
-
-                      <Spacer modifiers={[width(16)]} />
-
-                      {option === value ? (
-                        <RNHostView matchContents>
-                          <SymbolView
-                            name={{ android: "check" }}
-                            size={22}
-                            tintColor={colors.content.base}
-                          />
-                        </RNHostView>
-                      ) : (
-                        <Spacer modifiers={[width(22)]} />
+                        </Surface>
                       )}
                     </Row>
-                  </Surface>
-                </Fragment>
-              ))}
-            </Column>
-          </Surface>
+
+                    <Text
+                      color={colors.content.muted.toString()}
+                      style={{
+                        fontFamily: fontFamily.regular,
+                        fontSize: 13,
+                        lineHeight: 18,
+                      }}
+                    >
+                      {t(`options.${option}`)}
+                    </Text>
+                  </Column>
+
+                  <Spacer modifiers={[width(16)]} />
+
+                  {option === value ? (
+                    <RNHostView matchContents>
+                      <SymbolView
+                        name={{ android: "check" }}
+                        size={22}
+                        tintColor={colors.content.base}
+                      />
+                    </RNHostView>
+                  ) : (
+                    <Spacer modifiers={[width(22)]} />
+                  )}
+                </Row>
+              </Surface>
+            ))}
+          </Column>
         </Column>
       </ModalBottomSheet>
     </Host>
