@@ -624,6 +624,12 @@ export const en = {
       },
       versions: {
         meta: {
+          "v1.1.0": {
+            title: "Shortcuts and details",
+            date: "2026-12-22",
+            description:
+              "Shortcuts on the app icon, the Wi-Fi band and channel, and a more polished look.",
+          },
           "v1.0.1": {
             title: "Polish and fixes",
             date: "2026-12-21",
@@ -776,6 +782,46 @@ export const en = {
           },
         },
         content: {
+          "v1.1.0": {
+            paragraphs: [
+              "This version brings shortcuts to the app icon and a few more details about your Wi-Fi.",
+              "Touch and hold the app icon to jump straight to the connection details, network updates, what's new or feedback. In the connection details, the frequency gave way to the Wi-Fi band and channel, which are easier to compare with your router.",
+              "Thank you all for the feedback! As always, your use and feedback make the app better in every detail.",
+            ],
+            highlights: [
+              {
+                type: "features",
+                title: "New features",
+                items: [
+                  "Shortcuts on the app icon: connection details, network updates, what's new and feedback.",
+                  "The connection details show the Wi-Fi band (2.4, 5 or 6 GHz) and channel in place of the frequency.",
+                ],
+              },
+              {
+                type: "improvements",
+                title: "Improvements",
+                items: [
+                  "Lists and cards now have separated rows with rounded corners, closer to the Android look.",
+                  "Sheets use the app's own icons and a drag handle that follows the theme.",
+                ],
+              },
+              {
+                type: "fixes",
+                title: "Fixes",
+                items: [
+                  'If you turn on location from the quick settings with the sheet open, "Allow access" now notices it and shows the network name right away.',
+                ],
+              },
+              {
+                type: "infrastructure",
+                title: "Infrastructure",
+                items: [
+                  "Pinned versions in the project's automated checks.",
+                  "Some code cleanup.",
+                ],
+              },
+            ],
+          },
           "v1.0.1": {
             paragraphs: [
               "This version brings a few quality-of-life tweaks to the flows you already use.",

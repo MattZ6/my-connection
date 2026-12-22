@@ -627,6 +627,12 @@ export const es = {
       },
       versions: {
         meta: {
+          "v1.1.0": {
+            title: "Atajos y detalles",
+            date: "2026-12-22",
+            description:
+              "Atajos en el icono de la app, la banda y el canal del Wi-Fi y un aspecto más cuidado.",
+          },
           "v1.0.1": {
             title: "Pulido y correcciones",
             date: "2026-12-21",
@@ -779,6 +785,46 @@ export const es = {
           },
         },
         content: {
+          "v1.1.0": {
+            paragraphs: [
+              "Esta versión trae atajos en el icono de la app y algunos detalles más sobre tu Wi-Fi.",
+              "Mantén presionado el icono de la app para ir directo a los detalles de la conexión, las actualizaciones de red, las novedades o los comentarios. En los detalles de la conexión, la frecuencia dio lugar a la banda y al canal del Wi-Fi, que son más fáciles de comparar con tu router.",
+              "¡Gracias a todos por los comentarios! Como siempre, su uso y sus comentarios mejoran la app en cada detalle.",
+            ],
+            highlights: [
+              {
+                type: "features",
+                title: "Novedades",
+                items: [
+                  "Atajos en el icono de la app: detalles de la conexión, actualizaciones de red, novedades y comentarios.",
+                  "Los detalles de la conexión muestran la banda (2,4, 5 o 6 GHz) y el canal del Wi-Fi en lugar de la frecuencia.",
+                ],
+              },
+              {
+                type: "improvements",
+                title: "Mejoras",
+                items: [
+                  "Las listas y tarjetas ahora tienen filas separadas con esquinas redondeadas, más cerca del aspecto de Android.",
+                  "Las hojas usan los iconos de la propia app y un asa de arrastre que sigue el tema.",
+                ],
+              },
+              {
+                type: "fixes",
+                title: "Correcciones",
+                items: [
+                  'Si activas la ubicación desde la configuración rápida con la hoja abierta, "Permitir acceso" ahora lo nota y muestra el nombre de la red enseguida.',
+                ],
+              },
+              {
+                type: "infrastructure",
+                title: "Infraestructura",
+                items: [
+                  "Versiones fijas en las verificaciones automáticas del proyecto.",
+                  "Una limpieza en el código.",
+                ],
+              },
+            ],
+          },
           "v1.0.1": {
             paragraphs: [
               "Esta versión trae algunos ajustes de calidad de vida a los flujos que ya existen.",
