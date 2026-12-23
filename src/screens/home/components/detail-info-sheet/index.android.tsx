@@ -92,6 +92,9 @@ export function DetailInfoSheet({ topic, onClose }: DetailInfoSheetProps) {
       <ModalBottomSheet
         ref={sheetRef}
         onDismissRequest={onClose}
+        // Short reads, so open them whole. Not `skipPartiallyExpanded`,
+        // which makes tall sheets shake.
+        initialFullyExpanded
         containerColor={colors.surface.elevated}
         contentColor={colors.content.base}
       >
@@ -155,11 +158,6 @@ export function DetailInfoSheet({ topic, onClose }: DetailInfoSheetProps) {
                       radii[6],
                     ),
                   })}
-                  border={
-                    item.isCurrent
-                      ? { width: 1, color: colors.border.default }
-                      : undefined
-                  }
                   modifiers={[fillMaxWidth()]}
                 >
                   <Row
@@ -181,7 +179,7 @@ export function DetailInfoSheet({ topic, onClose }: DetailInfoSheetProps) {
                     </Box>
 
                     <Column
-                      verticalArrangement={{ spacedBy: 2 }}
+                      verticalArrangement={{ spacedBy: 4 }}
                       modifiers={[weight(1)]}
                     >
                       <Row
@@ -212,7 +210,7 @@ export function DetailInfoSheet({ topic, onClose }: DetailInfoSheetProps) {
                                 fontSize: fontSizes.label.fontSize,
                                 lineHeight: fontSizes.label.lineHeight,
                               }}
-                              modifiers={[padding(8, 1, 8, 1)]}
+                              modifiers={[padding(10, 3, 10, 3)]}
                             >
                               {t("current")}
                             </Text>
@@ -222,7 +220,7 @@ export function DetailInfoSheet({ topic, onClose }: DetailInfoSheetProps) {
 
                       <Text
                         color={colors.content.muted.toString()}
-                        style={bodySmall}
+                        style={{ ...bodySmall, lineHeight: 20 }}
                       >
                         {t(`${info.kind}.items.${item.key}.description`)}
                       </Text>
