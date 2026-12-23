@@ -38,11 +38,12 @@ const RSSI_RANGES: (Option & { min: number })[] = [
   { key: "very_weak", tone: "danger", min: Number.NEGATIVE_INFINITY },
 ];
 
-// Bands are trade-offs (reach vs. speed), so none is marked as good or bad.
+// Fastest first, like the other sheets. Still trade-offs (2.4 GHz reaches
+// farther), so none is marked as good or bad.
 const BAND_OPTIONS: Option[] = [
-  { key: "2_4", tone: "neutral" },
-  { key: "5", tone: "neutral" },
   { key: "6", tone: "neutral" },
+  { key: "5", tone: "neutral" },
+  { key: "2_4", tone: "neutral" },
 ];
 
 // What each direction means; there is no "current" one.
