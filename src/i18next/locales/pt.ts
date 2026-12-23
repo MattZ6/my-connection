@@ -143,6 +143,146 @@ export const pt = {
           },
           link_speed: "{{ download }} / {{ upload }} Mbps",
         },
+        info: {
+          current: "Sua rede",
+          ideal: "O ideal",
+          rssi: {
+            title: "Sinal em dBm",
+            intro:
+              "O dBm mede a força com que o sinal do roteador chega ao seu celular.\n\nÉ sempre negativo e, quanto mais perto de zero, mais forte. Cada 10 dBm mais perto de zero é um sinal 10 vezes mais forte.",
+            ideal:
+              "-67 dBm ou mais, para chamadas de vídeo e streaming sem engasgos. Se o seu estiver abaixo disso, tente chegar mais perto do roteador ou se afastar de paredes, espelhos e eletrodomésticos.",
+            items: {
+              excellent: {
+                label: "-50 dBm ou mais",
+                description:
+                  "Excelente. Geralmente quer dizer que você está perto do roteador.",
+              },
+              good: {
+                label: "-50 a -67 dBm",
+                description:
+                  "Bom. Dá conta de chamadas de vídeo, streaming e jogos.",
+              },
+              fair: {
+                label: "-67 a -75 dBm",
+                description:
+                  "Regular. Tranquilo para navegar e trocar mensagens, mas chamadas podem travar.",
+              },
+              weak: {
+                label: "-75 a -85 dBm",
+                description:
+                  "Fraco. As páginas demoram a carregar e a conexão pode cair.",
+              },
+              very_weak: {
+                label: "Abaixo de -85 dBm",
+                description: "Muito fraco. Quase não dá para usar.",
+              },
+            },
+          },
+          standard: {
+            title: "Padrão Wi-Fi",
+            intro:
+              "A geração do Wi-Fi que o celular e o roteador usam para conversar. Cada nova geração é mais rápida e aguenta mais aparelhos ao mesmo tempo.\n\nA conexão usa o padrão mais novo que os dois suportam.",
+            ideal:
+              "Wi-Fi 6 ou mais novo. O Wi-Fi 5 ainda atende bem a maioria das pessoas. Um padrão mais novo só ajuda quando o roteador e o celular suportam.",
+            items: {
+              wifi_7: {
+                label: "Wi-Fi 7 (802.11be)",
+                description:
+                  "O mais novo. Usa várias bandas ao mesmo tempo, com mais velocidade e menos latência.",
+              },
+              wifi_6e: {
+                label: "Wi-Fi 6E (802.11ax)",
+                description:
+                  "O Wi-Fi 6 na banda de 6 GHz, mais rápida e menos congestionada, mas com alcance menor.",
+              },
+              wifi_6: {
+                label: "Wi-Fi 6 (802.11ax)",
+                description:
+                  "Lida bem com muitos aparelhos conectados e economiza a bateria do celular.",
+              },
+              wifi_5: {
+                label: "Wi-Fi 5 (802.11ac)",
+                description:
+                  "Ainda dá conta de streaming e chamadas de vídeo na maioria das casas.",
+              },
+              wifi_4: {
+                label: "Wi-Fi 4 (802.11n)",
+                description:
+                  "Mais antigo e mais lento, comum na banda de 2,4 GHz. Serve para navegar.",
+              },
+              legacy: {
+                label: "802.11a/b/g",
+                description: "Muito antigo e lento, de antes de 2009.",
+              },
+              wigig: {
+                label: "WiGig (802.11ad)",
+                description:
+                  "Usa a banda de 60 GHz. Muito rápido, mas só no mesmo cômodo.",
+              },
+            },
+          },
+          security: {
+            title: "Segurança",
+            intro:
+              "Como a rede protege os dados entre o celular e o roteador, para que ninguém por perto consiga ler.",
+            ideal:
+              "WPA3, ou WPA2 com uma senha longa quando o roteador ou algum aparelho não suporta WPA3. Dá para mudar isso nas configurações do roteador.",
+            risk: {
+              open: "Esta rede não tem criptografia. A maioria dos apps e sites protege os próprios dados, mas evite digitar senhas ou dados do banco aqui, ou use uma VPN.",
+              wep: "O WEP já não protege a rede. Se o roteador for seu, mude para WPA2 ou WPA3 nas configurações dele.",
+            },
+            items: {
+              wpa3: {
+                label: "WPA3",
+                description:
+                  "O mais recente e o mais difícil de quebrar, mesmo com uma senha simples.",
+              },
+              wpa_wpa2: {
+                label: "WPA/WPA2",
+                description:
+                  "Comum e seguro com uma senha longa. O Android mostra WPA e WPA2 juntos.",
+              },
+              enterprise: {
+                label: "Enterprise",
+                description:
+                  "Usado em empresas e universidades. Cada pessoa entra com a própria conta.",
+              },
+              owe: {
+                label: "Enhanced Open (OWE)",
+                description:
+                  "Sem senha, mas com a conexão criptografada. Aparece em cafés e aeroportos.",
+              },
+              wep: {
+                label: "WEP",
+                description: "Ultrapassado. Pode ser quebrado em minutos.",
+              },
+              open: {
+                label: "Aberta",
+                description:
+                  "Sem senha e sem criptografia. Quem estiver por perto pode ver o que apps e sites não protegem por conta própria.",
+              },
+              passpoint: {
+                label: "Passpoint",
+                description:
+                  "Entra sozinho em redes parceiras, com a mesma proteção do Enterprise.",
+              },
+              dpp: {
+                label: "Wi-Fi Easy Connect",
+                description:
+                  "Os aparelhos entram com um QR code, com a mesma proteção do WPA3.",
+              },
+              wapi: {
+                label: "WAPI",
+                description: "Um padrão chinês, usado principalmente na China.",
+              },
+              other: {
+                label: "Outra",
+                description: "Um tipo que o Android não detalha.",
+              },
+            },
+          },
+        },
         notes: {
           hidden_network:
             "O Android só compartilha o nome do Wi-Fi e o BSSID com apps que têm acesso à localização. Sua localização nunca é armazenada nem compartilhada.",

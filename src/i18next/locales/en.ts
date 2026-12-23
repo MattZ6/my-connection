@@ -143,6 +143,145 @@ export const en = {
           },
           link_speed: "{{ download }} / {{ upload }} Mbps",
         },
+        info: {
+          current: "Your network",
+          ideal: "What's ideal",
+          rssi: {
+            title: "Signal in dBm",
+            intro:
+              "dBm measures how strong the router's signal is when it reaches your phone.\n\nIt's always negative, and the closer to zero, the stronger. Every 10 dBm closer to zero is a signal 10 times stronger.",
+            ideal:
+              "-67 dBm or higher, for video calls and streaming without hiccups. If yours is lower, try moving closer to the router or away from walls, mirrors and appliances.",
+            items: {
+              excellent: {
+                label: "-50 dBm or higher",
+                description:
+                  "Excellent. Usually means you're close to the router.",
+              },
+              good: {
+                label: "-50 to -67 dBm",
+                description: "Good. Handles video calls, streaming and games.",
+              },
+              fair: {
+                label: "-67 to -75 dBm",
+                description:
+                  "Fair. Fine for browsing and messages, but calls may stutter.",
+              },
+              weak: {
+                label: "-75 to -85 dBm",
+                description:
+                  "Weak. Pages load slowly and the connection may drop.",
+              },
+              very_weak: {
+                label: "Below -85 dBm",
+                description: "Very weak. Barely usable.",
+              },
+            },
+          },
+          standard: {
+            title: "Wi-Fi standard",
+            intro:
+              "The Wi-Fi generation your phone and router use to talk to each other. Each new one is faster and handles more devices at once.\n\nThe connection uses the newest standard that both support.",
+            ideal:
+              "Wi-Fi 6 or newer. Wi-Fi 5 still works well for most people. A newer standard only helps when both the router and the phone support it.",
+            items: {
+              wifi_7: {
+                label: "Wi-Fi 7 (802.11be)",
+                description:
+                  "The newest. Uses several bands at once for more speed and lower latency.",
+              },
+              wifi_6e: {
+                label: "Wi-Fi 6E (802.11ax)",
+                description:
+                  "Wi-Fi 6 on the 6 GHz band, which is faster and less crowded but has a shorter reach.",
+              },
+              wifi_6: {
+                label: "Wi-Fi 6 (802.11ax)",
+                description:
+                  "Handles many connected devices well and saves your phone's battery.",
+              },
+              wifi_5: {
+                label: "Wi-Fi 5 (802.11ac)",
+                description:
+                  "Still handles streaming and video calls well in most homes.",
+              },
+              wifi_4: {
+                label: "Wi-Fi 4 (802.11n)",
+                description:
+                  "Older and slower, common on the 2.4 GHz band. Fine for browsing.",
+              },
+              legacy: {
+                label: "802.11a/b/g",
+                description: "Very old and slow, from before 2009.",
+              },
+              wigig: {
+                label: "WiGig (802.11ad)",
+                description:
+                  "Uses the 60 GHz band. Very fast, but only within the same room.",
+              },
+            },
+          },
+          security: {
+            title: "Security",
+            intro:
+              "How the network protects the data between your phone and the router, so people nearby can't read it.",
+            ideal:
+              "WPA3, or WPA2 with a long password when the router or one of your devices doesn't support WPA3. You can change this in the router's settings.",
+            risk: {
+              open: "This network has no encryption. Most apps and sites still protect their own data, but avoid entering passwords or bank details here, or use a VPN.",
+              wep: "WEP no longer protects the network. If the router is yours, switch to WPA2 or WPA3 in its settings.",
+            },
+            items: {
+              wpa3: {
+                label: "WPA3",
+                description:
+                  "The most recent and the hardest to break, even with a simple password.",
+              },
+              wpa_wpa2: {
+                label: "WPA/WPA2",
+                description:
+                  "Common and safe with a long password. Android shows WPA and WPA2 together.",
+              },
+              enterprise: {
+                label: "Enterprise",
+                description:
+                  "Used at work and universities. Each person signs in with their own account.",
+              },
+              owe: {
+                label: "Enhanced Open (OWE)",
+                description:
+                  "No password, but the connection is encrypted. Seen in cafés and airports.",
+              },
+              wep: {
+                label: "WEP",
+                description: "Outdated. Can be broken in minutes.",
+              },
+              open: {
+                label: "Open",
+                description:
+                  "No password and no encryption. People nearby can see what apps and sites don't protect themselves.",
+              },
+              passpoint: {
+                label: "Passpoint",
+                description:
+                  "Joins partner networks automatically, with the same protection as Enterprise.",
+              },
+              dpp: {
+                label: "Wi-Fi Easy Connect",
+                description:
+                  "Devices join with a QR code, with the same protection as WPA3.",
+              },
+              wapi: {
+                label: "WAPI",
+                description: "A Chinese standard, mostly used in China.",
+              },
+              other: {
+                label: "Other",
+                description: "A type Android doesn't describe in detail.",
+              },
+            },
+          },
+        },
         notes: {
           hidden_network:
             "Android only shares the Wi-Fi name and BSSID with apps that have location access. Your location is never stored or shared.",
