@@ -1,0 +1,6 @@
+{
+  "name": "wifi-details",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reads the Wi-Fi details NetInfo does not share: RSSI in dBm, Wi-Fi standard and security type."
+}

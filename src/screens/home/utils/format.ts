@@ -1,3 +1,5 @@
+import type { WifiStandard } from "@/libs/wifi-details";
+
 export type WifiBand = "2_4" | "5" | "6";
 
 /** The Wi-Fi band of a frequency in MHz, or null outside the known bands. */
@@ -53,4 +55,28 @@ export function getLinkSpeeds(details: {
   }
 
   return { download, upload };
+}
+
+/**
+ * The Wi-Fi Alliance name of a standard with its IEEE name, such as
+ * "Wi-Fi 6 (802.11ax)". Wi-Fi 6 on the 6 GHz band is Wi-Fi 6E.
+ */
+export function getWifiStandardLabel(
+  standard: WifiStandard,
+  band: WifiBand | null,
+) {
+  switch (standard) {
+    case "legacy":
+      return "802.11a/b/g";
+    case "11n":
+      return "Wi-Fi 4 (802.11n)";
+    case "11ac":
+      return "Wi-Fi 5 (802.11ac)";
+    case "11ax":
+      return band === "6" ? "Wi-Fi 6E (802.11ax)" : "Wi-Fi 6 (802.11ax)";
+    case "11ad":
+      return "WiGig (802.11ad)";
+    case "11be":
+      return "Wi-Fi 7 (802.11be)";
+  }
 }

@@ -27,13 +27,16 @@ export function HomeScreen() {
   const safeInsets = useSafeAreaInsets();
   const styles = useStyles((config) => getStyles(config, safeInsets));
 
-  const { netInfo } = useNetworkUpdates();
+  const { netInfo, wifiDetails } = useNetworkUpdates();
   const { hint, dismiss } = useConnectionHint(netInfo);
   const networkName = useNetworkNameRequest();
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isDetailsPending, setIsDetailsPending] = useState(false);
 
-  const details = useMemo(() => getConnectionDetails(netInfo), [netInfo]);
+  const details = useMemo(
+    () => getConnectionDetails(netInfo, wifiDetails),
+    [netInfo, wifiDetails],
+  );
 
   // Offline and unknown states have nothing to detail.
   const hasDetails =

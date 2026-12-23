@@ -1,4 +1,8 @@
-import NetInfo, { type NetInfoState } from "@react-native-community/netinfo";
+import NetInfo, {
+  type NetInfoState,
+  NetInfoStateType,
+} from "@react-native-community/netinfo";
+import * as Sentry from "@sentry/react-native";
 import {
   createContext,
   useCallback,
@@ -9,11 +13,13 @@ import {
 } from "react";
 import { AppState } from "react-native";
 
+import { getWifiDetails, type WifiDetails } from "@/libs/wifi-details";
+
 import { SettingsRepository } from "@/repositories/settings";
 
 import { isTestingBuild } from "@/utils/environment";
 
-import { getSimulatedNetInfo, type SimulationScenario } from "./simulation";
+import { getSimulatedNetwork, type SimulationScenario } from "./simulation";
 
 import type {
   NetworkUpdatesContextTypes,
@@ -37,6 +43,8 @@ export function NetworkUpdatesProvider({
   const appStateRef = useRef(AppState.currentState);
 
   const [netInfo, setNetInfo] = useState<NetInfoState | null>(null);
+  const [wifiDetails, setWifiDetails] = useState<WifiDetails | null>(null);
+  const readIdRef = useRef(0);
   const [automaticUpdatesOn, setAutomaticUpdatesOn] = useState(() => {
     const storedValue =
       SettingsRepository.getNetworkAutomaticUpdatesEnabledValue();
@@ -149,8 +157,21 @@ export function NetworkUpdatesProvider({
   }, []);
 
   useEffect(() => {
-    const unsubscribe = NetInfo.addEventListener((state) => {
+    // Every NetInfo reading (refreshes included) also reads the Wi-Fi details
+    // NetInfo does not share, so both always describe the same moment.
+    const unsubscribe = NetInfo.addEventListener(async (state) => {
+      const readId = ++readIdRef.current;
+
+      const details =
+        state.type === NetInfoStateType.wifi ? await readWifiDetails() : null;
+
+      // A newer reading came in while this one waited.
+      if (readId !== readIdRef.current) {
+        return;
+      }
+
       setNetInfo(state);
+      setWifiDetails(details);
 
       if (!simulationRef.current) {
         setLastUpdated(new Date());
@@ -172,14 +193,17 @@ export function NetworkUpdatesProvider({
     [updateFrequency],
   );
 
-  const simulatedNetInfo = useMemo(
-    () => (simulation ? getSimulatedNetInfo(simulation) : null),
+  const simulatedNetwork = useMemo(
+    () => (simulation ? getSimulatedNetwork(simulation) : null),
     [simulation],
   );
 
   const contextValue = useMemo<NetworkUpdatesContextTypes.Context>(
     () => ({
-      netInfo: simulation ? simulatedNetInfo : netInfo,
+      netInfo: simulatedNetwork ? simulatedNetwork.netInfo : netInfo,
+      wifiDetails: simulatedNetwork
+        ? simulatedNetwork.wifiDetails
+        : wifiDetails,
       simulation,
       changeSimulation,
       automaticUpdatesOn,
@@ -191,8 +215,9 @@ export function NetworkUpdatesProvider({
     }),
     [
       netInfo,
+      wifiDetails,
       simulation,
-      simulatedNetInfo,
+      simulatedNetwork,
       changeSimulation,
       automaticUpdatesOn,
       updateFrequency,
@@ -208,6 +233,27 @@ export function NetworkUpdatesProvider({
       {children}
     </NetworkUpdatesContext.Provider>
   );
+}
+
+let hasReportedWifiDetailsError = false;
+
+/**
+ * The extra Wi-Fi details are optional: when reading them fails, only their
+ * rows are left out of the details.
+ */
+async function readWifiDetails() {
+  try {
+    return await getWifiDetails();
+  } catch (error) {
+    // Readings repeat every few seconds, so one report is enough. Only reaches
+    // Sentry when crash reports are on (no-op otherwise).
+    if (!hasReportedWifiDetailsError) {
+      hasReportedWifiDetailsError = true;
+      Sentry.captureException(error);
+    }
+
+    return null;
+  }
 }
 
 function mapUpdateFrequencyToMilliseconds(
