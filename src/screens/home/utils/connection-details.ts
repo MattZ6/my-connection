@@ -91,6 +91,7 @@ function propertiesGroup(
     {
       label: "metered",
       value: { kind: "metered", value: isConnectionExpensive },
+      info: { kind: "metered", isMetered: isConnectionExpensive },
     },
     {
       label: "internet",
@@ -164,6 +165,7 @@ export function getConnectionDetails(
               upload: String(speeds.upload ?? "—"),
             },
           },
+          info: { kind: "link_speed" },
         });
       }
 
@@ -212,10 +214,13 @@ export function getConnectionDetails(
           value: band
             ? { kind: "translated", key: `details.values.band.${band}` }
             : EMPTY,
+          info: { kind: "band", band },
         },
         {
           label: "channel",
           value: mono(channel !== null ? String(channel) : null),
+          // Channels are explained in the band sheet.
+          info: { kind: "band", band },
         },
       );
 

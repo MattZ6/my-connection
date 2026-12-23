@@ -80,7 +80,7 @@ export const es = {
         checking: "Verificando internet…",
       },
       link_speed: {
-        title: "Velocidad del enlace",
+        title: "Velocidad del Wi-Fi",
         unit: "Mbps",
         download: "Descarga",
         upload: "Subida",
@@ -110,7 +110,7 @@ export const es = {
           security: "Seguridad",
           strength: "Intensidad",
           rssi: "Señal",
-          link_speed: "Velocidad ↓ / ↑",
+          link_speed: "Velocidad del Wi-Fi",
           ip_address: "Dirección IP",
           subnet: "Máscara de subred",
           carrier: "Operador",
@@ -141,7 +141,7 @@ export const es = {
             dpp: "Wi-Fi Easy Connect",
             other: "Otra",
           },
-          link_speed: "{{ download }} / {{ upload }} Mbps",
+          link_speed: "↓ {{ download }} / ↑ {{ upload }} Mbps",
         },
         info: {
           current: "Tu red",
@@ -151,31 +151,27 @@ export const es = {
             intro:
               "El dBm mide la fuerza con la que la señal del router llega a tu teléfono.\n\nSiempre es negativo y, cuanto más cerca de cero, más fuerte. Cada 10 dBm más cerca de cero es una señal 10 veces más fuerte.",
             ideal:
-              "-67 dBm o más, para videollamadas y streaming sin cortes. Si la tuya está por debajo, prueba acercarte al router o alejarte de paredes, espejos y electrodomésticos.",
+              "-70 dBm o más, el rango que la pantalla de Inicio llama Excelente. Si la tuya está por debajo, prueba acercarte al router o alejarte de paredes, espejos y electrodomésticos.",
             items: {
               excellent: {
-                label: "-50 dBm o más",
+                label: "-70 dBm o más",
                 description:
-                  "Excelente. Suele significar que estás cerca del router.",
+                  "Excelente. Aguanta videollamadas, streaming y juegos.",
               },
               good: {
-                label: "-50 a -67 dBm",
+                label: "-71 a -81 dBm",
                 description:
-                  "Buena. Aguanta videollamadas, streaming y juegos.",
+                  "Bueno. Va bien para navegar y ver videos, pero las llamadas pueden entrecortarse a veces.",
               },
               fair: {
-                label: "-67 a -75 dBm",
+                label: "-82 a -90 dBm",
                 description:
-                  "Regular. Va bien para navegar y mensajes, pero las llamadas pueden entrecortarse.",
+                  "Regular. Las páginas cargan lento, y las llamadas y los videos pueden congelarse.",
               },
               weak: {
-                label: "-75 a -85 dBm",
+                label: "Menos de -90 dBm",
                 description:
-                  "Débil. Las páginas cargan lento y la conexión puede caerse.",
-              },
-              very_weak: {
-                label: "Menos de -85 dBm",
-                description: "Muy débil. Casi no se puede usar.",
+                  "Débil. La conexión puede caerse. Casi no se puede usar.",
               },
             },
           },
@@ -219,6 +215,68 @@ export const es = {
                 label: "WiGig (802.11ad)",
                 description:
                   "Usa la banda de 60 GHz. Muy rápido, pero solo en la misma habitación.",
+              },
+            },
+          },
+          band: {
+            title: "Banda y canal",
+            intro:
+              "El Wi-Fi viaja en bandas de radio. Las más bajas llegan más lejos y atraviesan mejor las paredes. Las más altas son más rápidas, pero alcanzan menos.\n\nCada banda se divide en canales. Las redes cercanas en el mismo canal comparten el aire y se vuelven más lentas entre sí. Normalmente el router elige el canal solo.",
+            ideal:
+              "5 GHz o 6 GHz cerca del router, 2,4 GHz en las habitaciones más lejanas. Muchos routers usan un solo nombre para todas las bandas y cambian por ti.",
+            items: {
+              "2_4": {
+                label: "2,4 GHz",
+                description:
+                  "Llega más lejos y atraviesa mejor las paredes, pero es más lenta y saturada. Vecinos, Bluetooth y hasta microondas la usan.",
+              },
+              "5": {
+                label: "5 GHz",
+                description:
+                  "Mucho más rápida y menos saturada. Alcanza menos y pierde fuerza con las paredes.",
+              },
+              "6": {
+                label: "6 GHz",
+                description:
+                  "La más nueva, del Wi-Fi 6E y 7. Muy rápida y casi vacía, pero con el menor alcance.",
+              },
+            },
+          },
+          link_speed: {
+            title: "Velocidad del Wi-Fi",
+            intro:
+              "La velocidad con la que tu teléfono y el router se comunican por el aire. No es la velocidad de tu internet.\n\nEl plan de internet es un límite después del router, por eso una prueba de velocidad suele mostrar menos. Este número cambia todo el tiempo con la distancia, las paredes y las interferencias.",
+            ideal:
+              "Por encima de la velocidad de tu plan de internet, para que el Wi-Fi no sea el cuello de botella. Si está por debajo, acércate al router o usa la banda de 5 GHz.",
+            items: {
+              download: {
+                label: "↓ Descarga",
+                description:
+                  "Del router a tu teléfono: abrir páginas, ver videos y descargar archivos.",
+              },
+              upload: {
+                label: "↑ Subida",
+                description:
+                  "De tu teléfono al router: enviar fotos, copias de seguridad y tu video en las llamadas.",
+              },
+            },
+          },
+          metered: {
+            title: "Conexión medida",
+            intro:
+              "Android marca una red como medida cuando puede usar un plan de datos, como los datos móviles o el punto de acceso de otro teléfono. No es un error.\n\nEn redes medidas, Android y muchas apps ahorran datos: las actualizaciones grandes y las copias de seguridad esperan, y los videos pueden verse en menor calidad.",
+            ideal:
+              "No, en el Wi-Fi de casa. Si ahí aparece Sí, abre la red en la configuración de Wi-Fi de Android y márcala como no medida.",
+            items: {
+              no: {
+                label: "No",
+                description:
+                  "Sin límite de datos. Las actualizaciones y copias de seguridad funcionan con normalidad.",
+              },
+              yes: {
+                label: "Sí",
+                description:
+                  "Puede usar datos de un plan. Las descargas grandes esperan una red no medida.",
               },
             },
           },

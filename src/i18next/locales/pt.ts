@@ -80,7 +80,7 @@ export const pt = {
         checking: "Verificando internet…",
       },
       link_speed: {
-        title: "Velocidade do link",
+        title: "Velocidade do Wi-Fi",
         unit: "Mbps",
         download: "Download",
         upload: "Upload",
@@ -110,7 +110,7 @@ export const pt = {
           security: "Segurança",
           strength: "Intensidade",
           rssi: "Sinal",
-          link_speed: "Velocidade ↓ / ↑",
+          link_speed: "Velocidade do Wi-Fi",
           ip_address: "Endereço IP",
           subnet: "Máscara de sub-rede",
           carrier: "Operadora",
@@ -141,7 +141,7 @@ export const pt = {
             dpp: "Wi-Fi Easy Connect",
             other: "Outra",
           },
-          link_speed: "{{ download }} / {{ upload }} Mbps",
+          link_speed: "↓ {{ download }} / ↑ {{ upload }} Mbps",
         },
         info: {
           current: "Sua rede",
@@ -151,31 +151,27 @@ export const pt = {
             intro:
               "O dBm mede a força com que o sinal do roteador chega ao seu celular.\n\nÉ sempre negativo e, quanto mais perto de zero, mais forte. Cada 10 dBm mais perto de zero é um sinal 10 vezes mais forte.",
             ideal:
-              "-67 dBm ou mais, para chamadas de vídeo e streaming sem engasgos. Se o seu estiver abaixo disso, tente chegar mais perto do roteador ou se afastar de paredes, espelhos e eletrodomésticos.",
+              "-70 dBm ou mais, a faixa que a Início chama de Excelente. Se o seu estiver abaixo disso, tente chegar mais perto do roteador ou se afastar de paredes, espelhos e eletrodomésticos.",
             items: {
               excellent: {
-                label: "-50 dBm ou mais",
+                label: "-70 dBm ou mais",
                 description:
-                  "Excelente. Geralmente quer dizer que você está perto do roteador.",
+                  "Excelente. Dá conta de chamadas de vídeo, streaming e jogos.",
               },
               good: {
-                label: "-50 a -67 dBm",
+                label: "-71 a -81 dBm",
                 description:
-                  "Bom. Dá conta de chamadas de vídeo, streaming e jogos.",
+                  "Bom. Tranquilo para navegar e assistir vídeos, mas chamadas podem travar às vezes.",
               },
               fair: {
-                label: "-67 a -75 dBm",
+                label: "-82 a -90 dBm",
                 description:
-                  "Regular. Tranquilo para navegar e trocar mensagens, mas chamadas podem travar.",
+                  "Regular. As páginas demoram a carregar, e chamadas e vídeos podem travar.",
               },
               weak: {
-                label: "-75 a -85 dBm",
+                label: "Abaixo de -90 dBm",
                 description:
-                  "Fraco. As páginas demoram a carregar e a conexão pode cair.",
-              },
-              very_weak: {
-                label: "Abaixo de -85 dBm",
-                description: "Muito fraco. Quase não dá para usar.",
+                  "Fraco. A conexão pode cair. Quase não dá para usar.",
               },
             },
           },
@@ -219,6 +215,68 @@ export const pt = {
                 label: "WiGig (802.11ad)",
                 description:
                   "Usa a banda de 60 GHz. Muito rápido, mas só no mesmo cômodo.",
+              },
+            },
+          },
+          band: {
+            title: "Banda e canal",
+            intro:
+              "O Wi-Fi viaja em bandas de rádio. As mais baixas vão mais longe e atravessam melhor as paredes. As mais altas são mais rápidas, mas alcançam menos.\n\nCada banda é dividida em canais. Redes vizinhas no mesmo canal dividem o ar e deixam umas às outras mais lentas. Normalmente o roteador escolhe o canal sozinho.",
+            ideal:
+              "5 GHz ou 6 GHz perto do roteador, 2,4 GHz nos cômodos mais longe. Muitos roteadores usam um nome só para todas as bandas e trocam por você.",
+            items: {
+              "2_4": {
+                label: "2,4 GHz",
+                description:
+                  "Vai mais longe e atravessa melhor as paredes, mas é mais lenta e congestionada. Vizinhos, Bluetooth e até micro-ondas usam essa banda.",
+              },
+              "5": {
+                label: "5 GHz",
+                description:
+                  "Bem mais rápida e menos congestionada. Alcança menos e perde força nas paredes.",
+              },
+              "6": {
+                label: "6 GHz",
+                description:
+                  "A mais nova, do Wi-Fi 6E e 7. Muito rápida e quase vazia, mas com o menor alcance.",
+              },
+            },
+          },
+          link_speed: {
+            title: "Velocidade do Wi-Fi",
+            intro:
+              "A velocidade com que o celular e o roteador conversam pelo ar. Não é a velocidade da sua internet.\n\nO plano de internet é um limite depois do roteador, por isso um teste de velocidade costuma mostrar menos. Esse número muda o tempo todo com a distância, as paredes e as interferências.",
+            ideal:
+              "Acima da velocidade do seu plano de internet, para o Wi-Fi não ser o gargalo. Se estiver abaixo, chegue mais perto do roteador ou use a banda de 5 GHz.",
+            items: {
+              download: {
+                label: "↓ Download",
+                description:
+                  "Do roteador para o celular: abrir páginas, assistir vídeos e baixar arquivos.",
+              },
+              upload: {
+                label: "↑ Upload",
+                description:
+                  "Do celular para o roteador: enviar fotos, backups e o seu vídeo nas chamadas.",
+              },
+            },
+          },
+          metered: {
+            title: "Conexão limitada",
+            intro:
+              "O Android marca uma rede como limitada quando ela pode usar um plano de dados, como os dados móveis ou o roteador de outro celular. Não é defeito.\n\nEm redes limitadas, o Android e muitos apps economizam dados: atualizações grandes e backups esperam, e os vídeos podem tocar em qualidade menor.",
+            ideal:
+              "Não, no Wi-Fi de casa. Se lá aparecer Sim, abra a rede nas configurações de Wi-Fi do Android e marque como ilimitada.",
+            items: {
+              no: {
+                label: "Não",
+                description:
+                  "Sem limite de dados. Atualizações e backups rodam normalmente.",
+              },
+              yes: {
+                label: "Sim",
+                description:
+                  "Pode usar dados de um plano. Downloads grandes esperam uma rede ilimitada.",
               },
             },
           },

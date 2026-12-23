@@ -80,7 +80,7 @@ export const en = {
         checking: "Checking internet…",
       },
       link_speed: {
-        title: "Link speed",
+        title: "Wi-Fi speed",
         unit: "Mbps",
         download: "Download",
         upload: "Upload",
@@ -110,7 +110,7 @@ export const en = {
           security: "Security",
           strength: "Strength",
           rssi: "Signal",
-          link_speed: "Link speed ↓ / ↑",
+          link_speed: "Wi-Fi speed",
           ip_address: "IP address",
           subnet: "Subnet mask",
           carrier: "Carrier",
@@ -141,7 +141,7 @@ export const en = {
             dpp: "Wi-Fi Easy Connect",
             other: "Other",
           },
-          link_speed: "{{ download }} / {{ upload }} Mbps",
+          link_speed: "↓ {{ download }} / ↑ {{ upload }} Mbps",
         },
         info: {
           current: "Your network",
@@ -151,30 +151,26 @@ export const en = {
             intro:
               "dBm measures how strong the router's signal is when it reaches your phone.\n\nIt's always negative, and the closer to zero, the stronger. Every 10 dBm closer to zero is a signal 10 times stronger.",
             ideal:
-              "-67 dBm or higher, for video calls and streaming without hiccups. If yours is lower, try moving closer to the router or away from walls, mirrors and appliances.",
+              "-70 dBm or higher, the range the Home screen calls Excellent. If yours is lower, try moving closer to the router or away from walls, mirrors and appliances.",
             items: {
               excellent: {
-                label: "-50 dBm or higher",
+                label: "-70 dBm or higher",
                 description:
-                  "Excellent. Usually means you're close to the router.",
+                  "Excellent. Handles video calls, streaming and games.",
               },
               good: {
-                label: "-50 to -67 dBm",
-                description: "Good. Handles video calls, streaming and games.",
+                label: "-71 to -81 dBm",
+                description:
+                  "Good. Fine for browsing and streaming, but calls may stutter at times.",
               },
               fair: {
-                label: "-67 to -75 dBm",
+                label: "-82 to -90 dBm",
                 description:
-                  "Fair. Fine for browsing and messages, but calls may stutter.",
+                  "Fair. Pages load slowly, and calls and videos may freeze.",
               },
               weak: {
-                label: "-75 to -85 dBm",
-                description:
-                  "Weak. Pages load slowly and the connection may drop.",
-              },
-              very_weak: {
-                label: "Below -85 dBm",
-                description: "Very weak. Barely usable.",
+                label: "Below -90 dBm",
+                description: "Weak. The connection may drop. Barely usable.",
               },
             },
           },
@@ -218,6 +214,67 @@ export const en = {
                 label: "WiGig (802.11ad)",
                 description:
                   "Uses the 60 GHz band. Very fast, but only within the same room.",
+              },
+            },
+          },
+          band: {
+            title: "Band and channel",
+            intro:
+              "Wi-Fi travels on radio bands. Lower bands reach farther and go through walls better. Higher ones are faster, but reach less.\n\nEach band is split into channels. Nearby networks on the same channel share the air and slow each other down. The router usually picks the channel on its own.",
+            ideal:
+              "5 GHz or 6 GHz near the router, 2.4 GHz in rooms far from it. Many routers use one name for every band and switch for you.",
+            items: {
+              "2_4": {
+                label: "2.4 GHz",
+                description:
+                  "Reaches farther and goes through walls better, but is slower and more crowded. Neighbors, Bluetooth and even microwaves use it.",
+              },
+              "5": {
+                label: "5 GHz",
+                description:
+                  "Much faster and less crowded. Reaches less and loses strength through walls.",
+              },
+              "6": {
+                label: "6 GHz",
+                description:
+                  "The newest, for Wi-Fi 6E and 7. Very fast and almost empty, but with the shortest reach.",
+              },
+            },
+          },
+          link_speed: {
+            title: "Wi-Fi speed",
+            intro:
+              "How fast your phone and the router talk to each other over the air. It's not your internet speed.\n\nThe internet plan is a limit after the router, so a speed test usually shows less. This number changes all the time with distance, walls and interference.",
+            ideal:
+              "Above your internet plan's speed, so the Wi-Fi isn't what holds you back. If it's lower, move closer to the router or use the 5 GHz band.",
+            items: {
+              download: {
+                label: "↓ Download",
+                description:
+                  "From the router to your phone: loading pages, videos and downloads.",
+              },
+              upload: {
+                label: "↑ Upload",
+                description:
+                  "From your phone to the router: sending photos, backups and your video in calls.",
+              },
+            },
+          },
+          metered: {
+            title: "Metered connection",
+            intro:
+              "Android marks a network as metered when it may use a data plan, like mobile data or a phone's hotspot. Nothing is wrong with it.\n\nOn metered networks, Android and many apps save data: big updates and backups wait, and videos may play in lower quality.",
+            ideal:
+              "No, on your home Wi-Fi. If it shows Yes there, open the network in Android's Wi-Fi settings and set it as unmetered.",
+            items: {
+              no: {
+                label: "No",
+                description: "No data limit. Updates and backups run as usual.",
+              },
+              yes: {
+                label: "Yes",
+                description:
+                  "May use data from a plan. Large downloads wait for an unmetered network.",
               },
             },
           },
