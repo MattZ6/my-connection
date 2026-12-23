@@ -10,6 +10,7 @@ import { Platform } from "react-native";
 import { Provider } from "@/contexts/provider";
 
 import { useFontFamily } from "@/hooks/use-font-family";
+import { markCurrentVersionViewedOnFreshInstall } from "@/hooks/use-last-version-viewed";
 import { useTheme } from "@/hooks/use-theme";
 
 import {
@@ -23,6 +24,8 @@ import { SettingsRepository } from "@/repositories/settings";
 setDiagnosticsEnabled(SettingsRepository.getCrashReportsFlag() ?? false);
 
 ExpoSplashScreen.preventAutoHideAsync();
+
+markCurrentVersionViewedOnFreshInstall();
 
 function RootLayout() {
   const ref = useNavigationContainerRef();

@@ -1,30 +1,11 @@
 import { StyleSheet } from "react-native";
 
-import type { ThemeConfig } from "@/theme/types";
-
-export function getStyles(theme: ThemeConfig) {
-  const size = 48;
-
+export function getStyles() {
   return StyleSheet.create({
     androidButtonContainer: {
-      alignItems: "center",
-      justifyContent: "center",
-      padding: 8,
+      // The icon button takes a 48dp touch target around its 24dp icon, so
+      // this keeps the icon aligned with the screen's content edge.
       marginRight: -12,
-      width: size,
-      height: size,
-      borderRadius: size,
-      overflow: "hidden",
-    },
-    androidButton: {
-      alignItems: "center",
-      justifyContent: "center",
-      width: size,
-      height: size,
-      borderRadius: size,
-    },
-    icon: {
-      color: theme.colors.content.base,
     },
   });
 }
