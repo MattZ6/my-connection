@@ -149,7 +149,7 @@ export const pt = {
           rssi: {
             title: "Sinal em dBm",
             intro:
-              "O dBm mede a força com que o sinal do roteador chega ao seu celular. É sempre negativo e, quanto mais perto de zero, mais forte. Cada 10 dBm mais perto de zero é um sinal 10 vezes mais forte.",
+              "O dBm mede a força com que o sinal do roteador chega ao seu celular.\n\nÉ sempre negativo e, quanto mais perto de zero, mais forte. Cada 10 dBm mais perto de zero é um sinal 10 vezes mais forte.",
             ideal:
               "-67 dBm ou mais, para chamadas de vídeo e streaming sem engasgos. Se o seu estiver abaixo disso, tente chegar mais perto do roteador ou se afastar de paredes, espelhos e eletrodomésticos.",
             items: {
@@ -182,7 +182,7 @@ export const pt = {
           standard: {
             title: "Padrão Wi-Fi",
             intro:
-              "A geração do Wi-Fi que o celular e o roteador usam para conversar. Cada nova geração é mais rápida e aguenta mais aparelhos ao mesmo tempo. A conexão usa o padrão mais novo que os dois suportam.",
+              "A geração do Wi-Fi que o celular e o roteador usam para conversar. Cada nova geração é mais rápida e aguenta mais aparelhos ao mesmo tempo.\n\nA conexão usa o padrão mais novo que os dois suportam.",
             ideal:
               "Wi-Fi 6 ou mais novo. O Wi-Fi 5 ainda atende bem a maioria das pessoas. Um padrão mais novo só ajuda quando o roteador e o celular suportam.",
             items: {

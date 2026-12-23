@@ -149,7 +149,7 @@ export const en = {
           rssi: {
             title: "Signal in dBm",
             intro:
-              "dBm measures how strong the router's signal is when it reaches your phone. It's always negative, and the closer to zero, the stronger. Every 10 dBm closer to zero is a signal 10 times stronger.",
+              "dBm measures how strong the router's signal is when it reaches your phone.\n\nIt's always negative, and the closer to zero, the stronger. Every 10 dBm closer to zero is a signal 10 times stronger.",
             ideal:
               "-67 dBm or higher, for video calls and streaming without hiccups. If yours is lower, try moving closer to the router or away from walls, mirrors and appliances.",
             items: {
@@ -181,7 +181,7 @@ export const en = {
           standard: {
             title: "Wi-Fi standard",
             intro:
-              "The Wi-Fi generation your phone and router use to talk to each other. Each new one is faster and handles more devices at once. The connection uses the newest standard that both support.",
+              "The Wi-Fi generation your phone and router use to talk to each other. Each new one is faster and handles more devices at once.\n\nThe connection uses the newest standard that both support.",
             ideal:
               "Wi-Fi 6 or newer. Wi-Fi 5 still works well for most people. A newer standard only helps when both the router and the phone support it.",
             items: {

@@ -93,9 +93,8 @@ export function DetailInfoSheet({ topic, onClose }: DetailInfoSheetProps) {
       <ModalBottomSheet
         ref={sheetRef}
         onDismissRequest={onClose}
-        // Short reads, so open them whole. Not `skipPartiallyExpanded`,
-        // which makes tall sheets shake.
-        initialFullyExpanded
+        // Short reads, so they open whole, with no half-open step.
+        skipPartiallyExpanded
         containerColor={colors.surface.elevated}
         contentColor={colors.content.base}
       >
@@ -105,7 +104,7 @@ export function DetailInfoSheet({ topic, onClose }: DetailInfoSheetProps) {
           contentPadding={{ start: 16, end: 16, top: 8, bottom: 16 }}
         >
           <Column verticalArrangement={{ spacedBy: 20 }}>
-            <Column verticalArrangement={{ spacedBy: 8 }}>
+            <Column verticalArrangement={{ spacedBy: 12 }}>
               <Text
                 color={colors.content.base.toString()}
                 style={{
@@ -116,9 +115,20 @@ export function DetailInfoSheet({ topic, onClose }: DetailInfoSheetProps) {
               >
                 {t(`${info.kind}.title`)}
               </Text>
-              <Text color={colors.content.muted.toString()} style={bodySmall}>
-                {t(`${info.kind}.intro`)}
-              </Text>
+              {/* Longer intros come in paragraphs, split by a blank line. */}
+              <Column verticalArrangement={{ spacedBy: 8 }}>
+                {t(`${info.kind}.intro`)
+                  .split("\n\n")
+                  .map((paragraph) => (
+                    <Text
+                      key={paragraph}
+                      color={colors.content.muted.toString()}
+                      style={bodySmall}
+                    >
+                      {paragraph}
+                    </Text>
+                  ))}
+              </Column>
             </Column>
 
             {riskKey && (

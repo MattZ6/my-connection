@@ -149,7 +149,7 @@ export const es = {
           rssi: {
             title: "Señal en dBm",
             intro:
-              "El dBm mide la fuerza con la que la señal del router llega a tu teléfono. Siempre es negativo y, cuanto más cerca de cero, más fuerte. Cada 10 dBm más cerca de cero es una señal 10 veces más fuerte.",
+              "El dBm mide la fuerza con la que la señal del router llega a tu teléfono.\n\nSiempre es negativo y, cuanto más cerca de cero, más fuerte. Cada 10 dBm más cerca de cero es una señal 10 veces más fuerte.",
             ideal:
               "-67 dBm o más, para videollamadas y streaming sin cortes. Si la tuya está por debajo, prueba acercarte al router o alejarte de paredes, espejos y electrodomésticos.",
             items: {
@@ -182,7 +182,7 @@ export const es = {
           standard: {
             title: "Estándar Wi-Fi",
             intro:
-              "La generación de Wi-Fi que usan tu teléfono y el router para comunicarse. Cada generación nueva es más rápida y soporta más dispositivos a la vez. La conexión usa el estándar más nuevo que ambos admiten.",
+              "La generación de Wi-Fi que usan tu teléfono y el router para comunicarse. Cada generación nueva es más rápida y soporta más dispositivos a la vez.\n\nLa conexión usa el estándar más nuevo que ambos admiten.",
             ideal:
               "Wi-Fi 6 o más nuevo. El Wi-Fi 5 todavía funciona bien para la mayoría. Un estándar más nuevo solo ayuda si el router y el teléfono lo admiten.",
             items: {
