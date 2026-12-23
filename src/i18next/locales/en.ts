@@ -154,27 +154,23 @@ export const en = {
               "-67 dBm or higher, for video calls and streaming without hiccups. If yours is lower, try moving closer to the router or away from walls, mirrors and appliances.",
             items: {
               excellent: {
-                label: "-50 dBm or higher",
+                label: "-55 dBm or higher",
                 description:
                   "Excellent. Usually means you're close to the router.",
               },
               good: {
-                label: "-50 to -67 dBm",
+                label: "-56 to -67 dBm",
                 description: "Good. Handles video calls, streaming and games.",
               },
               fair: {
-                label: "-67 to -75 dBm",
+                label: "-68 to -75 dBm",
                 description:
                   "Fair. Fine for browsing and messages, but calls may stutter.",
               },
               weak: {
-                label: "-75 to -85 dBm",
+                label: "Below -75 dBm",
                 description:
                   "Weak. Pages load slowly and the connection may drop.",
-              },
-              very_weak: {
-                label: "Below -85 dBm",
-                description: "Very weak. Barely usable.",
               },
             },
           },
@@ -391,6 +387,7 @@ export const en = {
           open_network_settings: "Open network settings",
           choose_network: "Choose a network",
           turn_on_wifi: "Turn on Wi-Fi",
+          learn_more: "Learn more",
         },
         offline: {
           title: "You're offline",
@@ -421,9 +418,19 @@ export const en = {
             "You are on {{ generation }}. Pages and video may load slowly here.",
         },
         slow_link: {
-          title: "Slow link to your router",
+          title: "Low Wi-Fi speed",
           message:
-            "Your phone and router are connecting at a low speed. Restarting Wi-Fi can help.",
+            "Your phone and the router are talking at a low speed. Moving closer or restarting Wi-Fi can help.",
+        },
+        open_network: {
+          title: "Open network",
+          message:
+            "This Wi-Fi has no password or encryption. Avoid entering passwords or bank details here.",
+        },
+        wep_network: {
+          title: "Outdated security",
+          message:
+            "This Wi-Fi uses WEP, which no longer protects the network. If the router is yours, switch to WPA2 or WPA3.",
         },
         fair_signal: {
           title: "Signal could be better",
@@ -431,7 +438,7 @@ export const en = {
             "Video calls may stutter. Moving a bit closer to the router can help.",
         },
         band_2_4: {
-          title: "You're on 2.4 GHz",
+          title: "You're on the 2.4 GHz band",
           message:
             "If your router also has a 5 GHz network, it is usually faster when you are close.",
         },

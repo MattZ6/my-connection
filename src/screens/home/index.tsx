@@ -1,6 +1,6 @@
 import { NetInfoStateType } from "@react-native-community/netinfo";
 import { Stack } from "expo-router";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -11,6 +11,7 @@ import { ConnectionDetailsSheet } from "./components/connection-details-sheet";
 import { ConnectionExtras } from "./components/connection-extras";
 import { ConnectionGauge } from "./components/connection-gauge";
 import { ConnectionTypeHeader } from "./components/connection-type-header";
+import { DetailInfoSheet } from "./components/detail-info-sheet";
 import { DetailsButton } from "./components/details-button";
 import { HintCard } from "./components/hint-card";
 import { InternetStatus } from "./components/internet-status";
@@ -22,13 +23,14 @@ import { useNetworkNameRequest } from "./hooks/use-network-name-request";
 import { useQuickActions } from "./hooks/use-quick-actions";
 import { getStyles } from "./styles";
 import { getConnectionDetails } from "./utils/connection-details";
+import type { DetailInfoTopic } from "./utils/detail-info";
 
 export function HomeScreen() {
   const safeInsets = useSafeAreaInsets();
   const styles = useStyles((config) => getStyles(config, safeInsets));
 
   const { netInfo, wifiDetails } = useNetworkUpdates();
-  const { hint, dismiss } = useConnectionHint(netInfo);
+  const { hint, dismiss } = useConnectionHint(netInfo, wifiDetails);
   const networkName = useNetworkNameRequest();
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isDetailsPending, setIsDetailsPending] = useState(false);
@@ -37,6 +39,22 @@ export function HomeScreen() {
     () => getConnectionDetails(netInfo, wifiDetails),
     [netInfo, wifiDetails],
   );
+
+  // A hint's "Learn more" opens the same info sheet as its details row. Only
+  // the kind is kept, so the sheet follows the live reading.
+  const [hintInfoKind, setHintInfoKind] = useState<
+    DetailInfoTopic["kind"] | null
+  >(null);
+  const findInfoTopic = (kind: DetailInfoTopic["kind"] | undefined) =>
+    kind
+      ? (details?.groups
+          .flatMap((group) => group.rows)
+          .find((row) => row.info?.kind === kind)?.info ?? null)
+      : null;
+  const hintInfoTopic = findInfoTopic(hintInfoKind ?? undefined);
+  const hintInfo = hint?.info;
+  const canLearnMore = !!findInfoTopic(hintInfo);
+  const closeHintInfo = useCallback(() => setHintInfoKind(null), []);
 
   // Offline and unknown states have nothing to detail.
   const hasDetails =
@@ -105,6 +123,11 @@ export function HomeScreen() {
               key={hint.id}
               hint={hint}
               onDismiss={() => dismiss(hint.id)}
+              onLearnMore={
+                hintInfo && canLearnMore
+                  ? () => setHintInfoKind(hintInfo)
+                  : undefined
+              }
             />
           )}
 
@@ -119,6 +142,12 @@ export function HomeScreen() {
         details={details}
         onClose={() => setIsDetailsOpen(false)}
         onAllowAccess={networkName.request}
+      />
+
+      <DetailInfoSheet
+        isOpen={hintInfoKind !== null}
+        topic={hintInfoTopic}
+        onClose={closeHintInfo}
       />
 
       <NetworkNameSheet

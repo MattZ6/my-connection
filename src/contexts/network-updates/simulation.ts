@@ -4,10 +4,11 @@ import {
   NetInfoStateType,
 } from "@react-native-community/netinfo";
 
-import type {
-  WifiDetails,
-  WifiSecurity,
-  WifiStandard,
+import {
+  strengthFromRssi,
+  type WifiDetails,
+  type WifiSecurity,
+  type WifiStandard,
 } from "@/libs/wifi-details";
 
 /**
@@ -64,39 +65,30 @@ export type SimulatedNetwork = {
   wifiDetails: WifiDetails | null;
 };
 
-/**
- * The dBm that Android turns into the given 0–100 strength
- * (`WifiManager.calculateSignalLevel` maps -100 to -55 dBm onto 0 to 99).
- */
-function rssiFromStrength(strength: number) {
-  return Math.round(-100 + (Math.min(strength, 99) * 45) / 99);
-}
-
 type WifiOptions = {
-  strength: number;
+  /** Signal in dBm; the strength % comes from it, as on a real device. */
+  rssi: number;
   frequency: number;
   linkSpeed: number;
   ssid?: string | null;
   isInternetReachable?: boolean;
   isConnectionExpensive?: boolean;
-  /** Defaults to the dBm that matches `strength`. */
-  rssi?: number | null;
   standard?: WifiStandard | null;
   security?: WifiSecurity | null;
 };
 
 function wifi({
-  strength,
+  rssi,
   frequency,
   linkSpeed,
   ssid = "Password is pizza 5G",
   isInternetReachable = true,
   isConnectionExpensive = false,
-  rssi = rssiFromStrength(strength),
   standard = "11ac",
   security = "wpa_wpa2",
 }: WifiOptions): SimulatedNetwork {
   const isHidden = ssid === null;
+  const strength = strengthFromRssi(rssi);
 
   return {
     wifiDetails: { rssi, standard, security },
@@ -193,27 +185,27 @@ export function getSimulatedNetwork(
 ): SimulatedNetwork {
   switch (scenario) {
     case "wifi_excellent":
-      return wifi({ strength: 92, frequency: 5180, linkSpeed: 866 });
+      return wifi({ rssi: -50, frequency: 5180, linkSpeed: 866 });
     case "wifi_good":
       return wifi({
-        strength: 55,
+        rssi: -62,
         frequency: 5745,
         linkSpeed: 433,
         standard: "11ax",
         security: "wpa3",
       });
     case "wifi_fair":
-      return wifi({ strength: 30, frequency: 5200, linkSpeed: 144 });
+      return wifi({ rssi: -71, frequency: 5200, linkSpeed: 144 });
     case "wifi_weak":
       return wifi({
-        strength: 12,
+        rssi: -80,
         frequency: 5240,
         linkSpeed: 24,
         standard: "11n",
       });
     case "wifi_2_4":
       return wifi({
-        strength: 78,
+        rssi: -58,
         frequency: 2437,
         linkSpeed: 144,
         ssid: "Password is pizza 2.4G",
@@ -222,7 +214,7 @@ export function getSimulatedNetwork(
     case "wifi_6":
       // 6 GHz requires WPA3 (or Enhanced Open), and makes Wi-Fi 6 into 6E.
       return wifi({
-        strength: 88,
+        rssi: -52,
         frequency: 5955,
         linkSpeed: 1201,
         standard: "11ax",
@@ -230,47 +222,46 @@ export function getSimulatedNetwork(
       });
     case "wifi_7":
       return wifi({
-        strength: 95,
+        rssi: -48,
         frequency: 6115,
         linkSpeed: 2882,
         standard: "11be",
         security: "wpa3",
       });
     case "wifi_near_router":
-      // Strength tops out at -55 dBm, so only the dBm shows how close it is.
+      // Strength tops out at -55 dBm (99%), so only the dBm shows how close it is.
       return wifi({
-        strength: 100,
+        rssi: -34,
         frequency: 5180,
         linkSpeed: 1201,
-        rssi: -34,
         standard: "11ax",
       });
     case "wifi_no_internet":
       return wifi({
-        strength: 85,
+        rssi: -56,
         frequency: 5180,
         linkSpeed: 866,
         isInternetReachable: false,
       });
     case "wifi_slow_link":
-      return wifi({ strength: 70, frequency: 5180, linkSpeed: 12 });
+      return wifi({ rssi: -60, frequency: 5180, linkSpeed: 12 });
     case "wifi_metered":
       return wifi({
-        strength: 80,
+        rssi: -58,
         frequency: 5180,
         linkSpeed: 433,
         isConnectionExpensive: true,
       });
     case "wifi_hidden":
       return wifi({
-        strength: 75,
+        rssi: -60,
         frequency: 5180,
         linkSpeed: 866,
         ssid: null,
       });
     case "wifi_open":
       return wifi({
-        strength: 64,
+        rssi: -64,
         frequency: 2412,
         linkSpeed: 72,
         ssid: "Free pizza Wi-Fi",
@@ -279,7 +270,7 @@ export function getSimulatedNetwork(
       });
     case "wifi_wep":
       return wifi({
-        strength: 58,
+        rssi: -66,
         frequency: 2462,
         linkSpeed: 54,
         ssid: "Password is pizza 2.4G",
@@ -289,7 +280,7 @@ export function getSimulatedNetwork(
     case "wifi_old_android":
       // Before Android 11 there is no standard, and before 12 no security.
       return wifi({
-        strength: 72,
+        rssi: -62,
         frequency: 5180,
         linkSpeed: 433,
         standard: null,

@@ -154,28 +154,24 @@ export const es = {
               "-67 dBm o más, para videollamadas y streaming sin cortes. Si la tuya está por debajo, prueba acercarte al router o alejarte de paredes, espejos y electrodomésticos.",
             items: {
               excellent: {
-                label: "-50 dBm o más",
+                label: "-55 dBm o más",
                 description:
                   "Excelente. Suele significar que estás cerca del router.",
               },
               good: {
-                label: "-50 a -67 dBm",
+                label: "-56 a -67 dBm",
                 description:
-                  "Buena. Aguanta videollamadas, streaming y juegos.",
+                  "Bueno. Aguanta videollamadas, streaming y juegos.",
               },
               fair: {
-                label: "-67 a -75 dBm",
+                label: "-68 a -75 dBm",
                 description:
                   "Regular. Va bien para navegar y mensajes, pero las llamadas pueden entrecortarse.",
               },
               weak: {
-                label: "-75 a -85 dBm",
+                label: "Menos de -75 dBm",
                 description:
                   "Débil. Las páginas cargan lento y la conexión puede caerse.",
-              },
-              very_weak: {
-                label: "Menos de -85 dBm",
-                description: "Muy débil. Casi no se puede usar.",
               },
             },
           },
@@ -393,6 +389,7 @@ export const es = {
           open_network_settings: "Abrir ajustes de red",
           choose_network: "Elegir una red",
           turn_on_wifi: "Activar Wi-Fi",
+          learn_more: "Más información",
         },
         offline: {
           title: "Estás sin conexión",
@@ -423,9 +420,19 @@ export const es = {
             "Estás en {{ generation }}. Las páginas y los videos pueden cargar despacio aquí.",
         },
         slow_link: {
-          title: "Enlace lento con el router",
+          title: "Velocidad del Wi-Fi baja",
           message:
-            "Tu teléfono y el router se conectan a baja velocidad. Reiniciar el Wi-Fi puede ayudar.",
+            "Tu teléfono y el router se comunican a baja velocidad. Acercarte o reiniciar el Wi-Fi puede ayudar.",
+        },
+        open_network: {
+          title: "Red abierta",
+          message:
+            "Este Wi-Fi no tiene contraseña ni cifrado. Evita escribir contraseñas o datos bancarios aquí.",
+        },
+        wep_network: {
+          title: "Seguridad obsoleta",
+          message:
+            "Este Wi-Fi usa WEP, que ya no protege la red. Si el router es tuyo, cámbialo a WPA2 o WPA3.",
         },
         fair_signal: {
           title: "La señal podría ser mejor",
@@ -433,7 +440,7 @@ export const es = {
             "Las videollamadas pueden cortarse. Acercarte un poco al router puede ayudar.",
         },
         band_2_4: {
-          title: "Estás en 2.4 GHz",
+          title: "Estás en la banda de 2,4 GHz",
           message:
             "Si tu router también tiene una red de 5 GHz, suele ser más rápida cuando estás cerca.",
         },

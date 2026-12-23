@@ -50,3 +50,20 @@ export async function getWifiDetails(): Promise<WifiDetails | null> {
 
   return NativeModule.getDetailsAsync();
 }
+
+/**
+ * The 0–100 strength Android reports for a dBm value
+ * (`WifiManager.calculateSignalLevel(rssi, 100)`, which NetInfo uses): a
+ * straight line from -100 dBm (0) to -55 dBm (99).
+ */
+export function strengthFromRssi(rssi: number) {
+  if (rssi <= -100) {
+    return 0;
+  }
+
+  if (rssi >= -55) {
+    return 99;
+  }
+
+  return Math.trunc(((rssi + 100) * 99) / 45);
+}

@@ -1,6 +1,8 @@
 import type { NetInfoState } from "@react-native-community/netinfo";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import type { WifiDetails } from "@/libs/wifi-details";
+
 import {
   type ConnectionHint,
   getConnectionHints,
@@ -14,15 +16,19 @@ const SHOW_DELAY = 2000;
  * Picks the single hint to show: the most important one that applies and was
  * not dismissed. Dismissed info hints stay hidden until the app restarts.
  */
-export function useConnectionHint(netInfo: NetInfoState | null) {
+export function useConnectionHint(
+  netInfo: NetInfoState | null,
+  wifiDetails: WifiDetails | null,
+) {
   const [dismissed, setDismissed] = useState<ReadonlySet<HintId>>(new Set());
   const [visibleHint, setVisibleHint] = useState<ConnectionHint | null>(null);
 
   const candidate = useMemo(
     () =>
-      getConnectionHints(netInfo).find((hint) => !dismissed.has(hint.id)) ??
-      null,
-    [netInfo, dismissed],
+      getConnectionHints(netInfo, wifiDetails).find(
+        (hint) => !dismissed.has(hint.id),
+      ) ?? null,
+    [netInfo, wifiDetails, dismissed],
   );
 
   const candidateId = candidate?.id ?? null;
