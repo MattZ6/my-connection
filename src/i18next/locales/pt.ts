@@ -91,6 +91,7 @@ export const pt = {
         copied: "Copiado",
         sections: {
           network: "Rede",
+          wifi: "Wi-Fi",
           signal: "Sinal",
           ip: "Configuração de IP",
           mobile: "Rede móvel",
@@ -101,7 +102,7 @@ export const pt = {
           bssid: "BSSID",
           band: "Banda",
           channel: "Canal",
-          standard: "Padrão Wi-Fi",
+          standard: "Padrão",
           security: "Segurança",
           strength: "Intensidade",
           rssi: "Sinal",
