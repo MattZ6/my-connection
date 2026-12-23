@@ -23,6 +23,7 @@ import {
 import {
   clickable,
   fillMaxWidth,
+  offset,
   padding,
   paddingAll,
   weight,
@@ -139,6 +140,8 @@ export function ComposeDetailsContent({
                         copiedLabel={t("copied")}
                         isCopied={isCopied}
                       />
+                      {/* Download / upload, in the order of the numbers. */}
+                      {row.label === "link_speed" && <SpeedArrows />}
                       <Row
                         horizontalArrangement="end"
                         verticalAlignment="center"
@@ -377,15 +380,6 @@ function Value({ value }: { value: DetailValue }) {
     case "translated":
       return text(t(value.key, value.params ?? {}));
 
-    case "speeds":
-      return (
-        <Row verticalAlignment="center" horizontalArrangement={{ spacedBy: 8 }}>
-          {withIcon(ArrowDownwardIcon, value.download, colors.content.muted)}
-          {withIcon(ArrowUpwardIcon, value.upload, colors.content.muted)}
-          {text(t("link_speed.unit"))}
-        </Row>
-      );
-
     case "hidden":
       return withIcon(
         LockIcon,
@@ -432,4 +426,46 @@ type SmallIconProps = {
  */
 function SmallIcon({ source, color, size }: SmallIconProps) {
   return <Icon source={source} tint={color} size={size} />;
+}
+
+/**
+ * "↓ / ↑" next to the Wi-Fi speed label, drawn as icons. Pulled closer to
+ * the label, which keeps room on its right for the "Copied" swap.
+ */
+function SpeedArrows() {
+  const { colors, fontFamily, fontSizes } = useTheme();
+  const { t } = useTranslation("translation", {
+    keyPrefix: "home.link_speed",
+  });
+
+  return (
+    <Row
+      verticalAlignment="center"
+      horizontalArrangement={{ spacedBy: 2 }}
+      modifiers={[offset(-12, 0)]}
+    >
+      <Icon
+        source={ArrowDownwardIcon}
+        tint={colors.content.muted}
+        size={16}
+        contentDescription={t("download")}
+      />
+      <Text
+        color={colors.content.muted.toString()}
+        style={{
+          fontFamily: fontFamily.regular,
+          fontSize: fontSizes.body.fontSize,
+          lineHeight: fontSizes.body.lineHeight,
+        }}
+      >
+        /
+      </Text>
+      <Icon
+        source={ArrowUpwardIcon}
+        tint={colors.content.muted}
+        size={16}
+        contentDescription={t("upload")}
+      />
+    </Row>
+  );
 }

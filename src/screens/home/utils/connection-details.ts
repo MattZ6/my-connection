@@ -22,9 +22,7 @@ export type DetailValue =
   | { kind: "metered"; value: boolean }
   /** Hidden by Android until location access is granted. */
   | { kind: "hidden" }
-  | { kind: "translated"; key: string; params?: Record<string, string> }
-  /** Download and upload speeds in Mbps, drawn with arrow icons. */
-  | { kind: "speeds"; download: string; upload: string };
+  | { kind: "translated"; key: string; params?: Record<string, string> };
 
 export type DetailRow = {
   label:
@@ -160,9 +158,12 @@ export function getConnectionDetails(
         signalRows.push({
           label: "link_speed",
           value: {
-            kind: "speeds",
-            download: String(speeds.download ?? "—"),
-            upload: String(speeds.upload ?? "—"),
+            kind: "translated",
+            key: "details.values.link_speed",
+            params: {
+              download: String(speeds.download ?? "—"),
+              upload: String(speeds.upload ?? "—"),
+            },
           },
           info: { kind: "link_speed" },
         });
