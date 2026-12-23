@@ -491,8 +491,14 @@ export const en = {
         author: {
           title: "Author",
           fields: {
-            description:
-              "{{app_name}} started as a personal tool to explore network information and evolved into a simple app focused on clarity and control.",
+            message: {
+              greeting: "Hi, I'm Matheus 👋",
+              story:
+                "I built {{app_name}} because I wanted to understand my home Wi-Fi better: where the signal was good, where it dropped, and why.",
+              today: "Today it gives me that answer in a few seconds, no fuss.",
+              closing:
+                "I hope it helps you as much as it helps me. Thanks for using it!",
+            },
             role: "Creator of {{app_name}}",
           },
         },
