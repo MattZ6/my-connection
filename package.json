@@ -36,8 +36,8 @@
     "licenses:generate": "bunx npm-license-crawler -onlyDirectDependencies -json ./src/assets/licenses.json"
   },
   "dependencies": {
-    "@expo-google-fonts/geist": "0.4.2",
-    "@expo-google-fonts/geist-mono": "0.4.3",
+    "@expo-google-fonts/google-sans": "0.4.5",
+    "@expo-google-fonts/roboto-mono": "0.4.2",
     "@expo/material-symbols": "0.1.1",
     "@expo/ui": "59.0.6",
     "@legendapp/list": "3.10.0",
