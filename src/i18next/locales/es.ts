@@ -874,6 +874,12 @@ export const es = {
       },
       versions: {
         meta: {
+          "v1.2.0": {
+            title: "Entiende tu Wi-Fi",
+            date: "2026-12-23",
+            description:
+              "La señal en dBm, el estándar y la seguridad del Wi-Fi, y un toque para entender cada detalle.",
+          },
           "v1.1.0": {
             title: "Atajos y detalles",
             date: "2026-12-22",
@@ -1032,6 +1038,35 @@ export const es = {
           },
         },
         content: {
+          "v1.2.0": {
+            paragraphs: [
+              "Esta versión trata de entender tu Wi-Fi, y no solo de ver los números.",
+              "Los principales detalles de la conexión ahora vienen con explicación: toca uno para ver qué significa el valor y dónde se ubica tu red. Explorar tu conexión se volvió mucho más interesante.",
+              'La pantalla de inicio también se volvió más exigente con la señal: "Excelente" ahora solo aparece cerca del router. Si tu señal parece un nivel más abajo, la red no empeoró.',
+              "¿Alguna explicación te resultó confusa? ¡Cuéntame! Quiero que tengan sentido para todos.",
+            ],
+            highlights: [
+              {
+                type: "features",
+                items: [
+                  "Señal en dBm en los detalles de la conexión.",
+                  "Estándar del Wi-Fi, como Wi-Fi 6 o 7 (Android 11 o posterior).",
+                  "Seguridad de la red, como WPA3 (Android 12 o posterior).",
+                  "Toca un detalle para ver qué significa y cómo está tu red.",
+                  "Consejos para redes abiertas y seguridad obsoleta.",
+                  '"Más información" en los consejos abre la explicación.',
+                  "Un punto en Configuración avisa cuando hay novedades.",
+                ],
+              },
+              {
+                type: "improvements",
+                items: [
+                  "Una sola escala de señal para la pantalla de inicio, los consejos y los detalles.",
+                  "Red y Wi-Fi en grupos separados en los detalles.",
+                ],
+              },
+            ],
+          },
           "v1.1.0": {
             paragraphs: [
               "Esta versión trae atajos en el icono de la app y algunos detalles más sobre tu Wi-Fi.",

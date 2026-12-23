@@ -869,6 +869,12 @@ export const en = {
       },
       versions: {
         meta: {
+          "v1.2.0": {
+            title: "Know your Wi-Fi",
+            date: "2026-12-23",
+            description:
+              "The signal in dBm, the Wi-Fi standard and security, and a tap to understand each detail.",
+          },
           "v1.1.0": {
             title: "Shortcuts and details",
             date: "2026-12-22",
@@ -1027,6 +1033,35 @@ export const en = {
           },
         },
         content: {
+          "v1.2.0": {
+            paragraphs: [
+              "This version is about understanding your Wi-Fi, not just seeing it.",
+              "The main connection details now come with an explanation: tap one to see what the value means and where your network stands. Exploring your connection got a lot more interesting.",
+              'The home screen also got stricter with the signal: "Excellent" now only shows up close to the router. If your signal looks one level lower, your network didn\'t get worse.',
+              "Found an explanation confusing? Tell me! I want them to make sense to everyone.",
+            ],
+            highlights: [
+              {
+                type: "features",
+                items: [
+                  "Signal in dBm in the connection details.",
+                  "Wi-Fi standard, like Wi-Fi 6 or 7 (Android 11 or later).",
+                  "Network security, like WPA3 (Android 12 or later).",
+                  "Tap a detail to see what it means and how your network is doing.",
+                  "Hints for open networks and outdated security.",
+                  '"Learn more" on the hints opens the explanation.',
+                  "A dot on Settings lets you know there's something new.",
+                ],
+              },
+              {
+                type: "improvements",
+                items: [
+                  "One signal scale for the home screen, the hints and the details.",
+                  "Network and Wi-Fi in separate groups in the details.",
+                ],
+              },
+            ],
+          },
           "v1.1.0": {
             paragraphs: [
               "This version brings shortcuts to the app icon and a few more details about your Wi-Fi.",
