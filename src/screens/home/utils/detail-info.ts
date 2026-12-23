@@ -1,7 +1,7 @@
 import type { WifiSecurity, WifiStandard } from "@/libs/wifi-details";
 
 import type { WifiBand } from "./format";
-import type { SignalTone } from "./signal-quality";
+import { SIGNAL_RSSI_THRESHOLDS, type SignalTone } from "./signal-quality";
 
 /** What a details row explains when tapped, with the network's own value. */
 export type DetailInfoTopic =
@@ -16,6 +16,8 @@ export type DetailInfoItem = {
   /** i18n key under `home.details.info.<kind>.items`. */
   key: string;
   tone: SignalTone;
+  /** Drawn in place of the tone dot. */
+  icon?: "download" | "upload";
   isCurrent: boolean;
 };
 
@@ -26,16 +28,15 @@ export type DetailInfo = {
   isAtRisk: boolean;
 };
 
-type Option = { key: string; tone: SignalTone };
+type Option = Pick<DetailInfoItem, "key" | "tone" | "icon">;
 
-// Common Wi-Fi guidance: -67 dBm is the usual minimum for video calls and
-// streaming. Each entry is the lowest value (inclusive) of its range.
+// The app's one signal scale, the same levels as the Home's quality label.
+// Each entry is the lowest value (inclusive) of its range.
 const RSSI_RANGES: (Option & { min: number })[] = [
-  { key: "excellent", tone: "success", min: -50 },
-  { key: "good", tone: "success", min: -67 },
-  { key: "fair", tone: "caution", min: -75 },
-  { key: "weak", tone: "danger", min: -85 },
-  { key: "very_weak", tone: "danger", min: Number.NEGATIVE_INFINITY },
+  { key: "excellent", tone: "success", min: SIGNAL_RSSI_THRESHOLDS.excellent },
+  { key: "good", tone: "success", min: SIGNAL_RSSI_THRESHOLDS.good },
+  { key: "fair", tone: "caution", min: SIGNAL_RSSI_THRESHOLDS.fair },
+  { key: "weak", tone: "danger", min: Number.NEGATIVE_INFINITY },
 ];
 
 // Fastest first, like the other sheets. Still trade-offs (2.4 GHz reaches
@@ -48,8 +49,8 @@ const BAND_OPTIONS: Option[] = [
 
 // What each direction means; there is no "current" one.
 const LINK_SPEED_OPTIONS: Option[] = [
-  { key: "download", tone: "neutral" },
-  { key: "upload", tone: "neutral" },
+  { key: "download", tone: "neutral", icon: "download" },
+  { key: "upload", tone: "neutral", icon: "upload" },
 ];
 
 const METERED_OPTIONS: Option[] = [

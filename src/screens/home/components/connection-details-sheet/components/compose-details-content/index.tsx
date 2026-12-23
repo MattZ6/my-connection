@@ -1,3 +1,5 @@
+import ArrowDownwardIcon from "@expo/material-symbols/arrow_downward.xml";
+import ArrowUpwardIcon from "@expo/material-symbols/arrow_upward.xml";
 import CheckIcon from "@expo/material-symbols/check.xml";
 import ContentCopyIcon from "@expo/material-symbols/content_copy.xml";
 import DataUsageIcon from "@expo/material-symbols/data_usage.xml";
@@ -21,6 +23,7 @@ import {
 import {
   clickable,
   fillMaxWidth,
+  offset,
   padding,
   paddingAll,
   weight,
@@ -137,6 +140,8 @@ export function ComposeDetailsContent({
                         copiedLabel={t("copied")}
                         isCopied={isCopied}
                       />
+                      {/* Download / upload, in the order of the numbers. */}
+                      {row.label === "link_speed" && <SpeedArrows />}
                       <Row
                         horizontalArrangement="end"
                         verticalAlignment="center"
@@ -421,4 +426,46 @@ type SmallIconProps = {
  */
 function SmallIcon({ source, color, size }: SmallIconProps) {
   return <Icon source={source} tint={color} size={size} />;
+}
+
+/**
+ * "↓ / ↑" next to the Wi-Fi speed label, drawn as icons. Pulled closer to
+ * the label, which keeps room on its right for the "Copied" swap.
+ */
+function SpeedArrows() {
+  const { colors, fontFamily, fontSizes } = useTheme();
+  const { t } = useTranslation("translation", {
+    keyPrefix: "home.link_speed",
+  });
+
+  return (
+    <Row
+      verticalAlignment="center"
+      horizontalArrangement={{ spacedBy: 2 }}
+      modifiers={[offset(-12, 0)]}
+    >
+      <Icon
+        source={ArrowDownwardIcon}
+        tint={colors.content.muted}
+        size={16}
+        contentDescription={t("download")}
+      />
+      <Text
+        color={colors.content.muted.toString()}
+        style={{
+          fontFamily: fontFamily.regular,
+          fontSize: fontSizes.body.fontSize,
+          lineHeight: fontSizes.body.lineHeight,
+        }}
+      >
+        /
+      </Text>
+      <Icon
+        source={ArrowUpwardIcon}
+        tint={colors.content.muted}
+        size={16}
+        contentDescription={t("upload")}
+      />
+    </Row>
+  );
 }

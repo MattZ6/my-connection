@@ -31,6 +31,11 @@ export function getStyles(theme: ThemeConfig) {
       lineHeight: theme.fontSizes.bodySmall.lineHeight,
       color: theme.colors.content.muted,
     },
+    actions: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 8,
+    },
     actionContainer: {
       borderRadius: theme.radii.full,
       overflow: "hidden",
@@ -47,6 +52,20 @@ export function getStyles(theme: ThemeConfig) {
       fontSize: 13,
       lineHeight: 18,
       color: theme.colors.surface.base,
+    },
+    learnMore: {
+      height: 36,
+      paddingHorizontal: 14,
+      justifyContent: "center",
+      borderRadius: theme.radii.full,
+      borderWidth: 1,
+      borderColor: theme.colors.border.default,
+    },
+    learnMoreLabel: {
+      fontFamily: theme.fontFamily.medium,
+      fontSize: 13,
+      lineHeight: 18,
+      color: theme.colors.content.base,
     },
     dismiss: {
       alignSelf: "flex-start",

@@ -28,6 +28,8 @@ import { getStyles } from "./styles";
 type Props = {
   hint: ConnectionHint;
   onDismiss: () => void;
+  /** Opens the info sheet of the hint, when the details have one for it. */
+  onLearnMore?: () => void;
 };
 
 const SEVERITY_TONE: Record<HintSeverity, SignalTone> = {
@@ -42,7 +44,7 @@ const ACTION_HANDLERS: Record<HintAction, () => void> = {
   turn_on_wifi: NetworkSettingsUtils.openWifiSettings,
 };
 
-export function HintCard({ hint, onDismiss }: Props) {
+export function HintCard({ hint, onDismiss, onLearnMore }: Props) {
   const theme = useTheme();
   const styles = useStyles(getStyles);
   const { performTapFeedback } = useHaptics();
@@ -61,6 +63,11 @@ export function HintCard({ hint, onDismiss }: Props) {
 
     performTapFeedback();
     ACTION_HANDLERS[hint.action]();
+  };
+
+  const handleLearnMore = () => {
+    performTapFeedback();
+    onLearnMore?.();
   };
 
   const handleDismiss = () => {
@@ -86,18 +93,37 @@ export function HintCard({ hint, onDismiss }: Props) {
           </Text>
         </View>
 
-        {hint.action && (
-          <View style={styles.actionContainer}>
-            <Pressable
-              style={styles.action}
-              android_ripple={androidRippleConfig}
-              onPress={handleAction}
-              accessibilityRole="button"
-            >
-              <Text style={styles.actionLabel}>
-                {t(`actions.${hint.action}`)}
-              </Text>
-            </Pressable>
+        {(hint.action || onLearnMore) && (
+          <View style={styles.actions}>
+            {hint.action && (
+              <View style={styles.actionContainer}>
+                <Pressable
+                  style={styles.action}
+                  android_ripple={androidRippleConfig}
+                  onPress={handleAction}
+                  accessibilityRole="button"
+                >
+                  <Text style={styles.actionLabel}>
+                    {t(`actions.${hint.action}`)}
+                  </Text>
+                </Pressable>
+              </View>
+            )}
+
+            {onLearnMore && (
+              <View style={styles.actionContainer}>
+                <Pressable
+                  style={styles.learnMore}
+                  android_ripple={androidRippleConfig}
+                  onPress={handleLearnMore}
+                  accessibilityRole="button"
+                >
+                  <Text style={styles.learnMoreLabel}>
+                    {t("actions.learn_more")}
+                  </Text>
+                </Pressable>
+              </View>
+            )}
           </View>
         )}
       </View>

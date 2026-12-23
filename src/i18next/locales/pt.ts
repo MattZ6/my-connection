@@ -141,7 +141,7 @@ export const pt = {
             dpp: "Wi-Fi Easy Connect",
             other: "Outra",
           },
-          link_speed: "↓ {{ download }} / ↑ {{ upload }} Mbps",
+          link_speed: "{{ download }} / {{ upload }} Mbps",
         },
         info: {
           current: "Sua rede",
@@ -154,28 +154,24 @@ export const pt = {
               "-67 dBm ou mais, para chamadas de vídeo e streaming sem engasgos. Se o seu estiver abaixo disso, tente chegar mais perto do roteador ou se afastar de paredes, espelhos e eletrodomésticos.",
             items: {
               excellent: {
-                label: "-50 dBm ou mais",
+                label: "-55 dBm ou mais",
                 description:
                   "Excelente. Geralmente quer dizer que você está perto do roteador.",
               },
               good: {
-                label: "-50 a -67 dBm",
+                label: "-56 a -67 dBm",
                 description:
                   "Bom. Dá conta de chamadas de vídeo, streaming e jogos.",
               },
               fair: {
-                label: "-67 a -75 dBm",
+                label: "-68 a -75 dBm",
                 description:
                   "Regular. Tranquilo para navegar e trocar mensagens, mas chamadas podem travar.",
               },
               weak: {
-                label: "-75 a -85 dBm",
+                label: "Abaixo de -75 dBm",
                 description:
                   "Fraco. As páginas demoram a carregar e a conexão pode cair.",
-              },
-              very_weak: {
-                label: "Abaixo de -85 dBm",
-                description: "Muito fraco. Quase não dá para usar.",
               },
             },
           },
@@ -254,12 +250,12 @@ export const pt = {
               "Acima da velocidade do seu plano de internet, para o Wi-Fi não ser o gargalo. Se estiver abaixo, chegue mais perto do roteador ou use a banda de 5 GHz.",
             items: {
               download: {
-                label: "↓ Download",
+                label: "Download",
                 description:
                   "Do roteador para o celular: abrir páginas, assistir vídeos e baixar arquivos.",
               },
               upload: {
-                label: "↑ Upload",
+                label: "Upload",
                 description:
                   "Do celular para o roteador: enviar fotos, backups e o seu vídeo nas chamadas.",
               },
@@ -394,6 +390,7 @@ export const pt = {
           open_network_settings: "Abrir configurações de rede",
           choose_network: "Escolher uma rede",
           turn_on_wifi: "Ligar o Wi-Fi",
+          learn_more: "Saiba mais",
         },
         offline: {
           title: "Você está offline",
@@ -425,9 +422,19 @@ export const pt = {
             "Você está no {{ generation }}. Páginas e vídeos podem carregar devagar aqui.",
         },
         slow_link: {
-          title: "Conexão lenta com o roteador",
+          title: "Velocidade do Wi-Fi baixa",
           message:
-            "Seu celular e o roteador estão se conectando em baixa velocidade. Reiniciar o Wi-Fi pode ajudar.",
+            "O celular e o roteador estão conversando em baixa velocidade. Chegar mais perto ou reiniciar o Wi-Fi pode ajudar.",
+        },
+        open_network: {
+          title: "Rede aberta",
+          message:
+            "Este Wi-Fi não tem senha nem criptografia. Evite digitar senhas ou dados do banco aqui.",
+        },
+        wep_network: {
+          title: "Segurança ultrapassada",
+          message:
+            "Este Wi-Fi usa WEP, que já não protege a rede. Se o roteador for seu, mude para WPA2 ou WPA3.",
         },
         fair_signal: {
           title: "O sinal poderia ser melhor",
@@ -435,9 +442,9 @@ export const pt = {
             "Chamadas de vídeo podem travar. Chegar um pouco mais perto do roteador pode ajudar.",
         },
         band_2_4: {
-          title: "Você está no 2.4 GHz",
+          title: "Você está na banda de 2,4 GHz",
           message:
-            "Se o seu roteador também tem uma rede 5 GHz, ela costuma ser mais rápida quando você está perto.",
+            "Se o seu roteador também tem uma rede de 5 GHz, ela costuma ser mais rápida quando você está perto.",
         },
         metered_wifi: {
           title: "Este Wi-Fi é limitado",
