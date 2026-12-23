@@ -1,11 +1,11 @@
 {
-  "@expo-google-fonts/geist-mono@0.4.3": {
+  "@expo-google-fonts/google-sans@0.4.5": {
     "licenses": "MIT AND OFL-1.1",
     "repository": "https://github.com/expo/google-fonts",
     "licenseUrl": "https://github.com/expo/google-fonts/raw/master/LICENSE",
     "parents": "my-connection"
   },
-  "@expo-google-fonts/geist@0.4.2": {
+  "@expo-google-fonts/roboto-mono@0.4.2": {
     "licenses": "MIT AND OFL-1.1",
     "repository": "https://github.com/expo/google-fonts",
     "licenseUrl": "https://github.com/expo/google-fonts/raw/master/LICENSE",
