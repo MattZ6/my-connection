@@ -874,6 +874,12 @@ export const es = {
       },
       versions: {
         meta: {
+          "v1.2.0": {
+            title: "Entiende tu Wi-Fi",
+            date: "2026-12-23",
+            description:
+              "La señal en dBm, el estándar y la seguridad del Wi-Fi, y un toque para entender cada detalle.",
+          },
           "v1.1.0": {
             title: "Atajos y detalles",
             date: "2026-12-22",
@@ -1032,6 +1038,31 @@ export const es = {
           },
         },
         content: {
+          "v1.2.0": {
+            paragraphs: [
+              "Esta versión trata de entender tu Wi-Fi, y no solo de ver los números.",
+              'Los detalles de la conexión ahora muestran la señal en dBm, el estándar del Wi-Fi y la seguridad de la red. Toca cualquiera de ellos, o la banda, el canal, la velocidad del Wi-Fi o la conexión medida, para ver qué significa el valor y dónde se ubica tu red. Los consejos del Inicio ganaron un botón "Más información" que abre las mismas explicaciones.',
+              'El Inicio también usa ahora la misma escala de señal que los detalles, así que "Excelente" solo aparece cerca del router. Si tu señal parece un nivel más abajo, la red no empeoró, la escala solo se volvió más honesta. ¿Alguna explicación te resultó confusa? Cuéntamelo en los comentarios, quiero que tengan sentido para todos.',
+            ],
+            highlights: [
+              {
+                type: "features",
+                items: [
+                  "Los detalles de la conexión muestran la señal en dBm, el estándar del Wi-Fi (Android 11 o posterior) y la seguridad de la red (Android 12 o posterior).",
+                  "Toca la señal, el estándar, la seguridad, la banda, el canal, la velocidad del Wi-Fi o la conexión medida para ver qué significa, con tu red marcada entre las opciones.",
+                  'Nuevos consejos para redes abiertas y seguridad obsoleta, y un botón "Más información" en los consejos que tienen explicación.',
+                  "Un punto en el botón de Configuración avisa cuando hay una versión nueva que aún no viste.",
+                ],
+              },
+              {
+                type: "improvements",
+                items: [
+                  'Una sola escala de señal para el Inicio, los consejos y los detalles. "Excelente" ahora significa estar junto al router, así que muchas redes aparecen un nivel más abajo.',
+                  "Los detalles de la conexión separan Red y Wi-Fi en grupos distintos, cada uno más corto y fácil de leer.",
+                ],
+              },
+            ],
+          },
           "v1.1.0": {
             paragraphs: [
               "Esta versión trae atajos en el icono de la app y algunos detalles más sobre tu Wi-Fi.",

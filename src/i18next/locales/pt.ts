@@ -876,6 +876,12 @@ export const pt = {
       },
       versions: {
         meta: {
+          "v1.2.0": {
+            title: "Entenda seu Wi-Fi",
+            date: "2026-12-23",
+            description:
+              "O sinal em dBm, o padrão e a segurança do Wi-Fi, e um toque para entender cada detalhe.",
+          },
           "v1.1.0": {
             title: "Atalhos e detalhes",
             date: "2026-12-22",
@@ -1034,6 +1040,31 @@ export const pt = {
           },
         },
         content: {
+          "v1.2.0": {
+            paragraphs: [
+              "Esta versão é sobre entender o seu Wi-Fi, e não só ver os números.",
+              'Os detalhes da conexão agora mostram o sinal em dBm, o padrão do Wi-Fi e a segurança da rede. Toque em qualquer um deles, ou na banda, no canal, na velocidade do Wi-Fi ou na conexão limitada, para ver o que o valor significa e onde a sua rede se encaixa. As dicas da Início ganharam um botão "Saiba mais" que abre as mesmas explicações.',
+              'A Início também passou a usar a mesma régua de sinal dos detalhes, então o "Excelente" só aparece perto do roteador. Se o seu sinal parecer um nível abaixo, a rede não piorou, a régua só ficou mais honesta. Achou alguma explicação confusa? Me conta pelo feedback, quero que elas façam sentido para todo mundo.',
+            ],
+            highlights: [
+              {
+                type: "features",
+                items: [
+                  "Os detalhes da conexão mostram o sinal em dBm, o padrão do Wi-Fi (Android 11 ou mais recente) e a segurança da rede (Android 12 ou mais recente).",
+                  "Toque no sinal, no padrão, na segurança, na banda, no canal, na velocidade do Wi-Fi ou na conexão limitada para ver o que significa, com a sua rede marcada entre as opções.",
+                  'Novas dicas para redes abertas e segurança ultrapassada, e um botão "Saiba mais" nas dicas que têm explicação.',
+                  "Um ponto no botão das Configurações avisa quando há uma versão nova que você ainda não viu.",
+                ],
+              },
+              {
+                type: "improvements",
+                items: [
+                  'Uma régua de sinal só para a Início, as dicas e os detalhes. O "Excelente" agora é coisa de quem está ao lado do roteador, então muitas redes aparecem um nível abaixo.',
+                  "Os detalhes da conexão separam Rede e Wi-Fi em grupos diferentes, cada um mais curto e fácil de ler.",
+                ],
+              },
+            ],
+          },
           "v1.1.0": {
             paragraphs: [
               "Esta versão traz atalhos no ícone do app e mais alguns detalhes sobre o seu Wi-Fi.",
