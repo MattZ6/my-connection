@@ -80,7 +80,7 @@ export const pt = {
         checking: "Verificando internet…",
       },
       link_speed: {
-        title: "Velocidade do link",
+        title: "Velocidade do Wi-Fi",
         unit: "Mbps",
         download: "Download",
         upload: "Upload",
@@ -110,7 +110,7 @@ export const pt = {
           security: "Segurança",
           strength: "Intensidade",
           rssi: "Sinal",
-          link_speed: "Velocidade ↓ / ↑",
+          link_speed: "Velocidade do Wi-Fi",
           ip_address: "Endereço IP",
           subnet: "Máscara de sub-rede",
           carrier: "Operadora",
@@ -141,7 +141,7 @@ export const pt = {
             dpp: "Wi-Fi Easy Connect",
             other: "Outra",
           },
-          link_speed: "{{ download }} / {{ upload }} Mbps",
+          link_speed: "↓ {{ download }} / ↑ {{ upload }} Mbps",
         },
         info: {
           current: "Sua rede",
@@ -219,6 +219,68 @@ export const pt = {
                 label: "WiGig (802.11ad)",
                 description:
                   "Usa a banda de 60 GHz. Muito rápido, mas só no mesmo cômodo.",
+              },
+            },
+          },
+          band: {
+            title: "Banda e canal",
+            intro:
+              "O Wi-Fi viaja em bandas de rádio. As mais baixas vão mais longe e atravessam melhor as paredes. As mais altas são mais rápidas, mas alcançam menos.\n\nCada banda é dividida em canais. Redes vizinhas no mesmo canal dividem o ar e deixam umas às outras mais lentas. Normalmente o roteador escolhe o canal sozinho.",
+            ideal:
+              "5 GHz ou 6 GHz perto do roteador, 2,4 GHz nos cômodos mais longe. Muitos roteadores usam um nome só para todas as bandas e trocam por você.",
+            items: {
+              "2_4": {
+                label: "2,4 GHz",
+                description:
+                  "Vai mais longe e atravessa melhor as paredes, mas é mais lenta e congestionada. Vizinhos, Bluetooth e até micro-ondas usam essa banda.",
+              },
+              "5": {
+                label: "5 GHz",
+                description:
+                  "Bem mais rápida e menos congestionada. Alcança menos e perde força nas paredes.",
+              },
+              "6": {
+                label: "6 GHz",
+                description:
+                  "A mais nova, do Wi-Fi 6E e 7. Muito rápida e quase vazia, mas com o menor alcance.",
+              },
+            },
+          },
+          link_speed: {
+            title: "Velocidade do Wi-Fi",
+            intro:
+              "A velocidade com que o celular e o roteador conversam pelo ar. Não é a velocidade da sua internet.\n\nO plano de internet é um limite depois do roteador, por isso um teste de velocidade costuma mostrar menos. Esse número muda o tempo todo com a distância, as paredes e as interferências.",
+            ideal:
+              "Acima da velocidade do seu plano de internet, para o Wi-Fi não ser o gargalo. Se estiver abaixo, chegue mais perto do roteador ou use a banda de 5 GHz.",
+            items: {
+              download: {
+                label: "↓ Download",
+                description:
+                  "Do roteador para o celular: abrir páginas, assistir vídeos e baixar arquivos.",
+              },
+              upload: {
+                label: "↑ Upload",
+                description:
+                  "Do celular para o roteador: enviar fotos, backups e o seu vídeo nas chamadas.",
+              },
+            },
+          },
+          metered: {
+            title: "Conexão limitada",
+            intro:
+              "O Android marca uma rede como limitada quando ela pode usar um plano de dados, como os dados móveis ou o roteador de outro celular. Não é defeito.\n\nEm redes limitadas, o Android e muitos apps economizam dados: atualizações grandes e backups esperam, e os vídeos podem tocar em qualidade menor.",
+            ideal:
+              "Não, no Wi-Fi de casa. Se lá aparecer Sim, abra a rede nas configurações de Wi-Fi do Android e marque como ilimitada.",
+            items: {
+              no: {
+                label: "Não",
+                description:
+                  "Sem limite de dados. Atualizações e backups rodam normalmente.",
+              },
+              yes: {
+                label: "Sim",
+                description:
+                  "Pode usar dados de um plano. Downloads grandes esperam uma rede ilimitada.",
               },
             },
           },

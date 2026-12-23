@@ -7,7 +7,10 @@ import type { SignalTone } from "./signal-quality";
 export type DetailInfoTopic =
   | { kind: "rssi"; rssi: number }
   | { kind: "standard"; standard: WifiStandard; band: WifiBand | null }
-  | { kind: "security"; security: WifiSecurity };
+  | { kind: "security"; security: WifiSecurity }
+  | { kind: "band"; band: WifiBand | null }
+  | { kind: "link_speed" }
+  | { kind: "metered"; isMetered: boolean };
 
 export type DetailInfoItem = {
   /** i18n key under `home.details.info.<kind>.items`. */
@@ -33,6 +36,25 @@ const RSSI_RANGES: (Option & { min: number })[] = [
   { key: "fair", tone: "caution", min: -75 },
   { key: "weak", tone: "danger", min: -85 },
   { key: "very_weak", tone: "danger", min: Number.NEGATIVE_INFINITY },
+];
+
+// Fastest first, like the other sheets. Still trade-offs (2.4 GHz reaches
+// farther), so none is marked as good or bad.
+const BAND_OPTIONS: Option[] = [
+  { key: "6", tone: "neutral" },
+  { key: "5", tone: "neutral" },
+  { key: "2_4", tone: "neutral" },
+];
+
+// What each direction means; there is no "current" one.
+const LINK_SPEED_OPTIONS: Option[] = [
+  { key: "download", tone: "neutral" },
+  { key: "upload", tone: "neutral" },
+];
+
+const METERED_OPTIONS: Option[] = [
+  { key: "no", tone: "neutral" },
+  { key: "yes", tone: "caution" },
 ];
 
 const STANDARD_OPTIONS: Option[] = [
@@ -98,7 +120,10 @@ function withCurrent(options: Option[], currentKey: string) {
   }));
 }
 
-/** The options of a topic, in order from best to worst, with the current one marked. */
+/**
+ * The options of a topic (from best to worst where there is a best), with
+ * the current one marked.
+ */
 export function getDetailInfo(topic: DetailInfoTopic): DetailInfo {
   switch (topic.kind) {
     case "rssi": {
@@ -122,6 +147,27 @@ export function getDetailInfo(topic: DetailInfoTopic): DetailInfo {
         isAtRisk: false,
       };
     }
+
+    case "band":
+      return {
+        kind: "band",
+        items: withCurrent(BAND_OPTIONS, topic.band ?? ""),
+        isAtRisk: false,
+      };
+
+    case "link_speed":
+      return {
+        kind: "link_speed",
+        items: withCurrent(LINK_SPEED_OPTIONS, ""),
+        isAtRisk: false,
+      };
+
+    case "metered":
+      return {
+        kind: "metered",
+        items: withCurrent(METERED_OPTIONS, topic.isMetered ? "yes" : "no"),
+        isAtRisk: false,
+      };
 
     case "security": {
       const key = getSecurityKey(topic.security);
