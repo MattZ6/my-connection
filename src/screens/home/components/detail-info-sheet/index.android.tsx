@@ -23,7 +23,7 @@ import {
   size,
   weight,
 } from "@expo/ui/jetpack-compose/modifiers";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native";
 
@@ -42,7 +42,11 @@ import type { DetailInfoSheetProps } from "./index";
  * current network's one marked, and what's ideal. Opens on top of the
  * details sheet, which stays open below it.
  */
-export function DetailInfoSheet({ topic, onClose }: DetailInfoSheetProps) {
+export function DetailInfoSheet({
+  isOpen,
+  topic: liveTopic,
+  onClose,
+}: DetailInfoSheetProps) {
   const sheetRef = useRef<ModalBottomSheetRef>(null);
   const theme = useTheme();
   const { resolvedTheme, colors, fontFamily, radii, fontSizes } = theme;
@@ -50,7 +54,36 @@ export function DetailInfoSheet({ topic, onClose }: DetailInfoSheetProps) {
     keyPrefix: "home.details.info",
   });
 
-  if (!topic) {
+  // Keeps showing the last value while the sheet slides away.
+  const lastTopicRef = useRef(liveTopic);
+  if (liveTopic) {
+    lastTopicRef.current = liveTopic;
+  }
+  const topic = liveTopic ?? lastTopicRef.current;
+  const isGone = isOpen && !liveTopic;
+
+  // The network changed to one without this value (e.g. mobile data, or an
+  // older Android): close the sheet instead of showing stale info.
+  useEffect(() => {
+    if (!isGone) {
+      return;
+    }
+
+    let isCancelled = false;
+
+    (async () => {
+      await sheetRef.current?.hide();
+      if (!isCancelled) {
+        onClose();
+      }
+    })();
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [isGone, onClose]);
+
+  if (!isOpen || !topic) {
     return null;
   }
 

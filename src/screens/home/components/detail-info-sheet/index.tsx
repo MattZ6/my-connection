@@ -1,6 +1,8 @@
 import type { DetailInfoTopic } from "../../utils/detail-info";
 
 export type DetailInfoSheetProps = {
+  isOpen: boolean;
+  /** Null while open when the current network no longer has this value. */
   topic: DetailInfoTopic | null;
   onClose: () => void;
 };

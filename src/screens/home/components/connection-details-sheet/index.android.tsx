@@ -5,10 +5,11 @@ import {
   type ModalBottomSheetRef,
 } from "@expo/ui/jetpack-compose";
 import { fillMaxWidth } from "@expo/ui/jetpack-compose/modifiers";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { StyleSheet } from "react-native";
 
 import { SheetDragHandle } from "@/components/ui/sheet-drag-handle";
+import { useHaptics } from "@/hooks/use-haptics";
 import { useTheme } from "@/hooks/use-theme";
 
 import type { ConnectionDetails } from "../../utils/connection-details";
@@ -33,11 +34,35 @@ export function ConnectionDetailsSheet({
 }: Props) {
   const sheetRef = useRef<ModalBottomSheetRef>(null);
   const { resolvedTheme, colors } = useTheme();
-  const [infoTopic, setInfoTopic] = useState<DetailInfoTopic | null>(null);
+  const { performTapFeedback } = useHaptics();
+  // Only the kind is kept, so the info sheet follows the live reading (and
+  // closes when the row goes away, such as on a network without it).
+  const [infoKind, setInfoKind] = useState<DetailInfoTopic["kind"] | null>(
+    null,
+  );
+
+  useEffect(() => {
+    if (!isOpen) {
+      setInfoKind(null);
+    }
+  }, [isOpen]);
+
+  const handleCloseInfo = useCallback(() => setInfoKind(null), []);
 
   if (!isOpen || !details) {
     return null;
   }
+
+  const infoTopic = infoKind
+    ? (details.groups
+        .flatMap((group) => group.rows)
+        .find((row) => row.info?.kind === infoKind)?.info ?? null)
+    : null;
+
+  const handleOpenInfo = (topic: DetailInfoTopic) => {
+    performTapFeedback();
+    setInfoKind(topic.kind);
+  };
 
   const handleAllowAccess = async () => {
     await sheetRef.current?.hide();
@@ -62,14 +87,18 @@ export function ConnectionDetailsSheet({
             <ComposeDetailsContent
               details={details}
               onAllowAccess={handleAllowAccess}
-              onOpenInfo={setInfoTopic}
+              onOpenInfo={handleOpenInfo}
             />
           </LazyColumn>
         </ModalBottomSheet>
       </Host>
 
       {/* Opens on top; closing it goes back to the details. */}
-      <DetailInfoSheet topic={infoTopic} onClose={() => setInfoTopic(null)} />
+      <DetailInfoSheet
+        isOpen={infoKind !== null}
+        topic={infoTopic}
+        onClose={handleCloseInfo}
+      />
     </>
   );
 }
