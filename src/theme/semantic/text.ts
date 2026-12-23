@@ -9,15 +9,14 @@ export const fontSizes = {
 };
 
 export const mono = {
-  regular: "GeistMono_400Regular",
-  medium: "GeistMono_500Medium",
+  regular: "RobotoMono_400Regular",
+  medium: "RobotoMono_500Medium",
 };
 
 export const fontFamily = {
-  regular: "Geist_400Regular",
-  medium: "Geist_500Medium",
-  semiBold: "Geist_600SemiBold",
-  bold: "Geist_700Bold",
+  regular: "GoogleSans_400Regular",
+  medium: "GoogleSans_500Medium",
+  semiBold: "GoogleSans_600SemiBold",
   mono,
 };
 

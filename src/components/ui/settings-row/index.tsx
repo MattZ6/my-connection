@@ -31,7 +31,7 @@ type Props = {
   renderIcon?: (props: { size: number; color: ColorValue }) => ReactNode;
   description?: string;
   value?: string;
-  /** Shows the value in Geist Mono, for versions and other codes. */
+  /** Shows the value in the mono font, for versions and other codes. */
   monoValue?: boolean;
   badge?: ReactNode;
   control?: ReactNode;
