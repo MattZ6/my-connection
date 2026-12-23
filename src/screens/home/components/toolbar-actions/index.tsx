@@ -8,7 +8,7 @@ import {
 } from "@expo/ui/jetpack-compose";
 import { Stack, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { Platform, View } from "react-native";
+import { View } from "react-native";
 
 import { useHaptics } from "@/hooks/use-haptics";
 import { useLastVersionViewed } from "@/hooks/use-last-version-viewed";
@@ -33,37 +33,29 @@ export function ToolbarActions() {
   const label = hasNews ? t("settings_with_news") : t("settings");
 
   return (
-    <Stack.Toolbar placement="right" asChild={Platform.OS === "android"}>
-      {Platform.OS === "android" && (
-        <View style={styles.androidButtonContainer}>
-          <Host matchContents colorScheme={resolvedTheme}>
-            <IconButton
-              onClick={handleNavigate}
-              colors={{ contentColor: colors.content.base }}
-            >
-              <BadgedBox>
-                <Icon
-                  source={SettingsIcon}
-                  size={24}
-                  contentDescription={label}
-                />
+    <Stack.Toolbar placement="right">
+      <View style={styles.androidButtonContainer}>
+        <Host matchContents colorScheme={resolvedTheme}>
+          <IconButton
+            onClick={handleNavigate}
+            colors={{ contentColor: colors.content.base }}
+          >
+            <BadgedBox>
+              <Icon
+                source={SettingsIcon}
+                size={24}
+                contentDescription={label}
+              />
 
-                {hasNews && (
-                  <BadgedBox.Badge>
-                    <Badge containerColor={colors.semantic.warning} />
-                  </BadgedBox.Badge>
-                )}
-              </BadgedBox>
-            </IconButton>
-          </Host>
-        </View>
-      )}
-
-      {Platform.OS === "ios" && (
-        <Stack.Toolbar.Button onPress={handleNavigate}>
-          <Stack.Toolbar.Icon sf="0.circle" />
-        </Stack.Toolbar.Button>
-      )}
+              {hasNews && (
+                <BadgedBox.Badge>
+                  <Badge containerColor={colors.semantic.warning} />
+                </BadgedBox.Badge>
+              )}
+            </BadgedBox>
+          </IconButton>
+        </Host>
+      </View>
     </Stack.Toolbar>
   );
 }
