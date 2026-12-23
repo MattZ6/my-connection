@@ -7,7 +7,6 @@ import {
 import { fillMaxWidth } from "@expo/ui/jetpack-compose/modifiers";
 import { useRef } from "react";
 import { StyleSheet } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { SheetDragHandle } from "@/components/ui/sheet-drag-handle";
 import { useTheme } from "@/hooks/use-theme";
@@ -32,7 +31,6 @@ export function ConnectionDetailsSheet({
 }: Props) {
   const sheetRef = useRef<ModalBottomSheetRef>(null);
   const { resolvedTheme, colors } = useTheme();
-  const insets = useSafeAreaInsets();
 
   if (!isOpen || !details) {
     return null;
@@ -51,12 +49,11 @@ export function ConnectionDetailsSheet({
         onDismissRequest={onClose}
         containerColor={colors.surface.elevated}
         contentColor={colors.content.base}
-        contentWindowInsets={{ bottom: insets.bottom }}
       >
         <SheetDragHandle />
         <LazyColumn
           modifiers={[fillMaxWidth()]}
-          contentPadding={{ start: 16, end: 16 }}
+          contentPadding={{ start: 16, end: 16, top: 8, bottom: 16 }}
         >
           <ComposeDetailsContent
             details={details}
