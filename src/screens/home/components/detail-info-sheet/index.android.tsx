@@ -80,10 +80,11 @@ export function DetailInfoSheet({ topic, onClose }: DetailInfoSheetProps) {
     },
   });
 
+  // Tighter than the token's 24, so the longer texts read as paragraphs.
   const bodySmall = {
     fontFamily: fontFamily.regular,
     fontSize: fontSizes.bodySmall.fontSize,
-    lineHeight: fontSizes.bodySmall.lineHeight,
+    lineHeight: 20,
   };
 
   return (
@@ -220,7 +221,7 @@ export function DetailInfoSheet({ topic, onClose }: DetailInfoSheetProps) {
 
                       <Text
                         color={colors.content.muted.toString()}
-                        style={{ ...bodySmall, lineHeight: 20 }}
+                        style={bodySmall}
                       >
                         {t(`${info.kind}.items.${item.key}.description`)}
                       </Text>
@@ -251,11 +252,7 @@ export function DetailInfoSheet({ topic, onClose }: DetailInfoSheetProps) {
                 >
                   <Text
                     color={colors.content.base.toString()}
-                    style={{
-                      fontFamily: fontFamily.medium,
-                      fontSize: fontSizes.bodySmall.fontSize,
-                      lineHeight: fontSizes.bodySmall.lineHeight,
-                    }}
+                    style={{ ...bodySmall, fontFamily: fontFamily.medium }}
                   >
                     {t("ideal")}
                   </Text>
