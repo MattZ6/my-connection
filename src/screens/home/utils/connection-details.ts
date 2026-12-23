@@ -3,7 +3,14 @@ import {
   NetInfoStateType,
 } from "@react-native-community/netinfo";
 
-import { getLinkSpeeds, getWifiBand, getWifiChannel } from "./format";
+import type { WifiDetails } from "@/libs/wifi-details";
+
+import {
+  getLinkSpeeds,
+  getWifiBand,
+  getWifiChannel,
+  getWifiStandardLabel,
+} from "./format";
 
 export type DetailValue =
   | { kind: "text"; text: string }
@@ -21,7 +28,10 @@ export type DetailRow = {
     | "bssid"
     | "band"
     | "channel"
+    | "standard"
+    | "security"
     | "strength"
+    | "rssi"
     | "link_speed"
     | "ip_address"
     | "subnet"
@@ -96,11 +106,13 @@ function propertiesGroup(
 
 /**
  * Describes what the "Connection details" sheet shows for each connection
- * type. Only fields Android actually reports for that type are listed.
+ * type. Only fields Android actually reports for that type are listed, so
+ * the standard and security rows are left out on older Android versions.
  * Returns null when there is nothing to show (offline / unknown).
  */
 export function getConnectionDetails(
   netInfo: NetInfoState | null,
+  wifiDetails: WifiDetails | null = null,
 ): ConnectionDetails | null {
   switch (netInfo?.type) {
     case NetInfoStateType.wifi: {
@@ -125,6 +137,17 @@ export function getConnectionDetails(
         });
       }
 
+      if (wifiDetails?.rssi != null) {
+        signalRows.push({
+          label: "rssi",
+          value: {
+            kind: "translated",
+            key: "details.values.rssi",
+            params: { value: String(wifiDetails.rssi) },
+          },
+        });
+      }
+
       if (speeds) {
         signalRows.push({
           label: "link_speed",
@@ -139,35 +162,52 @@ export function getConnectionDetails(
         });
       }
 
-      const groups: DetailGroup[] = [
+      const networkRows: DetailRow[] = [
         {
-          title: "network",
-          rows: [
-            {
-              label: "ssid",
-              value: isHidden
-                ? { kind: "hidden" }
-                : { kind: "text", text: details.ssid ?? "" },
-              copyValue: copyable(details.ssid),
-            },
-            {
-              label: "bssid",
-              value: isHidden ? { kind: "hidden" } : mono(details.bssid),
-              copyValue: isHidden ? undefined : copyable(details.bssid),
-            },
-            {
-              label: "band",
-              value: band
-                ? { kind: "translated", key: `details.values.band.${band}` }
-                : EMPTY,
-            },
-            {
-              label: "channel",
-              value: mono(channel !== null ? String(channel) : null),
-            },
-          ],
+          label: "ssid",
+          value: isHidden
+            ? { kind: "hidden" }
+            : { kind: "text", text: details.ssid ?? "" },
+          copyValue: copyable(details.ssid),
+        },
+        {
+          label: "bssid",
+          value: isHidden ? { kind: "hidden" } : mono(details.bssid),
+          copyValue: isHidden ? undefined : copyable(details.bssid),
+        },
+        {
+          label: "band",
+          value: band
+            ? { kind: "translated", key: `details.values.band.${band}` }
+            : EMPTY,
+        },
+        {
+          label: "channel",
+          value: mono(channel !== null ? String(channel) : null),
         },
       ];
+
+      if (wifiDetails?.standard) {
+        networkRows.push({
+          label: "standard",
+          value: {
+            kind: "text",
+            text: getWifiStandardLabel(wifiDetails.standard, band),
+          },
+        });
+      }
+
+      if (wifiDetails?.security) {
+        networkRows.push({
+          label: "security",
+          value: {
+            kind: "translated",
+            key: `details.values.security.${wifiDetails.security}`,
+          },
+        });
+      }
+
+      const groups: DetailGroup[] = [{ title: "network", rows: networkRows }];
 
       if (signalRows.length > 0) {
         groups.push({ title: "signal", rows: signalRows });
