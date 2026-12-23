@@ -7,27 +7,27 @@ import { darkPalette, palette } from "../tokens/palette";
 
 export const colors: Colors = {
   surface: {
-    base: palette.gray["1"],
-    elevated: palette.gray["2"],
+    base: palette.sage["1"],
+    elevated: palette.sage["2"],
   },
 
   brandSurface: {
-    base: palette.gray["1"],
-    elevated: palette.gray["4"],
+    base: palette.sage["1"],
+    elevated: palette.sage["4"],
   },
 
   content: {
-    base: palette.gray["12"],
-    muted: palette.gray["11"],
+    base: palette.sage["12"],
+    muted: palette.sage["11"],
   },
 
   brandContent: {
-    base: palette.gray["12"],
-    muted: palette.gray["11"],
+    base: palette.sage["12"],
+    muted: palette.sage["11"],
   },
 
   border: {
-    default: palette.gray["6"],
+    default: palette.sage["6"],
   },
 
   semantic: {
@@ -40,26 +40,26 @@ export const colors: Colors = {
 
 export const darkColors: Colors = {
   surface: {
-    base: darkPalette.gray["1"],
-    elevated: darkPalette.gray["2"],
+    base: darkPalette.sage["1"],
+    elevated: darkPalette.sage["2"],
   },
 
   brandSurface: {
-    base: darkPalette.gray["1"],
-    elevated: darkPalette.gray["4"],
+    base: darkPalette.sage["1"],
+    elevated: darkPalette.sage["4"],
   },
   content: {
-    base: darkPalette.gray["12"],
-    muted: darkPalette.gray["11"],
+    base: darkPalette.sage["12"],
+    muted: darkPalette.sage["11"],
   },
 
   brandContent: {
-    base: darkPalette.gray["12"],
-    muted: darkPalette.gray["11"],
+    base: darkPalette.sage["12"],
+    muted: darkPalette.sage["11"],
   },
 
   border: {
-    default: darkPalette.gray["6"],
+    default: darkPalette.sage["6"],
   },
 
   semantic: {
