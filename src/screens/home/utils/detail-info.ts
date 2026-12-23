@@ -28,15 +28,14 @@ export type DetailInfo = {
 
 type Option = { key: string; tone: SignalTone };
 
-// Same levels as the Home's quality label. Android turns dBm into the
-// strength % linearly from -100 (0%) to -55 (99%), so the Home's 65%, 40%
-// and 20% thresholds are -70, -81 and -90 dBm. Each entry is the lowest
-// value (inclusive) of its range.
+// Common Wi-Fi guidance: -67 dBm is the usual minimum for video calls and
+// streaming. Each entry is the lowest value (inclusive) of its range.
 const RSSI_RANGES: (Option & { min: number })[] = [
-  { key: "excellent", tone: "success", min: -70 },
-  { key: "good", tone: "success", min: -81 },
-  { key: "fair", tone: "caution", min: -90 },
-  { key: "weak", tone: "danger", min: Number.NEGATIVE_INFINITY },
+  { key: "excellent", tone: "success", min: -50 },
+  { key: "good", tone: "success", min: -67 },
+  { key: "fair", tone: "caution", min: -75 },
+  { key: "weak", tone: "danger", min: -85 },
+  { key: "very_weak", tone: "danger", min: Number.NEGATIVE_INFINITY },
 ];
 
 // Bands are trade-offs (reach vs. speed), so none is marked as good or bad.

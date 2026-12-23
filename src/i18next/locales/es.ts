@@ -151,27 +151,31 @@ export const es = {
             intro:
               "El dBm mide la fuerza con la que la señal del router llega a tu teléfono.\n\nSiempre es negativo y, cuanto más cerca de cero, más fuerte. Cada 10 dBm más cerca de cero es una señal 10 veces más fuerte.",
             ideal:
-              "-70 dBm o más, el rango que la pantalla de Inicio llama Excelente. Si la tuya está por debajo, prueba acercarte al router o alejarte de paredes, espejos y electrodomésticos.",
+              "-67 dBm o más, para videollamadas y streaming sin cortes. Si la tuya está por debajo, prueba acercarte al router o alejarte de paredes, espejos y electrodomésticos.",
             items: {
               excellent: {
-                label: "-70 dBm o más",
+                label: "-50 dBm o más",
                 description:
-                  "Excelente. Aguanta videollamadas, streaming y juegos.",
+                  "Excelente. Suele significar que estás cerca del router.",
               },
               good: {
-                label: "-71 a -81 dBm",
+                label: "-50 a -67 dBm",
                 description:
-                  "Bueno. Va bien para navegar y ver videos, pero las llamadas pueden entrecortarse a veces.",
+                  "Buena. Aguanta videollamadas, streaming y juegos.",
               },
               fair: {
-                label: "-82 a -90 dBm",
+                label: "-67 a -75 dBm",
                 description:
-                  "Regular. Las páginas cargan lento, y las llamadas y los videos pueden congelarse.",
+                  "Regular. Va bien para navegar y mensajes, pero las llamadas pueden entrecortarse.",
               },
               weak: {
-                label: "Menos de -90 dBm",
+                label: "-75 a -85 dBm",
                 description:
-                  "Débil. La conexión puede caerse. Casi no se puede usar.",
+                  "Débil. Las páginas cargan lento y la conexión puede caerse.",
+              },
+              very_weak: {
+                label: "Menos de -85 dBm",
+                description: "Muy débil. Casi no se puede usar.",
               },
             },
           },

@@ -151,26 +151,30 @@ export const en = {
             intro:
               "dBm measures how strong the router's signal is when it reaches your phone.\n\nIt's always negative, and the closer to zero, the stronger. Every 10 dBm closer to zero is a signal 10 times stronger.",
             ideal:
-              "-70 dBm or higher, the range the Home screen calls Excellent. If yours is lower, try moving closer to the router or away from walls, mirrors and appliances.",
+              "-67 dBm or higher, for video calls and streaming without hiccups. If yours is lower, try moving closer to the router or away from walls, mirrors and appliances.",
             items: {
               excellent: {
-                label: "-70 dBm or higher",
+                label: "-50 dBm or higher",
                 description:
-                  "Excellent. Handles video calls, streaming and games.",
+                  "Excellent. Usually means you're close to the router.",
               },
               good: {
-                label: "-71 to -81 dBm",
-                description:
-                  "Good. Fine for browsing and streaming, but calls may stutter at times.",
+                label: "-50 to -67 dBm",
+                description: "Good. Handles video calls, streaming and games.",
               },
               fair: {
-                label: "-82 to -90 dBm",
+                label: "-67 to -75 dBm",
                 description:
-                  "Fair. Pages load slowly, and calls and videos may freeze.",
+                  "Fair. Fine for browsing and messages, but calls may stutter.",
               },
               weak: {
-                label: "Below -90 dBm",
-                description: "Weak. The connection may drop. Barely usable.",
+                label: "-75 to -85 dBm",
+                description:
+                  "Weak. Pages load slowly and the connection may drop.",
+              },
+              very_weak: {
+                label: "Below -85 dBm",
+                description: "Very weak. Barely usable.",
               },
             },
           },

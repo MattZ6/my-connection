@@ -151,27 +151,31 @@ export const pt = {
             intro:
               "O dBm mede a força com que o sinal do roteador chega ao seu celular.\n\nÉ sempre negativo e, quanto mais perto de zero, mais forte. Cada 10 dBm mais perto de zero é um sinal 10 vezes mais forte.",
             ideal:
-              "-70 dBm ou mais, a faixa que a Início chama de Excelente. Se o seu estiver abaixo disso, tente chegar mais perto do roteador ou se afastar de paredes, espelhos e eletrodomésticos.",
+              "-67 dBm ou mais, para chamadas de vídeo e streaming sem engasgos. Se o seu estiver abaixo disso, tente chegar mais perto do roteador ou se afastar de paredes, espelhos e eletrodomésticos.",
             items: {
               excellent: {
-                label: "-70 dBm ou mais",
+                label: "-50 dBm ou mais",
                 description:
-                  "Excelente. Dá conta de chamadas de vídeo, streaming e jogos.",
+                  "Excelente. Geralmente quer dizer que você está perto do roteador.",
               },
               good: {
-                label: "-71 a -81 dBm",
+                label: "-50 a -67 dBm",
                 description:
-                  "Bom. Tranquilo para navegar e assistir vídeos, mas chamadas podem travar às vezes.",
+                  "Bom. Dá conta de chamadas de vídeo, streaming e jogos.",
               },
               fair: {
-                label: "-82 a -90 dBm",
+                label: "-67 a -75 dBm",
                 description:
-                  "Regular. As páginas demoram a carregar, e chamadas e vídeos podem travar.",
+                  "Regular. Tranquilo para navegar e trocar mensagens, mas chamadas podem travar.",
               },
               weak: {
-                label: "Abaixo de -90 dBm",
+                label: "-75 a -85 dBm",
                 description:
-                  "Fraco. A conexão pode cair. Quase não dá para usar.",
+                  "Fraco. As páginas demoram a carregar e a conexão pode cair.",
+              },
+              very_weak: {
+                label: "Abaixo de -85 dBm",
+                description: "Muito fraco. Quase não dá para usar.",
               },
             },
           },
