@@ -16,6 +16,8 @@ export type DetailInfoItem = {
   /** i18n key under `home.details.info.<kind>.items`. */
   key: string;
   tone: SignalTone;
+  /** Drawn in place of the tone dot. */
+  icon?: "download" | "upload";
   isCurrent: boolean;
 };
 
@@ -26,7 +28,7 @@ export type DetailInfo = {
   isAtRisk: boolean;
 };
 
-type Option = { key: string; tone: SignalTone };
+type Option = Pick<DetailInfoItem, "key" | "tone" | "icon">;
 
 // The app's one signal scale, the same levels as the Home's quality label.
 // Each entry is the lowest value (inclusive) of its range.
@@ -47,8 +49,8 @@ const BAND_OPTIONS: Option[] = [
 
 // What each direction means; there is no "current" one.
 const LINK_SPEED_OPTIONS: Option[] = [
-  { key: "download", tone: "neutral" },
-  { key: "upload", tone: "neutral" },
+  { key: "download", tone: "neutral", icon: "download" },
+  { key: "upload", tone: "neutral", icon: "upload" },
 ];
 
 const METERED_OPTIONS: Option[] = [

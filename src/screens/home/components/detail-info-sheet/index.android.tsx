@@ -1,3 +1,5 @@
+import ArrowDownwardIcon from "@expo/material-symbols/arrow_downward.xml";
+import ArrowUpwardIcon from "@expo/material-symbols/arrow_upward.xml";
 import LightbulbIcon from "@expo/material-symbols/lightbulb.xml";
 import WarningIcon from "@expo/material-symbols/warning.xml";
 import {
@@ -31,10 +33,15 @@ import { SheetDragHandle } from "@/components/ui/sheet-drag-handle";
 import { useTheme } from "@/hooks/use-theme";
 import { getSegmentCorners, SEGMENT_GAP } from "@/theme/segments";
 
-import { getDetailInfo } from "../../utils/detail-info";
+import { type DetailInfoItem, getDetailInfo } from "../../utils/detail-info";
 import { getToneColor } from "../../utils/tone-color";
 
 import type { DetailInfoSheetProps } from "./index";
+
+const ITEM_ICONS = {
+  download: ArrowDownwardIcon,
+  upload: ArrowUpwardIcon,
+} satisfies Record<NonNullable<DetailInfoItem["icon"]>, unknown>;
 
 /**
  * Explains a value of the details sheet (signal in dBm, Wi-Fi standard or
@@ -209,18 +216,31 @@ export function DetailInfoSheet({
                     modifiers={[fillMaxWidth(), padding(16, 14, 16, 14)]}
                   >
                     {/* Centered on the label's first line. */}
-                    <Box
-                      contentAlignment="center"
-                      modifiers={[size(8, fontSizes.body.lineHeight)]}
-                    >
+                    {item.icon ? (
                       <Box
-                        modifiers={[
-                          size(8, 8),
-                          clip(Shapes.Circle),
-                          background(getToneColor(theme, item.tone)),
-                        ]}
-                      />
-                    </Box>
+                        contentAlignment="center"
+                        modifiers={[size(18, fontSizes.body.lineHeight)]}
+                      >
+                        <Icon
+                          source={ITEM_ICONS[item.icon]}
+                          tint={colors.content.muted}
+                          size={18}
+                        />
+                      </Box>
+                    ) : (
+                      <Box
+                        contentAlignment="center"
+                        modifiers={[size(8, fontSizes.body.lineHeight)]}
+                      >
+                        <Box
+                          modifiers={[
+                            size(8, 8),
+                            clip(Shapes.Circle),
+                            background(getToneColor(theme, item.tone)),
+                          ]}
+                        />
+                      </Box>
+                    )}
 
                     <Column
                       verticalArrangement={{ spacedBy: 4 }}

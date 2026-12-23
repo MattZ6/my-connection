@@ -1,3 +1,5 @@
+import ArrowDownwardIcon from "@expo/material-symbols/arrow_downward.xml";
+import ArrowUpwardIcon from "@expo/material-symbols/arrow_upward.xml";
 import CheckIcon from "@expo/material-symbols/check.xml";
 import ContentCopyIcon from "@expo/material-symbols/content_copy.xml";
 import DataUsageIcon from "@expo/material-symbols/data_usage.xml";
@@ -374,6 +376,15 @@ function Value({ value }: { value: DetailValue }) {
 
     case "translated":
       return text(t(value.key, value.params ?? {}));
+
+    case "speeds":
+      return (
+        <Row verticalAlignment="center" horizontalArrangement={{ spacedBy: 8 }}>
+          {withIcon(ArrowDownwardIcon, value.download, colors.content.muted)}
+          {withIcon(ArrowUpwardIcon, value.upload, colors.content.muted)}
+          {text(t("link_speed.unit"))}
+        </Row>
+      );
 
     case "hidden":
       return withIcon(

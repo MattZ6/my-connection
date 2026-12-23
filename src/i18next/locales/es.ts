@@ -141,7 +141,7 @@ export const es = {
             dpp: "Wi-Fi Easy Connect",
             other: "Otra",
           },
-          link_speed: "↓ {{ download }} / ↑ {{ upload }} Mbps",
+          link_speed: "{{ download }} / {{ upload }} Mbps",
         },
         info: {
           current: "Tu red",
@@ -250,12 +250,12 @@ export const es = {
               "Por encima de la velocidad de tu plan de internet, para que el Wi-Fi no sea el cuello de botella. Si está por debajo, acércate al router o usa la banda de 5 GHz.",
             items: {
               download: {
-                label: "↓ Descarga",
+                label: "Descarga",
                 description:
                   "Del router a tu teléfono: abrir páginas, ver videos y descargar archivos.",
               },
               upload: {
-                label: "↑ Subida",
+                label: "Subida",
                 description:
                   "De tu teléfono al router: enviar fotos, copias de seguridad y tu video en las llamadas.",
               },

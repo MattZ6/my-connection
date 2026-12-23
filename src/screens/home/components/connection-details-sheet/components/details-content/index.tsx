@@ -121,6 +121,16 @@ function Value({ value }: { value: DetailValue }) {
         <Text style={styles.value}>{t(value.key, value.params ?? {})}</Text>
       );
 
+    case "speeds":
+      return (
+        <Text style={styles.value}>
+          {t("details.values.link_speed", {
+            download: value.download,
+            upload: value.upload,
+          })}
+        </Text>
+      );
+
     case "hidden":
       return (
         <IconValue
