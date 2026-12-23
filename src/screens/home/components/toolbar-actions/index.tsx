@@ -33,7 +33,7 @@ export function ToolbarActions() {
   const label = hasNews ? t("settings_with_news") : t("settings");
 
   return (
-    <Stack.Toolbar placement="right">
+    <Stack.Toolbar placement="right" asChild>
       <View style={styles.androidButtonContainer}>
         <Host matchContents colorScheme={resolvedTheme}>
           <IconButton
