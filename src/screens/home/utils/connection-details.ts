@@ -47,7 +47,7 @@ export type DetailRow = {
 };
 
 export type DetailGroup = {
-  title: "network" | "signal" | "ip" | "mobile" | "properties";
+  title: "network" | "wifi" | "signal" | "ip" | "mobile" | "properties";
   rows: DetailRow[];
 };
 
@@ -175,27 +175,7 @@ export function getConnectionDetails(
           value: isHidden ? { kind: "hidden" } : mono(details.bssid),
           copyValue: isHidden ? undefined : copyable(details.bssid),
         },
-        {
-          label: "band",
-          value: band
-            ? { kind: "translated", key: `details.values.band.${band}` }
-            : EMPTY,
-        },
-        {
-          label: "channel",
-          value: mono(channel !== null ? String(channel) : null),
-        },
       ];
-
-      if (wifiDetails?.standard) {
-        networkRows.push({
-          label: "standard",
-          value: {
-            kind: "text",
-            text: getWifiStandardLabel(wifiDetails.standard, band),
-          },
-        });
-      }
 
       if (wifiDetails?.security) {
         networkRows.push({
@@ -207,7 +187,35 @@ export function getConnectionDetails(
         });
       }
 
-      const groups: DetailGroup[] = [{ title: "network", rows: networkRows }];
+      const wifiRows: DetailRow[] = [];
+
+      if (wifiDetails?.standard) {
+        wifiRows.push({
+          label: "standard",
+          value: {
+            kind: "text",
+            text: getWifiStandardLabel(wifiDetails.standard, band),
+          },
+        });
+      }
+
+      wifiRows.push(
+        {
+          label: "band",
+          value: band
+            ? { kind: "translated", key: `details.values.band.${band}` }
+            : EMPTY,
+        },
+        {
+          label: "channel",
+          value: mono(channel !== null ? String(channel) : null),
+        },
+      );
+
+      const groups: DetailGroup[] = [
+        { title: "network", rows: networkRows },
+        { title: "wifi", rows: wifiRows },
+      ];
 
       if (signalRows.length > 0) {
         groups.push({ title: "signal", rows: signalRows });
