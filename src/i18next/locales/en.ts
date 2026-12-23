@@ -1036,24 +1036,28 @@ export const en = {
           "v1.2.0": {
             paragraphs: [
               "This version is about understanding your Wi-Fi, not just seeing it.",
-              'The connection details now show the signal in dBm, the Wi-Fi standard and the network security. Tap any of them, or the band, channel, Wi-Fi speed or metered connection, to see what the value means and where your network stands. The hints on the Home got a "Learn more" button that opens the same explanations.',
-              'The Home also uses the same signal scale as the details now, so "Excellent" only shows up close to the router. If your signal looks one level lower, your network didn\'t get worse, the scale just got more honest. Found an explanation confusing? Tell me through the feedback, I want them to make sense to everyone.',
+              "The main connection details now come with an explanation: tap one to see what the value means and where your network stands. Exploring your connection got a lot more interesting.",
+              'The home screen also got stricter with the signal: "Excellent" now only shows up close to the router. If your signal looks one level lower, your network didn\'t get worse.',
+              "Found an explanation confusing? Tell me! I want them to make sense to everyone.",
             ],
             highlights: [
               {
                 type: "features",
                 items: [
-                  "The connection details show the signal in dBm, the Wi-Fi standard (Android 11 or later) and the network security (Android 12 or later).",
-                  "Tap the signal, standard, security, band, channel, Wi-Fi speed or metered connection to see what it means, with your network marked among the options.",
-                  'New hints for open networks and outdated security, and a "Learn more" button on the hints that have an explanation.',
-                  "A dot on the Settings button shows when there's a new version you haven't seen yet.",
+                  "Signal in dBm in the connection details.",
+                  "Wi-Fi standard, like Wi-Fi 6 or 7 (Android 11 or later).",
+                  "Network security, like WPA3 (Android 12 or later).",
+                  "Tap a detail to see what it means and how your network is doing.",
+                  "Hints for open networks and outdated security.",
+                  '"Learn more" on the hints opens the explanation.',
+                  "A dot on Settings lets you know there's something new.",
                 ],
               },
               {
                 type: "improvements",
                 items: [
-                  'One signal scale for the Home, the hints and the details. "Excellent" now means right by the router, so many networks show one level lower.',
-                  "The connection details split Network and Wi-Fi into separate groups, so each one is shorter and easier to read.",
+                  "One signal scale for the home screen, the hints and the details.",
+                  "Network and Wi-Fi in separate groups in the details.",
                 ],
               },
             ],

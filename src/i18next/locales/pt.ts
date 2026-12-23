@@ -1043,24 +1043,28 @@ export const pt = {
           "v1.2.0": {
             paragraphs: [
               "Esta versão é sobre entender o seu Wi-Fi, e não só ver os números.",
-              'Os detalhes da conexão agora mostram o sinal em dBm, o padrão do Wi-Fi e a segurança da rede. Toque em qualquer um deles, ou na banda, no canal, na velocidade do Wi-Fi ou na conexão limitada, para ver o que o valor significa e onde a sua rede se encaixa. As dicas da Início ganharam um botão "Saiba mais" que abre as mesmas explicações.',
-              'A Início também passou a usar a mesma régua de sinal dos detalhes, então o "Excelente" só aparece perto do roteador. Se o seu sinal parecer um nível abaixo, a rede não piorou, a régua só ficou mais honesta. Achou alguma explicação confusa? Me conta pelo feedback, quero que elas façam sentido para todo mundo.',
+              "Os principais detalhes da conexão agora vêm com explicação: toque em um deles para ver o que o valor significa e onde a sua rede se encaixa. Explorar a sua conexão ficou bem mais interessante.",
+              'A tela inicial também ficou mais exigente com o sinal: o "Excelente" agora só aparece perto do roteador. Se o seu sinal parecer um nível abaixo, a rede não piorou.',
+              "Achou alguma explicação confusa? Me conta! Quero que elas façam sentido para todo mundo.",
             ],
             highlights: [
               {
                 type: "features",
                 items: [
-                  "Os detalhes da conexão mostram o sinal em dBm, o padrão do Wi-Fi (Android 11 ou mais recente) e a segurança da rede (Android 12 ou mais recente).",
-                  "Toque no sinal, no padrão, na segurança, na banda, no canal, na velocidade do Wi-Fi ou na conexão limitada para ver o que significa, com a sua rede marcada entre as opções.",
-                  'Novas dicas para redes abertas e segurança ultrapassada, e um botão "Saiba mais" nas dicas que têm explicação.',
-                  "Um ponto no botão das Configurações avisa quando há uma versão nova que você ainda não viu.",
+                  "Sinal em dBm nos detalhes da conexão.",
+                  "Padrão do Wi-Fi, como Wi-Fi 6 ou 7 (Android 11 ou mais recente).",
+                  "Segurança da rede, como WPA3 (Android 12 ou mais recente).",
+                  "Toque em um detalhe para ver o que ele significa e como está a sua rede.",
+                  "Dicas para redes abertas e segurança ultrapassada.",
+                  '"Saiba mais" nas dicas abre a explicação.',
+                  "Um ponto nas Configurações avisa quando tem novidade.",
                 ],
               },
               {
                 type: "improvements",
                 items: [
-                  'Uma régua de sinal só para a Início, as dicas e os detalhes. O "Excelente" agora é coisa de quem está ao lado do roteador, então muitas redes aparecem um nível abaixo.',
-                  "Os detalhes da conexão separam Rede e Wi-Fi em grupos diferentes, cada um mais curto e fácil de ler.",
+                  "Uma régua de sinal só para a tela inicial, as dicas e os detalhes.",
+                  "Rede e Wi-Fi em grupos separados nos detalhes.",
                 ],
               },
             ],
