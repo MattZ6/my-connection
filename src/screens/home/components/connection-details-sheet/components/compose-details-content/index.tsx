@@ -1,6 +1,7 @@
 import CheckIcon from "@expo/material-symbols/check.xml";
 import ContentCopyIcon from "@expo/material-symbols/content_copy.xml";
 import DataUsageIcon from "@expo/material-symbols/data_usage.xml";
+import InfoIcon from "@expo/material-symbols/info.xml";
 import LocationOnIcon from "@expo/material-symbols/location_on.xml";
 import LockIcon from "@expo/material-symbols/lock.xml";
 import RemoveIcon from "@expo/material-symbols/remove.xml";
@@ -37,17 +38,24 @@ import type {
   DetailRow,
   DetailValue,
 } from "../../../../utils/connection-details";
+import type { DetailInfoTopic } from "../../../../utils/detail-info";
 
 type Props = {
   details: ConnectionDetails;
   onAllowAccess: () => void;
+  /** Opens the sheet that explains a row's value. */
+  onOpenInfo: (topic: DetailInfoTopic) => void;
 };
 
 /**
  * Native (Jetpack Compose) version of the details content, so the bottom
  * sheet measures and scrolls it by itself.
  */
-export function ComposeDetailsContent({ details, onAllowAccess }: Props) {
+export function ComposeDetailsContent({
+  details,
+  onAllowAccess,
+  onOpenInfo,
+}: Props) {
   const { colors, fontFamily, radii, fontSizes } = useTheme();
   const { t } = useTranslation("translation", {
     keyPrefix: "home.details",
@@ -94,7 +102,7 @@ export function ComposeDetailsContent({ details, onAllowAccess }: Props) {
 
             <Column verticalArrangement={{ spacedBy: SEGMENT_GAP }}>
               {group.rows.map((row, index) => {
-                const { copyValue } = row;
+                const { copyValue, info } = row;
                 const isCopied = isRowCopied(row.label);
 
                 return (
@@ -120,6 +128,7 @@ export function ComposeDetailsContent({ details, onAllowAccess }: Props) {
                         ...(copyValue
                           ? [clickable(() => copy(row.label, copyValue))]
                           : []),
+                        ...(info ? [clickable(() => onOpenInfo(info))] : []),
                         paddingAll(16),
                       ]}
                     >
@@ -137,6 +146,13 @@ export function ComposeDetailsContent({ details, onAllowAccess }: Props) {
                       </Row>
                       {/* Outside the weighted row, so a long value never pushes it out. */}
                       {copyValue && <CopyIcon isCopied={isCopied} />}
+                      {info && (
+                        <SmallIcon
+                          source={InfoIcon}
+                          color={colors.content.muted}
+                          size={COPY_ICON_SIZE}
+                        />
+                      )}
                     </Row>
                   </Surface>
                 );

@@ -5,13 +5,15 @@ import {
   type ModalBottomSheetRef,
 } from "@expo/ui/jetpack-compose";
 import { fillMaxWidth } from "@expo/ui/jetpack-compose/modifiers";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { StyleSheet } from "react-native";
 
 import { SheetDragHandle } from "@/components/ui/sheet-drag-handle";
 import { useTheme } from "@/hooks/use-theme";
 
 import type { ConnectionDetails } from "../../utils/connection-details";
+import type { DetailInfoTopic } from "../../utils/detail-info";
+import { DetailInfoSheet } from "../detail-info-sheet";
 
 import { ComposeDetailsContent } from "./components/compose-details-content";
 
@@ -31,6 +33,7 @@ export function ConnectionDetailsSheet({
 }: Props) {
   const sheetRef = useRef<ModalBottomSheetRef>(null);
   const { resolvedTheme, colors } = useTheme();
+  const [infoTopic, setInfoTopic] = useState<DetailInfoTopic | null>(null);
 
   if (!isOpen || !details) {
     return null;
@@ -43,25 +46,31 @@ export function ConnectionDetailsSheet({
   };
 
   return (
-    <Host colorScheme={resolvedTheme} style={styles.host}>
-      <ModalBottomSheet
-        ref={sheetRef}
-        onDismissRequest={onClose}
-        containerColor={colors.surface.elevated}
-        contentColor={colors.content.base}
-      >
-        <SheetDragHandle />
-        <LazyColumn
-          modifiers={[fillMaxWidth()]}
-          contentPadding={{ start: 16, end: 16, top: 8, bottom: 16 }}
+    <>
+      <Host colorScheme={resolvedTheme} style={styles.host}>
+        <ModalBottomSheet
+          ref={sheetRef}
+          onDismissRequest={onClose}
+          containerColor={colors.surface.elevated}
+          contentColor={colors.content.base}
         >
-          <ComposeDetailsContent
-            details={details}
-            onAllowAccess={handleAllowAccess}
-          />
-        </LazyColumn>
-      </ModalBottomSheet>
-    </Host>
+          <SheetDragHandle />
+          <LazyColumn
+            modifiers={[fillMaxWidth()]}
+            contentPadding={{ start: 16, end: 16, top: 8, bottom: 16 }}
+          >
+            <ComposeDetailsContent
+              details={details}
+              onAllowAccess={handleAllowAccess}
+              onOpenInfo={setInfoTopic}
+            />
+          </LazyColumn>
+        </ModalBottomSheet>
+      </Host>
+
+      {/* Opens on top; closing it goes back to the details. */}
+      <DetailInfoSheet topic={infoTopic} onClose={() => setInfoTopic(null)} />
+    </>
   );
 }
 

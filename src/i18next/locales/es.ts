@@ -143,6 +143,146 @@ export const es = {
           },
           link_speed: "{{ download }} / {{ upload }} Mbps",
         },
+        info: {
+          current: "Tu red",
+          ideal: "Lo ideal",
+          rssi: {
+            title: "Señal en dBm",
+            intro:
+              "El dBm mide la fuerza con la que la señal del router llega a tu teléfono. Siempre es negativo y, cuanto más cerca de cero, más fuerte. Cada 10 dBm más cerca de cero es una señal 10 veces más fuerte.",
+            ideal:
+              "-67 dBm o más, para videollamadas y streaming sin cortes. Si la tuya está por debajo, prueba acercarte al router o alejarte de paredes, espejos y electrodomésticos.",
+            items: {
+              excellent: {
+                label: "-50 dBm o más",
+                description:
+                  "Excelente. Suele significar que estás cerca del router.",
+              },
+              good: {
+                label: "-50 a -67 dBm",
+                description:
+                  "Buena. Aguanta videollamadas, streaming y juegos.",
+              },
+              fair: {
+                label: "-67 a -75 dBm",
+                description:
+                  "Regular. Va bien para navegar y mensajes, pero las llamadas pueden entrecortarse.",
+              },
+              weak: {
+                label: "-75 a -85 dBm",
+                description:
+                  "Débil. Las páginas cargan lento y la conexión puede caerse.",
+              },
+              very_weak: {
+                label: "Menos de -85 dBm",
+                description: "Muy débil. Casi no se puede usar.",
+              },
+            },
+          },
+          standard: {
+            title: "Estándar Wi-Fi",
+            intro:
+              "La generación de Wi-Fi que usan tu teléfono y el router para comunicarse. Cada generación nueva es más rápida y soporta más dispositivos a la vez. La conexión usa el estándar más nuevo que ambos admiten.",
+            ideal:
+              "Wi-Fi 6 o más nuevo. El Wi-Fi 5 todavía funciona bien para la mayoría. Un estándar más nuevo solo ayuda si el router y el teléfono lo admiten.",
+            items: {
+              wifi_7: {
+                label: "Wi-Fi 7 (802.11be)",
+                description:
+                  "El más nuevo. Usa varias bandas a la vez, con más velocidad y menos latencia.",
+              },
+              wifi_6e: {
+                label: "Wi-Fi 6E (802.11ax)",
+                description:
+                  "El Wi-Fi 6 en la banda de 6 GHz, más rápida y menos saturada, pero con menos alcance.",
+              },
+              wifi_6: {
+                label: "Wi-Fi 6 (802.11ax)",
+                description:
+                  "Maneja bien muchos dispositivos conectados y ahorra batería del teléfono.",
+              },
+              wifi_5: {
+                label: "Wi-Fi 5 (802.11ac)",
+                description:
+                  "Todavía aguanta streaming y videollamadas en la mayoría de los hogares.",
+              },
+              wifi_4: {
+                label: "Wi-Fi 4 (802.11n)",
+                description:
+                  "Más antiguo y lento, común en la banda de 2,4 GHz. Sirve para navegar.",
+              },
+              legacy: {
+                label: "802.11a/b/g",
+                description: "Muy antiguo y lento, de antes de 2009.",
+              },
+              wigig: {
+                label: "WiGig (802.11ad)",
+                description:
+                  "Usa la banda de 60 GHz. Muy rápido, pero solo en la misma habitación.",
+              },
+            },
+          },
+          security: {
+            title: "Seguridad",
+            intro:
+              "Cómo la red protege los datos entre tu teléfono y el router, para que nadie cerca pueda leerlos.",
+            ideal:
+              "WPA3, o WPA2 con una contraseña larga si el router o algún dispositivo no admite WPA3. Puedes cambiarlo en la configuración del router.",
+            risk: {
+              open: "Esta red no tiene cifrado. La mayoría de las apps y sitios protegen sus propios datos, pero evita escribir contraseñas o datos bancarios aquí, o usa una VPN.",
+              wep: "WEP ya no protege la red. Si el router es tuyo, cámbialo a WPA2 o WPA3 en su configuración.",
+            },
+            items: {
+              wpa3: {
+                label: "WPA3",
+                description:
+                  "El más reciente y el más difícil de romper, incluso con una contraseña simple.",
+              },
+              wpa_wpa2: {
+                label: "WPA/WPA2",
+                description:
+                  "Común y seguro con una contraseña larga. Android muestra WPA y WPA2 juntos.",
+              },
+              enterprise: {
+                label: "Enterprise",
+                description:
+                  "Se usa en empresas y universidades. Cada persona entra con su propia cuenta.",
+              },
+              owe: {
+                label: "Enhanced Open (OWE)",
+                description:
+                  "Sin contraseña, pero con la conexión cifrada. Se ve en cafeterías y aeropuertos.",
+              },
+              wep: {
+                label: "WEP",
+                description: "Obsoleto. Se puede romper en minutos.",
+              },
+              open: {
+                label: "Abierta",
+                description:
+                  "Sin contraseña y sin cifrado. Quien esté cerca puede ver lo que las apps y sitios no protegen por su cuenta.",
+              },
+              passpoint: {
+                label: "Passpoint",
+                description:
+                  "Se conecta solo a redes asociadas, con la misma protección que Enterprise.",
+              },
+              dpp: {
+                label: "Wi-Fi Easy Connect",
+                description:
+                  "Los dispositivos entran con un código QR, con la misma protección que WPA3.",
+              },
+              wapi: {
+                label: "WAPI",
+                description: "Un estándar chino, usado sobre todo en China.",
+              },
+              other: {
+                label: "Otra",
+                description: "Un tipo que Android no detalla.",
+              },
+            },
+          },
+        },
         notes: {
           hidden_network:
             "Android solo comparte el nombre del Wi-Fi y el BSSID con apps que tienen acceso a la ubicación. Tu ubicación nunca se guarda ni se comparte.",

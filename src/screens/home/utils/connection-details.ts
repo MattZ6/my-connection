@@ -5,6 +5,8 @@ import {
 
 import type { WifiDetails } from "@/libs/wifi-details";
 
+import type { DetailInfoTopic } from "./detail-info";
+
 import {
   getLinkSpeeds,
   getWifiBand,
@@ -44,6 +46,8 @@ export type DetailRow = {
   value: DetailValue;
   /** Raw value copied to the clipboard when the row is tapped. */
   copyValue?: string;
+  /** Opens a sheet that explains the value when the row is tapped. */
+  info?: DetailInfoTopic;
 };
 
 export type DetailGroup = {
@@ -145,6 +149,7 @@ export function getConnectionDetails(
             key: "details.values.rssi",
             params: { value: String(wifiDetails.rssi) },
           },
+          info: { kind: "rssi", rssi: wifiDetails.rssi },
         });
       }
 
@@ -184,6 +189,7 @@ export function getConnectionDetails(
             kind: "translated",
             key: `details.values.security.${wifiDetails.security}`,
           },
+          info: { kind: "security", security: wifiDetails.security },
         });
       }
 
@@ -196,6 +202,7 @@ export function getConnectionDetails(
             kind: "text",
             text: getWifiStandardLabel(wifiDetails.standard, band),
           },
+          info: { kind: "standard", standard: wifiDetails.standard, band },
         });
       }
 
