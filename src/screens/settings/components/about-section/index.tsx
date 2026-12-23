@@ -9,9 +9,7 @@ export function AboutSection() {
   const { t } = useTranslation("translation", {
     keyPrefix: "settings.sections.about",
   });
-  const { currrentAppVersion, lastVersionViewed } = useLastVersionViewed();
-
-  const hasNews = currrentAppVersion !== lastVersionViewed;
+  const { hasNews } = useLastVersionViewed();
 
   return (
     <SettingsSection title={t("title")}>

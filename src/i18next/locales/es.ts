@@ -27,6 +27,10 @@ export const es = {
     },
 
     home: {
+      toolbar: {
+        settings: "Configuración",
+        settings_with_news: "Configuración, hay novedades",
+      },
       simulation: {
         active: "Simulando: {{scenario}}",
         previous: "Estado de red anterior",

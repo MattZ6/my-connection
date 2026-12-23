@@ -37,7 +37,7 @@ export function ChangelogScreen() {
   const { performTapFeedback } = useHaptics();
   const router = useRouter();
   const { t, i18n } = useTranslation("translation", { keyPrefix: "changelog" });
-  const { currrentAppVersion, lastVersionViewed } = useLastVersionViewed();
+  const { hasNews } = useLastVersionViewed();
 
   const [latestVersion, ...previousVersions] = useMemo(() => {
     const rawVersionsMap = t("versions.meta", {
@@ -63,8 +63,6 @@ export function ChangelogScreen() {
       },
     );
   }, [t, i18n.language]);
-
-  const hasNews = currrentAppVersion !== lastVersionViewed;
 
   const handleOpenVersion = useCallback(
     (version: string) => {
