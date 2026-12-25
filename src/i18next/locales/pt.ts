@@ -505,7 +505,7 @@ export const pt = {
               closing:
                 "Espero que ajude você tanto quanto me ajuda. Obrigado por usar!",
             },
-            role: "Criador do {{app_name}}",
+            role: "Desenvolvedor do {{app_name}}",
           },
         },
         explore: {

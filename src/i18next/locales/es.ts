@@ -503,7 +503,7 @@ export const es = {
               closing:
                 "Espero que te ayude tanto como me ayuda a mí. ¡Gracias por usarla!",
             },
-            role: "Creador de {{app_name}}",
+            role: "Desarrollador de {{app_name}}",
           },
         },
         explore: {

@@ -499,7 +499,7 @@ export const en = {
               closing:
                 "I hope it helps you as much as it helps me. Thanks for using it!",
             },
-            role: "Creator of {{app_name}}",
+            role: "Developer of {{app_name}}",
           },
         },
         explore: {
