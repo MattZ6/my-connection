@@ -725,9 +725,16 @@ export const es = {
         author: {
           title: "Autor",
           fields: {
-            description:
-              "{{app_name}} comenzó como una herramienta personal para explorar información de red y evolucionó hacia una app simple enfocada en claridad y control.",
-            role: "Creador de {{app_name}}",
+            message: {
+              greeting: "Hola, soy Matheus 👋",
+              story:
+                "Creé {{app_name}} porque quería entender mejor el Wi-Fi de mi casa: dónde la señal era buena, dónde se caía y por qué.",
+              today:
+                "Hoy me lo responde en pocos segundos, sin complicaciones.",
+              closing:
+                "Espero que te ayude tanto como me ayuda a mí. ¡Gracias por usarla!",
+            },
+            role: "Desarrollador de {{app_name}}",
           },
         },
         explore: {

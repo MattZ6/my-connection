@@ -24,17 +24,19 @@ export function getStyles(theme: ThemeConfig) {
       borderRadius: theme.radii["7"],
       backgroundColor: theme.colors.surface.elevated,
     },
-    quote: {
-      gap: 8,
+    message: {
+      gap: 12,
     },
-    quoteIcon: {
-      tintColor: theme.colors.border.default,
-    },
-    quoteText: {
-      fontFamily: theme.fontFamily.regular,
-      fontStyle: "italic",
+    greeting: {
+      fontFamily: theme.fontFamily.semiBold,
       fontSize: theme.fontSizes.subtitle.fontSize,
       lineHeight: theme.fontSizes.subtitle.lineHeight,
+      color: theme.colors.content.base,
+    },
+    paragraph: {
+      fontFamily: theme.fontFamily.regular,
+      fontSize: theme.fontSizes.body.fontSize,
+      lineHeight: theme.fontSizes.body.lineHeight,
       color: theme.colors.content.base,
     },
     byline: {

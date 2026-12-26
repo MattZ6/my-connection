@@ -1,4 +1,3 @@
-import { SymbolView } from "expo-symbols";
 import { useTranslation } from "react-i18next";
 import { Image, Text, View } from "react-native";
 
@@ -9,6 +8,7 @@ import { environment } from "@/utils/environment";
 import { getStyles } from "./styles";
 
 const AUTHOR_NAME = "Matheus Zanin";
+const PARAGRAPHS = ["story", "today", "closing"] as const;
 
 export function AuthorCard() {
   const styles = useStyles(getStyles);
@@ -22,17 +22,18 @@ export function AuthorCard() {
       </Text>
 
       <View style={styles.card}>
-        <View style={styles.quote}>
-          <SymbolView
-            name={{ android: "format_quote", ios: "quote.opening" }}
-            size={32}
-            tintColor={styles.quoteIcon.tintColor}
-          />
-          <Text style={styles.quoteText}>
-            {t("about.sections.author.fields.description", {
-              app_name: appName,
-            })}
+        <View style={styles.message}>
+          <Text style={styles.greeting}>
+            {t("about.sections.author.fields.message.greeting")}
           </Text>
+
+          {PARAGRAPHS.map((paragraph) => (
+            <Text key={paragraph} style={styles.paragraph}>
+              {t(`about.sections.author.fields.message.${paragraph}`, {
+                app_name: appName,
+              })}
+            </Text>
+          ))}
         </View>
 
         <View style={styles.byline}>
