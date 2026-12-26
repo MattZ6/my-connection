@@ -27,6 +27,10 @@ export const pt = {
     },
 
     home: {
+      toolbar: {
+        settings: "Configurações",
+        settings_with_news: "Configurações, há novidades",
+      },
       simulation: {
         active: "Simulando: {{scenario}}",
         previous: "Estado de rede anterior",
@@ -76,7 +80,7 @@ export const pt = {
         checking: "Verificando internet…",
       },
       link_speed: {
-        title: "Velocidade do link",
+        title: "Velocidade do Wi-Fi",
         unit: "Mbps",
         download: "Download",
         upload: "Upload",
@@ -91,6 +95,7 @@ export const pt = {
         copied: "Copiado",
         sections: {
           network: "Rede",
+          wifi: "Wi-Fi",
           signal: "Sinal",
           ip: "Configuração de IP",
           mobile: "Rede móvel",
@@ -101,8 +106,11 @@ export const pt = {
           bssid: "BSSID",
           band: "Banda",
           channel: "Canal",
+          standard: "Padrão",
+          security: "Segurança",
           strength: "Intensidade",
-          link_speed: "Velocidade ↓ / ↑",
+          rssi: "Sinal",
+          link_speed: "Velocidade do Wi-Fi",
           ip_address: "Endereço IP",
           subnet: "Máscara de sub-rede",
           carrier: "Operadora",
@@ -119,7 +127,219 @@ export const pt = {
           hidden: "Oculto",
           band: { "2_4": "2,4 GHz", "5": "5 GHz", "6": "6 GHz" },
           strength: "{{ value }}%",
+          rssi: "{{ value }} dBm",
+          security: {
+            open: "Aberta",
+            owe: "Enhanced Open (OWE)",
+            wep: "WEP",
+            wpa_wpa2: "WPA/WPA2",
+            wpa3: "WPA3",
+            wpa_wpa2_enterprise: "WPA/WPA2-Enterprise",
+            wpa3_enterprise: "WPA3-Enterprise",
+            passpoint: "Passpoint",
+            wapi: "WAPI",
+            dpp: "Wi-Fi Easy Connect",
+            other: "Outra",
+          },
           link_speed: "{{ download }} / {{ upload }} Mbps",
+        },
+        info: {
+          current: "Sua rede",
+          ideal: "O ideal",
+          rssi: {
+            title: "Sinal em dBm",
+            intro:
+              "O dBm mede a força com que o sinal do roteador chega ao seu celular.\n\nÉ sempre negativo e, quanto mais perto de zero, mais forte. Cada 10 dBm mais perto de zero é um sinal 10 vezes mais forte.",
+            ideal:
+              "-67 dBm ou mais, para chamadas de vídeo e streaming sem engasgos. Se o seu estiver abaixo disso, tente chegar mais perto do roteador ou se afastar de paredes, espelhos e eletrodomésticos.",
+            items: {
+              excellent: {
+                label: "-55 dBm ou mais",
+                description:
+                  "Excelente. Geralmente quer dizer que você está perto do roteador.",
+              },
+              good: {
+                label: "-56 a -67 dBm",
+                description:
+                  "Bom. Dá conta de chamadas de vídeo, streaming e jogos.",
+              },
+              fair: {
+                label: "-68 a -75 dBm",
+                description:
+                  "Regular. Tranquilo para navegar e trocar mensagens, mas chamadas podem travar.",
+              },
+              weak: {
+                label: "Abaixo de -75 dBm",
+                description:
+                  "Fraco. As páginas demoram a carregar e a conexão pode cair.",
+              },
+            },
+          },
+          standard: {
+            title: "Padrão Wi-Fi",
+            intro:
+              "A geração do Wi-Fi que o celular e o roteador usam para conversar. Cada nova geração é mais rápida e aguenta mais aparelhos ao mesmo tempo.\n\nA conexão usa o padrão mais novo que os dois suportam.",
+            ideal:
+              "Wi-Fi 6 ou mais novo. O Wi-Fi 5 ainda atende bem a maioria das pessoas. Um padrão mais novo só ajuda quando o roteador e o celular suportam.",
+            items: {
+              wifi_7: {
+                label: "Wi-Fi 7 (802.11be)",
+                description:
+                  "O mais novo. Usa várias bandas ao mesmo tempo, com mais velocidade e menos latência.",
+              },
+              wifi_6e: {
+                label: "Wi-Fi 6E (802.11ax)",
+                description:
+                  "O Wi-Fi 6 na banda de 6 GHz, mais rápida e menos congestionada, mas com alcance menor.",
+              },
+              wifi_6: {
+                label: "Wi-Fi 6 (802.11ax)",
+                description:
+                  "Lida bem com muitos aparelhos conectados e economiza a bateria do celular.",
+              },
+              wifi_5: {
+                label: "Wi-Fi 5 (802.11ac)",
+                description:
+                  "Ainda dá conta de streaming e chamadas de vídeo na maioria das casas.",
+              },
+              wifi_4: {
+                label: "Wi-Fi 4 (802.11n)",
+                description:
+                  "Mais antigo e mais lento, comum na banda de 2,4 GHz. Serve para navegar.",
+              },
+              legacy: {
+                label: "802.11a/b/g",
+                description: "Muito antigo e lento, de antes de 2009.",
+              },
+              wigig: {
+                label: "WiGig (802.11ad)",
+                description:
+                  "Usa a banda de 60 GHz. Muito rápido, mas só no mesmo cômodo.",
+              },
+            },
+          },
+          band: {
+            title: "Banda e canal",
+            intro:
+              "O Wi-Fi viaja em bandas de rádio. As mais baixas vão mais longe e atravessam melhor as paredes. As mais altas são mais rápidas, mas alcançam menos.\n\nCada banda é dividida em canais. Redes vizinhas no mesmo canal dividem o ar e deixam umas às outras mais lentas. Normalmente o roteador escolhe o canal sozinho.",
+            ideal:
+              "5 GHz ou 6 GHz perto do roteador, 2,4 GHz nos cômodos mais longe. Muitos roteadores usam um nome só para todas as bandas e trocam por você.",
+            items: {
+              "2_4": {
+                label: "2,4 GHz",
+                description:
+                  "Vai mais longe e atravessa melhor as paredes, mas é mais lenta e congestionada. Vizinhos, Bluetooth e até micro-ondas usam essa banda.",
+              },
+              "5": {
+                label: "5 GHz",
+                description:
+                  "Bem mais rápida e menos congestionada. Alcança menos e perde força nas paredes.",
+              },
+              "6": {
+                label: "6 GHz",
+                description:
+                  "A mais nova, do Wi-Fi 6E e 7. Muito rápida e quase vazia, mas com o menor alcance.",
+              },
+            },
+          },
+          link_speed: {
+            title: "Velocidade do Wi-Fi",
+            intro:
+              "A velocidade com que o celular e o roteador conversam pelo ar. Não é a velocidade da sua internet.\n\nO plano de internet é um limite depois do roteador, por isso um teste de velocidade costuma mostrar menos. Esse número muda o tempo todo com a distância, as paredes e as interferências.",
+            ideal:
+              "Acima da velocidade do seu plano de internet, para o Wi-Fi não ser o gargalo. Se estiver abaixo, chegue mais perto do roteador ou use a banda de 5 GHz.",
+            items: {
+              download: {
+                label: "Download",
+                description:
+                  "Do roteador para o celular: abrir páginas, assistir vídeos e baixar arquivos.",
+              },
+              upload: {
+                label: "Upload",
+                description:
+                  "Do celular para o roteador: enviar fotos, backups e o seu vídeo nas chamadas.",
+              },
+            },
+          },
+          metered: {
+            title: "Conexão limitada",
+            intro:
+              "O Android marca uma rede como limitada quando ela pode usar um plano de dados, como os dados móveis ou o roteador de outro celular. Não é defeito.\n\nEm redes limitadas, o Android e muitos apps economizam dados: atualizações grandes e backups esperam, e os vídeos podem tocar em qualidade menor.",
+            ideal:
+              "Não, no Wi-Fi de casa. Se lá aparecer Sim, abra a rede nas configurações de Wi-Fi do Android e marque como ilimitada.",
+            items: {
+              no: {
+                label: "Não",
+                description:
+                  "Sem limite de dados. Atualizações e backups rodam normalmente.",
+              },
+              yes: {
+                label: "Sim",
+                description:
+                  "Pode usar dados de um plano. Downloads grandes esperam uma rede ilimitada.",
+              },
+            },
+          },
+          security: {
+            title: "Segurança",
+            intro:
+              "Como a rede protege os dados entre o celular e o roteador, para que ninguém por perto consiga ler.",
+            ideal:
+              "WPA3, ou WPA2 com uma senha longa quando o roteador ou algum aparelho não suporta WPA3. Dá para mudar isso nas configurações do roteador.",
+            risk: {
+              open: "Esta rede não tem criptografia. A maioria dos apps e sites protege os próprios dados, mas evite digitar senhas ou dados do banco aqui, ou use uma VPN.",
+              wep: "O WEP já não protege a rede. Se o roteador for seu, mude para WPA2 ou WPA3 nas configurações dele.",
+            },
+            items: {
+              wpa3: {
+                label: "WPA3",
+                description:
+                  "O mais recente e o mais difícil de quebrar, mesmo com uma senha simples.",
+              },
+              wpa_wpa2: {
+                label: "WPA/WPA2",
+                description:
+                  "Comum e seguro com uma senha longa. O Android mostra WPA e WPA2 juntos.",
+              },
+              enterprise: {
+                label: "Enterprise",
+                description:
+                  "Usado em empresas e universidades. Cada pessoa entra com a própria conta.",
+              },
+              owe: {
+                label: "Enhanced Open (OWE)",
+                description:
+                  "Sem senha, mas com a conexão criptografada. Aparece em cafés e aeroportos.",
+              },
+              wep: {
+                label: "WEP",
+                description: "Ultrapassado. Pode ser quebrado em minutos.",
+              },
+              open: {
+                label: "Aberta",
+                description:
+                  "Sem senha e sem criptografia. Quem estiver por perto pode ver o que apps e sites não protegem por conta própria.",
+              },
+              passpoint: {
+                label: "Passpoint",
+                description:
+                  "Entra sozinho em redes parceiras, com a mesma proteção do Enterprise.",
+              },
+              dpp: {
+                label: "Wi-Fi Easy Connect",
+                description:
+                  "Os aparelhos entram com um QR code, com a mesma proteção do WPA3.",
+              },
+              wapi: {
+                label: "WAPI",
+                description: "Um padrão chinês, usado principalmente na China.",
+              },
+              other: {
+                label: "Outra",
+                description: "Um tipo que o Android não detalha.",
+              },
+            },
+          },
         },
         notes: {
           hidden_network:
@@ -170,6 +390,7 @@ export const pt = {
           open_network_settings: "Abrir configurações de rede",
           choose_network: "Escolher uma rede",
           turn_on_wifi: "Ligar o Wi-Fi",
+          learn_more: "Saiba mais",
         },
         offline: {
           title: "Você está offline",
@@ -201,9 +422,19 @@ export const pt = {
             "Você está no {{ generation }}. Páginas e vídeos podem carregar devagar aqui.",
         },
         slow_link: {
-          title: "Conexão lenta com o roteador",
+          title: "Velocidade do Wi-Fi baixa",
           message:
-            "Seu celular e o roteador estão se conectando em baixa velocidade. Reiniciar o Wi-Fi pode ajudar.",
+            "O celular e o roteador estão conversando em baixa velocidade. Chegar mais perto ou reiniciar o Wi-Fi pode ajudar.",
+        },
+        open_network: {
+          title: "Rede aberta",
+          message:
+            "Este Wi-Fi não tem senha nem criptografia. Evite digitar senhas ou dados do banco aqui.",
+        },
+        wep_network: {
+          title: "Segurança ultrapassada",
+          message:
+            "Este Wi-Fi usa WEP, que já não protege a rede. Se o roteador for seu, mude para WPA2 ou WPA3.",
         },
         fair_signal: {
           title: "O sinal poderia ser melhor",
@@ -211,9 +442,9 @@ export const pt = {
             "Chamadas de vídeo podem travar. Chegar um pouco mais perto do roteador pode ajudar.",
         },
         band_2_4: {
-          title: "Você está no 2.4 GHz",
+          title: "Você está na banda de 2,4 GHz",
           message:
-            "Se o seu roteador também tem uma rede 5 GHz, ela costuma ser mais rápida quando você está perto.",
+            "Se o seu roteador também tem uma rede de 5 GHz, ela costuma ser mais rápida quando você está perto.",
         },
         metered_wifi: {
           title: "Este Wi-Fi é limitado",
@@ -577,10 +808,15 @@ export const pt = {
         wifi_weak: "Wi-Fi fraco",
         wifi_2_4: "Wi-Fi 2,4 GHz",
         wifi_6: "Wi-Fi 6 GHz",
+        wifi_7: "Wi-Fi 7",
+        wifi_near_router: "Ao lado do roteador",
         wifi_no_internet: "Wi-Fi sem internet",
         wifi_slow_link: "Link lento",
         wifi_metered: "Wi-Fi limitado",
         wifi_hidden: "Sem nome da rede",
+        wifi_open: "Rede aberta",
+        wifi_wep: "Rede WEP",
+        wifi_old_android: "Android antigo",
         wifi_disconnected: "Wi-Fi ligado, sem rede",
         cellular_5g: "5G",
         cellular_4g_wifi_off: "4G com Wi-Fi desligado",
@@ -601,10 +837,15 @@ export const pt = {
         wifi_weak: "12% · 5 GHz · 24 Mbps",
         wifi_2_4: "78% · 2,4 GHz · 144 Mbps",
         wifi_6: "88% · 6 GHz · 1201 Mbps",
+        wifi_7: "95% · 6 GHz · 2882 Mbps",
+        wifi_near_router: "100% · -34 dBm",
         wifi_no_internet: "Conectado, mas a internet não responde",
         wifi_slow_link: "70% · 5 GHz · 12 Mbps",
         wifi_metered: "Rede marcada como limitada",
         wifi_hidden: "Como se a localização não estivesse permitida",
+        wifi_open: "Sem senha · 2,4 GHz",
+        wifi_wep: "Segurança antiga e fácil de quebrar",
+        wifi_old_android: "Sem padrão Wi-Fi nem segurança",
         wifi_disconnected: "Wi-Fi ligado, sem nenhuma rede",
         cellular_5g: "Wi-Fi ligado",
         cellular_4g_wifi_off: "Mostra a dica de ligar o Wi-Fi",
@@ -642,6 +883,12 @@ export const pt = {
       },
       versions: {
         meta: {
+          "v1.2.0": {
+            title: "Entenda seu Wi-Fi",
+            date: "2026-12-23",
+            description:
+              "O sinal em dBm, o padrão e a segurança do Wi-Fi, e um toque para entender cada detalhe.",
+          },
           "v1.1.0": {
             title: "Atalhos e detalhes",
             date: "2026-12-22",
@@ -800,6 +1047,35 @@ export const pt = {
           },
         },
         content: {
+          "v1.2.0": {
+            paragraphs: [
+              "Esta versão é sobre entender o seu Wi-Fi, e não só ver os números.",
+              "Os principais detalhes da conexão agora vêm com explicação: toque em um deles para ver o que o valor significa e onde a sua rede se encaixa. Explorar a sua conexão ficou bem mais interessante.",
+              'A tela inicial também ficou mais exigente com o sinal: o "Excelente" agora só aparece perto do roteador. Se o seu sinal parecer um nível abaixo, a rede não piorou.',
+              "Achou alguma explicação confusa? Me conta! Quero que elas façam sentido para todo mundo.",
+            ],
+            highlights: [
+              {
+                type: "features",
+                items: [
+                  "Sinal em dBm nos detalhes da conexão.",
+                  "Padrão do Wi-Fi, como Wi-Fi 6 ou 7 (Android 11 ou mais recente).",
+                  "Segurança da rede, como WPA3 (Android 12 ou mais recente).",
+                  "Toque em um detalhe para ver o que ele significa e como está a sua rede.",
+                  "Dicas para redes abertas e segurança ultrapassada.",
+                  '"Saiba mais" nas dicas abre a explicação.',
+                  "Um ponto nas Configurações avisa quando tem novidade.",
+                ],
+              },
+              {
+                type: "improvements",
+                items: [
+                  "Uma régua de sinal só para a tela inicial, as dicas e os detalhes.",
+                  "Rede e Wi-Fi em grupos separados nos detalhes.",
+                ],
+              },
+            ],
+          },
           "v1.1.0": {
             paragraphs: [
               "Esta versão traz atalhos no ícone do app e mais alguns detalhes sobre o seu Wi-Fi.",

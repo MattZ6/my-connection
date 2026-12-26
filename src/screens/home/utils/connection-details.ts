@@ -3,7 +3,16 @@ import {
   NetInfoStateType,
 } from "@react-native-community/netinfo";
 
-import { getLinkSpeeds, getWifiBand, getWifiChannel } from "./format";
+import type { WifiDetails } from "@/libs/wifi-details";
+
+import type { DetailInfoTopic } from "./detail-info";
+
+import {
+  getLinkSpeeds,
+  getWifiBand,
+  getWifiChannel,
+  getWifiStandardLabel,
+} from "./format";
 
 export type DetailValue =
   | { kind: "text"; text: string }
@@ -21,7 +30,10 @@ export type DetailRow = {
     | "bssid"
     | "band"
     | "channel"
+    | "standard"
+    | "security"
     | "strength"
+    | "rssi"
     | "link_speed"
     | "ip_address"
     | "subnet"
@@ -34,10 +46,12 @@ export type DetailRow = {
   value: DetailValue;
   /** Raw value copied to the clipboard when the row is tapped. */
   copyValue?: string;
+  /** Opens a sheet that explains the value when the row is tapped. */
+  info?: DetailInfoTopic;
 };
 
 export type DetailGroup = {
-  title: "network" | "signal" | "ip" | "mobile" | "properties";
+  title: "network" | "wifi" | "signal" | "ip" | "mobile" | "properties";
   rows: DetailRow[];
 };
 
@@ -77,6 +91,7 @@ function propertiesGroup(
     {
       label: "metered",
       value: { kind: "metered", value: isConnectionExpensive },
+      info: { kind: "metered", isMetered: isConnectionExpensive },
     },
     {
       label: "internet",
@@ -96,11 +111,13 @@ function propertiesGroup(
 
 /**
  * Describes what the "Connection details" sheet shows for each connection
- * type. Only fields Android actually reports for that type are listed.
+ * type. Only fields Android actually reports for that type are listed, so
+ * the standard and security rows are left out on older Android versions.
  * Returns null when there is nothing to show (offline / unknown).
  */
 export function getConnectionDetails(
   netInfo: NetInfoState | null,
+  wifiDetails: WifiDetails | null = null,
 ): ConnectionDetails | null {
   switch (netInfo?.type) {
     case NetInfoStateType.wifi: {
@@ -125,6 +142,18 @@ export function getConnectionDetails(
         });
       }
 
+      if (wifiDetails?.rssi != null) {
+        signalRows.push({
+          label: "rssi",
+          value: {
+            kind: "translated",
+            key: "details.values.rssi",
+            params: { value: String(wifiDetails.rssi) },
+          },
+          info: { kind: "rssi", rssi: wifiDetails.rssi },
+        });
+      }
+
       if (speeds) {
         signalRows.push({
           label: "link_speed",
@@ -136,37 +165,68 @@ export function getConnectionDetails(
               upload: String(speeds.upload ?? "—"),
             },
           },
+          info: { kind: "link_speed" },
         });
       }
 
-      const groups: DetailGroup[] = [
+      const networkRows: DetailRow[] = [
         {
-          title: "network",
-          rows: [
-            {
-              label: "ssid",
-              value: isHidden
-                ? { kind: "hidden" }
-                : { kind: "text", text: details.ssid ?? "" },
-              copyValue: copyable(details.ssid),
-            },
-            {
-              label: "bssid",
-              value: isHidden ? { kind: "hidden" } : mono(details.bssid),
-              copyValue: isHidden ? undefined : copyable(details.bssid),
-            },
-            {
-              label: "band",
-              value: band
-                ? { kind: "translated", key: `details.values.band.${band}` }
-                : EMPTY,
-            },
-            {
-              label: "channel",
-              value: mono(channel !== null ? String(channel) : null),
-            },
-          ],
+          label: "ssid",
+          value: isHidden
+            ? { kind: "hidden" }
+            : { kind: "text", text: details.ssid ?? "" },
+          copyValue: copyable(details.ssid),
         },
+        {
+          label: "bssid",
+          value: isHidden ? { kind: "hidden" } : mono(details.bssid),
+          copyValue: isHidden ? undefined : copyable(details.bssid),
+        },
+      ];
+
+      if (wifiDetails?.security) {
+        networkRows.push({
+          label: "security",
+          value: {
+            kind: "translated",
+            key: `details.values.security.${wifiDetails.security}`,
+          },
+          info: { kind: "security", security: wifiDetails.security },
+        });
+      }
+
+      const wifiRows: DetailRow[] = [];
+
+      if (wifiDetails?.standard) {
+        wifiRows.push({
+          label: "standard",
+          value: {
+            kind: "text",
+            text: getWifiStandardLabel(wifiDetails.standard, band),
+          },
+          info: { kind: "standard", standard: wifiDetails.standard, band },
+        });
+      }
+
+      wifiRows.push(
+        {
+          label: "band",
+          value: band
+            ? { kind: "translated", key: `details.values.band.${band}` }
+            : EMPTY,
+          info: { kind: "band", band },
+        },
+        {
+          label: "channel",
+          value: mono(channel !== null ? String(channel) : null),
+          // Channels are explained in the band sheet.
+          info: { kind: "band", band },
+        },
+      );
+
+      const groups: DetailGroup[] = [
+        { title: "network", rows: networkRows },
+        { title: "wifi", rows: wifiRows },
       ];
 
       if (signalRows.length > 0) {

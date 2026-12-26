@@ -5,6 +5,9 @@ import {
 } from "@react-native-community/netinfo";
 import type { AndroidSymbol } from "expo-symbols";
 
+import type { WifiDetails } from "@/libs/wifi-details";
+
+import type { DetailInfoTopic } from "./detail-info";
 import { SIGNAL_THRESHOLDS } from "./signal-quality";
 
 export type HintSeverity = "critical" | "warning" | "info";
@@ -17,6 +20,8 @@ export type HintId =
   | "weak_signal"
   | "slow_cellular"
   | "slow_link"
+  | "open_network"
+  | "wep_network"
   | "fair_signal"
   | "band_2_4"
   | "metered_wifi"
@@ -33,6 +38,8 @@ export type ConnectionHint = {
   action?: HintAction;
   /** Interpolation values for the translated message. */
   params?: Record<string, string>;
+  /** The details info sheet that "Learn more" opens, when there is one. */
+  info?: DetailInfoTopic["kind"];
 };
 
 /** Link speed (Mbps) below which the Wi-Fi link is considered slow. */
@@ -47,6 +54,7 @@ const BAND_5_GHZ_START = 3000;
  */
 export function getConnectionHints(
   netInfo: NetInfoState | null,
+  wifiDetails: WifiDetails | null = null,
 ): ConnectionHint[] {
   if (!netInfo) {
     return [];
@@ -90,11 +98,35 @@ export function getConnectionHints(
           id: "weak_signal",
           severity: "warning",
           icon: "network_wifi_1_bar",
+          info: "rssi",
         });
       }
 
       if (linkSpeed !== null && linkSpeed < SLOW_LINK_SPEED) {
-        hints.push({ id: "slow_link", severity: "warning", icon: "speed" });
+        hints.push({
+          id: "slow_link",
+          severity: "warning",
+          icon: "speed",
+          info: "link_speed",
+        });
+      }
+
+      if (wifiDetails?.security === "open") {
+        hints.push({
+          id: "open_network",
+          severity: "warning",
+          icon: "lock_open_right",
+          info: "security",
+        });
+      }
+
+      if (wifiDetails?.security === "wep") {
+        hints.push({
+          id: "wep_network",
+          severity: "warning",
+          icon: "no_encryption",
+          info: "security",
+        });
       }
 
       if (
@@ -106,6 +138,7 @@ export function getConnectionHints(
           id: "fair_signal",
           severity: "info",
           icon: "network_wifi_2_bar",
+          info: "rssi",
         });
       }
 
@@ -113,9 +146,15 @@ export function getConnectionHints(
         frequency !== null &&
         frequency < BAND_5_GHZ_START &&
         strength !== null &&
-        strength >= SIGNAL_THRESHOLDS.good
+        // Good or better: close enough to the router for 5 GHz to reach.
+        strength >= SIGNAL_THRESHOLDS.fair
       ) {
-        hints.push({ id: "band_2_4", severity: "info", icon: "router" });
+        hints.push({
+          id: "band_2_4",
+          severity: "info",
+          icon: "router",
+          info: "band",
+        });
       }
 
       if (isConnectionExpensive) {
@@ -123,6 +162,7 @@ export function getConnectionHints(
           id: "metered_wifi",
           severity: "info",
           icon: "data_usage",
+          info: "metered",
         });
       }
       break;

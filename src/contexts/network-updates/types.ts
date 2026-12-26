@@ -1,6 +1,8 @@
 import type { NetInfoState } from "@react-native-community/netinfo";
 import type { ReactNode } from "react";
 
+import type { WifiDetails } from "@/libs/wifi-details";
+
 import type { SimulationScenario } from "./simulation";
 
 export namespace NetworkUpdatesContextTypes {
@@ -8,6 +10,11 @@ export namespace NetworkUpdatesContextTypes {
 
   export type Context = {
     netInfo: NetInfoState | null;
+    /**
+     * Signal in dBm, standard and security of the current Wi-Fi, which
+     * NetInfo does not share. Null when not on Wi-Fi or not available.
+     */
+    wifiDetails: WifiDetails | null;
     /** Active fake network state (dev and preview builds only). */
     simulation: SimulationScenario | null;
     changeSimulation: (scenario: SimulationScenario | null) => void;

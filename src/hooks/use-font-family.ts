@@ -1,22 +1,20 @@
 import {
-  Geist_400Regular,
-  Geist_500Medium,
-  Geist_600SemiBold,
-  Geist_700Bold,
-} from "@expo-google-fonts/geist";
+  GoogleSans_400Regular,
+  GoogleSans_500Medium,
+  GoogleSans_600SemiBold,
+} from "@expo-google-fonts/google-sans";
 import {
-  GeistMono_400Regular,
-  GeistMono_500Medium,
-} from "@expo-google-fonts/geist-mono";
+  RobotoMono_400Regular,
+  RobotoMono_500Medium,
+} from "@expo-google-fonts/roboto-mono";
 import { useFonts } from "expo-font";
 
 export function useFontFamily() {
   return useFonts({
-    Geist_400Regular,
-    Geist_500Medium,
-    Geist_600SemiBold,
-    Geist_700Bold,
-    GeistMono_400Regular,
-    GeistMono_500Medium,
+    GoogleSans_400Regular,
+    GoogleSans_500Medium,
+    GoogleSans_600SemiBold,
+    RobotoMono_400Regular,
+    RobotoMono_500Medium,
   });
 }

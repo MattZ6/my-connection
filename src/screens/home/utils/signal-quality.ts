@@ -1,3 +1,5 @@
+import { strengthFromRssi } from "@/libs/wifi-details";
+
 export type SignalQualityKey =
   "no_signal" | "weak" | "fair" | "good" | "excellent";
 
@@ -9,10 +11,27 @@ export type SignalQuality = {
   tone: SignalTone;
 };
 
+/**
+ * The one signal scale of the app, in dBm: the lowest value (inclusive) of
+ * each level. Below `fair` is weak. -67 dBm is the usual minimum for video
+ * calls and streaming.
+ */
+export const SIGNAL_RSSI_THRESHOLDS = {
+  excellent: -55,
+  good: -67,
+  fair: -75,
+} as const;
+
+/**
+ * The same scale in strength %, for the Home (it shows NetInfo's strength,
+ * which every reading has): a value below `weak` is weak, below `fair` is
+ * fair, below `good` is good, otherwise excellent. Derived from the dBm
+ * thresholds, so both always agree.
+ */
 export const SIGNAL_THRESHOLDS = {
-  weak: 20,
-  fair: 40,
-  good: 65,
+  weak: strengthFromRssi(SIGNAL_RSSI_THRESHOLDS.fair),
+  fair: strengthFromRssi(SIGNAL_RSSI_THRESHOLDS.good),
+  good: strengthFromRssi(SIGNAL_RSSI_THRESHOLDS.excellent),
 } as const;
 
 export function getSignalQuality(strength: number | null): SignalQuality {

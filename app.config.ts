@@ -1,6 +1,7 @@
 import type { ConfigContext, ExpoConfig } from "expo/config";
 
 import { name, version } from "./package.json";
+import { darkPalette, palette } from "./src/theme/tokens/palette.ts";
 
 const basePackageName = "dev.zanin.myconnection";
 
@@ -122,29 +123,32 @@ const variantConfig = {
   production: {
     package: basePackageName,
     quickActionColors: {
-      light: { background: "#E6F6EB", glyph: "#218358" },
-      dark: { background: "#132D21", glyph: "#3DD68C" },
+      light: { background: palette.green["3"], glyph: palette.green["11"] },
+      dark: {
+        background: darkPalette.green["3"],
+        glyph: darkPalette.green["11"],
+      },
     },
-    primaryColor: "#FCFCFD",
+    primaryColor: palette.green["9"],
     splash: {
       android: {
         light: {
           imagePath: "./assets/variants/production/splash-light.png",
-          backgroundColor: "#FCFCFD",
+          backgroundColor: palette.sage["1"],
         },
         dark: {
           imagePath: "./assets/variants/production/splash-dark.png",
-          backgroundColor: "#111113",
+          backgroundColor: darkPalette.sage["1"],
         },
       },
       ios: {
         light: {
           imagePath: "./assets/variants/production/splash-light.png",
-          backgroundColor: "#FCFCFD",
+          backgroundColor: palette.sage["1"],
         },
         dark: {
           imagePath: "./assets/variants/production/splash-dark.png",
-          backgroundColor: "#111113",
+          backgroundColor: darkPalette.sage["1"],
         },
       },
     },
@@ -154,7 +158,7 @@ const variantConfig = {
           "./assets/variants/production/android-adaptive-icon-foreground.png",
         backgroundImagePath: undefined,
         monochromeImagePath: "./assets/variants/android-monochrome-icon.png",
-        backgroundColor: "#111113",
+        backgroundColor: darkPalette.sage["1"],
       },
       ios: {
         light: {
@@ -194,6 +198,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 
   orientation: "portrait",
   userInterfaceStyle: "automatic",
+  primaryColor: variant.primaryColor,
 
   icon: variant.icon.ios.light.imagePath,
 

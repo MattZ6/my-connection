@@ -4,6 +4,13 @@ import {
   NetInfoStateType,
 } from "@react-native-community/netinfo";
 
+import {
+  strengthFromRssi,
+  type WifiDetails,
+  type WifiSecurity,
+  type WifiStandard,
+} from "@/libs/wifi-details";
+
 /**
  * Fake network states for dev and preview builds, so every connection type,
  * signal quality and hint can be checked without changing the real network.
@@ -17,12 +24,17 @@ export const SIMULATION_SCENARIOS = {
     "wifi_weak",
     "wifi_2_4",
     "wifi_6",
+    "wifi_7",
+    "wifi_near_router",
   ],
   wifi_issues: [
     "wifi_no_internet",
     "wifi_slow_link",
     "wifi_metered",
     "wifi_hidden",
+    "wifi_open",
+    "wifi_wep",
+    "wifi_old_android",
     "wifi_disconnected",
   ],
   cellular: [
@@ -47,41 +59,56 @@ export type SimulationGroup = keyof typeof SIMULATION_SCENARIOS;
 export type SimulationScenario =
   (typeof SIMULATION_SCENARIOS)[SimulationGroup][number];
 
+/** A fake reading: what NetInfo and the Wi-Fi details module would report. */
+export type SimulatedNetwork = {
+  netInfo: NetInfoState | null;
+  wifiDetails: WifiDetails | null;
+};
+
 type WifiOptions = {
-  strength: number;
+  /** Signal in dBm; the strength % comes from it, as on a real device. */
+  rssi: number;
   frequency: number;
   linkSpeed: number;
   ssid?: string | null;
   isInternetReachable?: boolean;
   isConnectionExpensive?: boolean;
+  standard?: WifiStandard | null;
+  security?: WifiSecurity | null;
 };
 
 function wifi({
-  strength,
+  rssi,
   frequency,
   linkSpeed,
   ssid = "Password is pizza 5G",
   isInternetReachable = true,
   isConnectionExpensive = false,
-}: WifiOptions): NetInfoState {
+  standard = "11ac",
+  security = "wpa_wpa2",
+}: WifiOptions): SimulatedNetwork {
   const isHidden = ssid === null;
+  const strength = strengthFromRssi(rssi);
 
   return {
-    type: NetInfoStateType.wifi,
-    isConnected: true,
-    isInternetReachable,
-    isWifiEnabled: true,
-    details: {
-      ssid,
-      bssid: isHidden ? null : "a4:2b:b0:c1:7e:52",
-      strength,
-      frequency,
-      linkSpeed,
-      rxLinkSpeed: linkSpeed,
-      txLinkSpeed: linkSpeed,
-      ipAddress: "192.168.0.42",
-      subnet: "255.255.255.0",
-      isConnectionExpensive,
+    wifiDetails: { rssi, standard, security },
+    netInfo: {
+      type: NetInfoStateType.wifi,
+      isConnected: true,
+      isInternetReachable,
+      isWifiEnabled: true,
+      details: {
+        ssid,
+        bssid: isHidden ? null : "a4:2b:b0:c1:7e:52",
+        strength,
+        frequency,
+        linkSpeed,
+        rxLinkSpeed: linkSpeed,
+        txLinkSpeed: linkSpeed,
+        ipAddress: "192.168.0.42",
+        subnet: "255.255.255.0",
+        isConnectionExpensive,
+      },
     },
   };
 }
@@ -148,85 +175,160 @@ function offline(isWifiEnabled: boolean): NetInfoState {
   };
 }
 
-export function getSimulatedNetInfo(
+/** Non-Wi-Fi readings have no Wi-Fi details. */
+function withoutWifi(netInfo: NetInfoState | null): SimulatedNetwork {
+  return { netInfo, wifiDetails: null };
+}
+
+export function getSimulatedNetwork(
   scenario: SimulationScenario,
-): NetInfoState | null {
+): SimulatedNetwork {
   switch (scenario) {
     case "wifi_excellent":
-      return wifi({ strength: 92, frequency: 5180, linkSpeed: 866 });
+      return wifi({ rssi: -50, frequency: 5180, linkSpeed: 866 });
     case "wifi_good":
-      return wifi({ strength: 55, frequency: 5745, linkSpeed: 433 });
+      return wifi({
+        rssi: -62,
+        frequency: 5745,
+        linkSpeed: 433,
+        standard: "11ax",
+        security: "wpa3",
+      });
     case "wifi_fair":
-      return wifi({ strength: 30, frequency: 5200, linkSpeed: 144 });
+      return wifi({ rssi: -71, frequency: 5200, linkSpeed: 144 });
     case "wifi_weak":
-      return wifi({ strength: 12, frequency: 5240, linkSpeed: 24 });
+      return wifi({
+        rssi: -80,
+        frequency: 5240,
+        linkSpeed: 24,
+        standard: "11n",
+      });
     case "wifi_2_4":
       return wifi({
-        strength: 78,
+        rssi: -58,
         frequency: 2437,
         linkSpeed: 144,
         ssid: "Password is pizza 2.4G",
+        standard: "11n",
       });
     case "wifi_6":
-      return wifi({ strength: 88, frequency: 5955, linkSpeed: 1201 });
+      // 6 GHz requires WPA3 (or Enhanced Open), and makes Wi-Fi 6 into 6E.
+      return wifi({
+        rssi: -52,
+        frequency: 5955,
+        linkSpeed: 1201,
+        standard: "11ax",
+        security: "wpa3",
+      });
+    case "wifi_7":
+      return wifi({
+        rssi: -48,
+        frequency: 6115,
+        linkSpeed: 2882,
+        standard: "11be",
+        security: "wpa3",
+      });
+    case "wifi_near_router":
+      // Strength tops out at -55 dBm (99%), so only the dBm shows how close it is.
+      return wifi({
+        rssi: -34,
+        frequency: 5180,
+        linkSpeed: 1201,
+        standard: "11ax",
+      });
     case "wifi_no_internet":
       return wifi({
-        strength: 85,
+        rssi: -56,
         frequency: 5180,
         linkSpeed: 866,
         isInternetReachable: false,
       });
     case "wifi_slow_link":
-      return wifi({ strength: 70, frequency: 5180, linkSpeed: 12 });
+      return wifi({ rssi: -60, frequency: 5180, linkSpeed: 12 });
     case "wifi_metered":
       return wifi({
-        strength: 80,
+        rssi: -58,
         frequency: 5180,
         linkSpeed: 433,
         isConnectionExpensive: true,
       });
     case "wifi_hidden":
       return wifi({
-        strength: 75,
+        rssi: -60,
         frequency: 5180,
         linkSpeed: 866,
         ssid: null,
       });
+    case "wifi_open":
+      return wifi({
+        rssi: -64,
+        frequency: 2412,
+        linkSpeed: 72,
+        ssid: "Free pizza Wi-Fi",
+        standard: "11n",
+        security: "open",
+      });
+    case "wifi_wep":
+      return wifi({
+        rssi: -66,
+        frequency: 2462,
+        linkSpeed: 54,
+        ssid: "Password is pizza 2.4G",
+        standard: "legacy",
+        security: "wep",
+      });
+    case "wifi_old_android":
+      // Before Android 11 there is no standard, and before 12 no security.
+      return wifi({
+        rssi: -62,
+        frequency: 5180,
+        linkSpeed: 433,
+        standard: null,
+        security: null,
+      });
     case "wifi_disconnected":
-      return offline(true);
+      return withoutWifi(offline(true));
     case "cellular_5g":
-      return cellular({ generation: NetInfoCellularGeneration["5g"] });
+      return withoutWifi(
+        cellular({ generation: NetInfoCellularGeneration["5g"] }),
+      );
     case "cellular_4g_wifi_off":
-      return cellular({
-        generation: NetInfoCellularGeneration["4g"],
-        isWifiEnabled: false,
-      });
+      return withoutWifi(
+        cellular({
+          generation: NetInfoCellularGeneration["4g"],
+          isWifiEnabled: false,
+        }),
+      );
     case "cellular_3g":
-      return cellular({ generation: NetInfoCellularGeneration["3g"] });
+      return withoutWifi(
+        cellular({ generation: NetInfoCellularGeneration["3g"] }),
+      );
     case "cellular_no_internet":
-      return cellular({
-        generation: NetInfoCellularGeneration["4g"],
-        isInternetReachable: false,
-      });
+      return withoutWifi(
+        cellular({
+          generation: NetInfoCellularGeneration["4g"],
+          isInternetReachable: false,
+        }),
+      );
     case "ethernet":
-      return connected(NetInfoStateType.ethernet);
+      return withoutWifi(connected(NetInfoStateType.ethernet));
     case "vpn":
-      return connected(NetInfoStateType.vpn);
+      return withoutWifi(connected(NetInfoStateType.vpn));
     case "bluetooth":
-      return connected(NetInfoStateType.bluetooth);
+      return withoutWifi(connected(NetInfoStateType.bluetooth));
     case "other":
-      return connected(NetInfoStateType.other);
+      return withoutWifi(connected(NetInfoStateType.other));
     case "offline":
-      return offline(false);
+      return withoutWifi(offline(false));
     case "unknown":
-      return {
+      return withoutWifi({
         type: NetInfoStateType.unknown,
         isConnected: null,
         isInternetReachable: null,
         details: null,
-      };
+      });
     case "checking":
-      return null;
+      return withoutWifi(null);
   }
 }
 

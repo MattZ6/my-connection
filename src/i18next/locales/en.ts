@@ -27,6 +27,10 @@ export const en = {
     },
 
     home: {
+      toolbar: {
+        settings: "Settings",
+        settings_with_news: "Settings, there's something new",
+      },
       simulation: {
         active: "Simulating: {{scenario}}",
         previous: "Previous network state",
@@ -76,7 +80,7 @@ export const en = {
         checking: "Checking internet…",
       },
       link_speed: {
-        title: "Link speed",
+        title: "Wi-Fi speed",
         unit: "Mbps",
         download: "Download",
         upload: "Upload",
@@ -91,6 +95,7 @@ export const en = {
         copied: "Copied",
         sections: {
           network: "Network",
+          wifi: "Wi-Fi",
           signal: "Signal",
           ip: "IP configuration",
           mobile: "Mobile network",
@@ -101,8 +106,11 @@ export const en = {
           bssid: "BSSID",
           band: "Band",
           channel: "Channel",
+          standard: "Standard",
+          security: "Security",
           strength: "Strength",
-          link_speed: "Link speed ↓ / ↑",
+          rssi: "Signal",
+          link_speed: "Wi-Fi speed",
           ip_address: "IP address",
           subnet: "Subnet mask",
           carrier: "Carrier",
@@ -119,7 +127,217 @@ export const en = {
           hidden: "Hidden",
           band: { "2_4": "2.4 GHz", "5": "5 GHz", "6": "6 GHz" },
           strength: "{{ value }}%",
+          rssi: "{{ value }} dBm",
+          security: {
+            open: "Open",
+            owe: "Enhanced Open (OWE)",
+            wep: "WEP",
+            wpa_wpa2: "WPA/WPA2",
+            wpa3: "WPA3",
+            wpa_wpa2_enterprise: "WPA/WPA2-Enterprise",
+            wpa3_enterprise: "WPA3-Enterprise",
+            passpoint: "Passpoint",
+            wapi: "WAPI",
+            dpp: "Wi-Fi Easy Connect",
+            other: "Other",
+          },
           link_speed: "{{ download }} / {{ upload }} Mbps",
+        },
+        info: {
+          current: "Your network",
+          ideal: "What's ideal",
+          rssi: {
+            title: "Signal in dBm",
+            intro:
+              "dBm measures how strong the router's signal is when it reaches your phone.\n\nIt's always negative, and the closer to zero, the stronger. Every 10 dBm closer to zero is a signal 10 times stronger.",
+            ideal:
+              "-67 dBm or higher, for video calls and streaming without hiccups. If yours is lower, try moving closer to the router or away from walls, mirrors and appliances.",
+            items: {
+              excellent: {
+                label: "-55 dBm or higher",
+                description:
+                  "Excellent. Usually means you're close to the router.",
+              },
+              good: {
+                label: "-56 to -67 dBm",
+                description: "Good. Handles video calls, streaming and games.",
+              },
+              fair: {
+                label: "-68 to -75 dBm",
+                description:
+                  "Fair. Fine for browsing and messages, but calls may stutter.",
+              },
+              weak: {
+                label: "Below -75 dBm",
+                description:
+                  "Weak. Pages load slowly and the connection may drop.",
+              },
+            },
+          },
+          standard: {
+            title: "Wi-Fi standard",
+            intro:
+              "The Wi-Fi generation your phone and router use to talk to each other. Each new one is faster and handles more devices at once.\n\nThe connection uses the newest standard that both support.",
+            ideal:
+              "Wi-Fi 6 or newer. Wi-Fi 5 still works well for most people. A newer standard only helps when both the router and the phone support it.",
+            items: {
+              wifi_7: {
+                label: "Wi-Fi 7 (802.11be)",
+                description:
+                  "The newest. Uses several bands at once for more speed and lower latency.",
+              },
+              wifi_6e: {
+                label: "Wi-Fi 6E (802.11ax)",
+                description:
+                  "Wi-Fi 6 on the 6 GHz band, which is faster and less crowded but has a shorter reach.",
+              },
+              wifi_6: {
+                label: "Wi-Fi 6 (802.11ax)",
+                description:
+                  "Handles many connected devices well and saves your phone's battery.",
+              },
+              wifi_5: {
+                label: "Wi-Fi 5 (802.11ac)",
+                description:
+                  "Still handles streaming and video calls well in most homes.",
+              },
+              wifi_4: {
+                label: "Wi-Fi 4 (802.11n)",
+                description:
+                  "Older and slower, common on the 2.4 GHz band. Fine for browsing.",
+              },
+              legacy: {
+                label: "802.11a/b/g",
+                description: "Very old and slow, from before 2009.",
+              },
+              wigig: {
+                label: "WiGig (802.11ad)",
+                description:
+                  "Uses the 60 GHz band. Very fast, but only within the same room.",
+              },
+            },
+          },
+          band: {
+            title: "Band and channel",
+            intro:
+              "Wi-Fi travels on radio bands. Lower bands reach farther and go through walls better. Higher ones are faster, but reach less.\n\nEach band is split into channels. Nearby networks on the same channel share the air and slow each other down. The router usually picks the channel on its own.",
+            ideal:
+              "5 GHz or 6 GHz near the router, 2.4 GHz in rooms far from it. Many routers use one name for every band and switch for you.",
+            items: {
+              "2_4": {
+                label: "2.4 GHz",
+                description:
+                  "Reaches farther and goes through walls better, but is slower and more crowded. Neighbors, Bluetooth and even microwaves use it.",
+              },
+              "5": {
+                label: "5 GHz",
+                description:
+                  "Much faster and less crowded. Reaches less and loses strength through walls.",
+              },
+              "6": {
+                label: "6 GHz",
+                description:
+                  "The newest, for Wi-Fi 6E and 7. Very fast and almost empty, but with the shortest reach.",
+              },
+            },
+          },
+          link_speed: {
+            title: "Wi-Fi speed",
+            intro:
+              "How fast your phone and the router talk to each other over the air. It's not your internet speed.\n\nThe internet plan is a limit after the router, so a speed test usually shows less. This number changes all the time with distance, walls and interference.",
+            ideal:
+              "Above your internet plan's speed, so the Wi-Fi isn't what holds you back. If it's lower, move closer to the router or use the 5 GHz band.",
+            items: {
+              download: {
+                label: "Download",
+                description:
+                  "From the router to your phone: loading pages, videos and downloads.",
+              },
+              upload: {
+                label: "Upload",
+                description:
+                  "From your phone to the router: sending photos, backups and your video in calls.",
+              },
+            },
+          },
+          metered: {
+            title: "Metered connection",
+            intro:
+              "Android marks a network as metered when it may use a data plan, like mobile data or a phone's hotspot. Nothing is wrong with it.\n\nOn metered networks, Android and many apps save data: big updates and backups wait, and videos may play in lower quality.",
+            ideal:
+              "No, on your home Wi-Fi. If it shows Yes there, open the network in Android's Wi-Fi settings and set it as unmetered.",
+            items: {
+              no: {
+                label: "No",
+                description: "No data limit. Updates and backups run as usual.",
+              },
+              yes: {
+                label: "Yes",
+                description:
+                  "May use data from a plan. Large downloads wait for an unmetered network.",
+              },
+            },
+          },
+          security: {
+            title: "Security",
+            intro:
+              "How the network protects the data between your phone and the router, so people nearby can't read it.",
+            ideal:
+              "WPA3, or WPA2 with a long password when the router or one of your devices doesn't support WPA3. You can change this in the router's settings.",
+            risk: {
+              open: "This network has no encryption. Most apps and sites still protect their own data, but avoid entering passwords or bank details here, or use a VPN.",
+              wep: "WEP no longer protects the network. If the router is yours, switch to WPA2 or WPA3 in its settings.",
+            },
+            items: {
+              wpa3: {
+                label: "WPA3",
+                description:
+                  "The most recent and the hardest to break, even with a simple password.",
+              },
+              wpa_wpa2: {
+                label: "WPA/WPA2",
+                description:
+                  "Common and safe with a long password. Android shows WPA and WPA2 together.",
+              },
+              enterprise: {
+                label: "Enterprise",
+                description:
+                  "Used at work and universities. Each person signs in with their own account.",
+              },
+              owe: {
+                label: "Enhanced Open (OWE)",
+                description:
+                  "No password, but the connection is encrypted. Seen in cafés and airports.",
+              },
+              wep: {
+                label: "WEP",
+                description: "Outdated. Can be broken in minutes.",
+              },
+              open: {
+                label: "Open",
+                description:
+                  "No password and no encryption. People nearby can see what apps and sites don't protect themselves.",
+              },
+              passpoint: {
+                label: "Passpoint",
+                description:
+                  "Joins partner networks automatically, with the same protection as Enterprise.",
+              },
+              dpp: {
+                label: "Wi-Fi Easy Connect",
+                description:
+                  "Devices join with a QR code, with the same protection as WPA3.",
+              },
+              wapi: {
+                label: "WAPI",
+                description: "A Chinese standard, mostly used in China.",
+              },
+              other: {
+                label: "Other",
+                description: "A type Android doesn't describe in detail.",
+              },
+            },
+          },
         },
         notes: {
           hidden_network:
@@ -169,6 +387,7 @@ export const en = {
           open_network_settings: "Open network settings",
           choose_network: "Choose a network",
           turn_on_wifi: "Turn on Wi-Fi",
+          learn_more: "Learn more",
         },
         offline: {
           title: "You're offline",
@@ -199,9 +418,19 @@ export const en = {
             "You are on {{ generation }}. Pages and video may load slowly here.",
         },
         slow_link: {
-          title: "Slow link to your router",
+          title: "Low Wi-Fi speed",
           message:
-            "Your phone and router are connecting at a low speed. Restarting Wi-Fi can help.",
+            "Your phone and the router are talking at a low speed. Moving closer or restarting Wi-Fi can help.",
+        },
+        open_network: {
+          title: "Open network",
+          message:
+            "This Wi-Fi has no password or encryption. Avoid entering passwords or bank details here.",
+        },
+        wep_network: {
+          title: "Outdated security",
+          message:
+            "This Wi-Fi uses WEP, which no longer protects the network. If the router is yours, switch to WPA2 or WPA3.",
         },
         fair_signal: {
           title: "Signal could be better",
@@ -209,7 +438,7 @@ export const en = {
             "Video calls may stutter. Moving a bit closer to the router can help.",
         },
         band_2_4: {
-          title: "You're on 2.4 GHz",
+          title: "You're on the 2.4 GHz band",
           message:
             "If your router also has a 5 GHz network, it is usually faster when you are close.",
         },
@@ -571,10 +800,15 @@ export const en = {
         wifi_weak: "Weak Wi-Fi",
         wifi_2_4: "2.4 GHz Wi-Fi",
         wifi_6: "6 GHz Wi-Fi",
+        wifi_7: "Wi-Fi 7",
+        wifi_near_router: "Next to the router",
         wifi_no_internet: "Wi-Fi without internet",
         wifi_slow_link: "Slow link",
         wifi_metered: "Metered Wi-Fi",
         wifi_hidden: "Without network name",
+        wifi_open: "Open network",
+        wifi_wep: "WEP network",
+        wifi_old_android: "Older Android",
         wifi_disconnected: "Wi-Fi on, not connected",
         cellular_5g: "5G",
         cellular_4g_wifi_off: "4G with Wi-Fi off",
@@ -595,10 +829,15 @@ export const en = {
         wifi_weak: "12% · 5 GHz · 24 Mbps",
         wifi_2_4: "78% · 2.4 GHz · 144 Mbps",
         wifi_6: "88% · 6 GHz · 1201 Mbps",
+        wifi_7: "95% · 6 GHz · 2882 Mbps",
+        wifi_near_router: "100% · -34 dBm",
         wifi_no_internet: "Connected, but the internet doesn't answer",
         wifi_slow_link: "70% · 5 GHz · 12 Mbps",
         wifi_metered: "Network marked as metered",
         wifi_hidden: "As if location access was not allowed",
+        wifi_open: "No password · 2.4 GHz",
+        wifi_wep: "Old security, easy to break",
+        wifi_old_android: "No Wi-Fi standard or security",
         wifi_disconnected: "Wi-Fi turned on, no network joined",
         cellular_5g: "Wi-Fi on",
         cellular_4g_wifi_off: "Shows the turn on Wi-Fi tip",
@@ -636,6 +875,12 @@ export const en = {
       },
       versions: {
         meta: {
+          "v1.2.0": {
+            title: "Know your Wi-Fi",
+            date: "2026-12-23",
+            description:
+              "The signal in dBm, the Wi-Fi standard and security, and a tap to understand each detail.",
+          },
           "v1.1.0": {
             title: "Shortcuts and details",
             date: "2026-12-22",
@@ -794,6 +1039,35 @@ export const en = {
           },
         },
         content: {
+          "v1.2.0": {
+            paragraphs: [
+              "This version is about understanding your Wi-Fi, not just seeing it.",
+              "The main connection details now come with an explanation: tap one to see what the value means and where your network stands. Exploring your connection got a lot more interesting.",
+              'The home screen also got stricter with the signal: "Excellent" now only shows up close to the router. If your signal looks one level lower, your network didn\'t get worse.',
+              "Found an explanation confusing? Tell me! I want them to make sense to everyone.",
+            ],
+            highlights: [
+              {
+                type: "features",
+                items: [
+                  "Signal in dBm in the connection details.",
+                  "Wi-Fi standard, like Wi-Fi 6 or 7 (Android 11 or later).",
+                  "Network security, like WPA3 (Android 12 or later).",
+                  "Tap a detail to see what it means and how your network is doing.",
+                  "Hints for open networks and outdated security.",
+                  '"Learn more" on the hints opens the explanation.',
+                  "A dot on Settings lets you know there's something new.",
+                ],
+              },
+              {
+                type: "improvements",
+                items: [
+                  "One signal scale for the home screen, the hints and the details.",
+                  "Network and Wi-Fi in separate groups in the details.",
+                ],
+              },
+            ],
+          },
           "v1.1.0": {
             paragraphs: [
               "This version brings shortcuts to the app icon and a few more details about your Wi-Fi.",
