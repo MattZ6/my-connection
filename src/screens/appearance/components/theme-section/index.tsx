@@ -1,7 +1,8 @@
-import { type AndroidSymbol, type SFSymbol, SymbolView } from "expo-symbols";
+import type { AndroidSymbol, SFSymbol } from "expo-symbols";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 
+import { SelectionCheck } from "@/components/ui/selection-check";
 import { SettingsRow } from "@/components/ui/settings-row";
 import { SettingsSection } from "@/components/ui/settings-section";
 
@@ -25,7 +26,7 @@ const OPTIONS: {
 ];
 
 export function ThemeSection() {
-  const { theme, changeTheme, colors } = useTheme();
+  const { theme, changeTheme } = useTheme();
   const { performSelectFeedback } = useHaptics();
   const { t } = useTranslation("translation", {
     keyPrefix: "appearance.sections.theme",
@@ -50,15 +51,7 @@ export function ThemeSection() {
           }
           icon={icon}
           trailing="none"
-          control={
-            theme === value ? (
-              <SymbolView
-                name={{ android: "check", ios: "checkmark" }}
-                size={22}
-                tintColor={colors.content.base}
-              />
-            ) : null
-          }
+          control={<SelectionCheck isSelected={theme === value} />}
           selected={theme === value}
           onPress={() => handleSelect(value)}
           silent

@@ -1,19 +1,17 @@
-import { SymbolView } from "expo-symbols";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 
+import { SelectionCheck } from "@/components/ui/selection-check";
 import { SettingsRow } from "@/components/ui/settings-row";
 import { SettingsSection } from "@/components/ui/settings-section";
 
 import { useHaptics } from "@/hooks/use-haptics";
-import { useTheme } from "@/hooks/use-theme";
 
 import { SettingsRepository } from "@/repositories/settings";
 
 const LANGUAGES = ["en", "pt", "es"] as const;
 
 export function LanguageSection() {
-  const { colors } = useTheme();
   const { performSelectFeedback } = useHaptics();
   const { t, i18n } = useTranslation("translation", {
     keyPrefix: "language.sections.language",
@@ -40,15 +38,7 @@ export function LanguageSection() {
             label={t(`fields.language.${language}.title`)}
             description={t(`fields.language.${language}.description`)}
             trailing="none"
-            control={
-              isSelected ? (
-                <SymbolView
-                  name={{ android: "check", ios: "checkmark" }}
-                  size={22}
-                  tintColor={colors.content.base}
-                />
-              ) : null
-            }
+            control={<SelectionCheck isSelected={isSelected} />}
             selected={isSelected}
             onPress={() => handleSelect(language)}
             silent
