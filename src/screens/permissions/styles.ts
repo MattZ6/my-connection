@@ -19,7 +19,6 @@ export function getStyles(theme: ThemeConfig, insets: EdgeInsets) {
       paddingHorizontal: 4,
       fontFamily: theme.fontFamily.regular,
       fontSize: theme.fontSizes.bodySmall.fontSize,
-      lineHeight: theme.fontSizes.bodySmall.lineHeight,
       color: theme.colors.content.muted,
     },
     disclaimer: {
