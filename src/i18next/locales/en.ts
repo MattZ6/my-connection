@@ -879,7 +879,7 @@ export const en = {
             title: "A new look to close the year",
             date: "2026-12-28",
             description:
-              "Colors with a touch of green, a new font, a message from the developer and happy holidays!",
+              "Colors with a touch of green, a new font and a look back at the year. Happy holidays!",
           },
           "v1.2.0": {
             title: "Know your Wi-Fi",
@@ -1048,15 +1048,11 @@ export const en = {
           "v1.3.0": {
             paragraphs: [
               "This is the last update of 2026, and it brings a new look: colors with a touch of green, to match the signal, and a new font across the whole app.",
-              "About now has a short message from me, telling why My Connection exists.",
-              "This year, My Connection had 28 versions, reached 1.0, got a new home screen and learned to explain every detail of your network. None of that would be as fun without everyone who tested it, sent ideas and followed each version along the way. Thank you, truly.",
+              "It's also a good moment to look back. This year brought 28 versions: the app arrived on Google Play and got an official website, a new home screen with the signal ring and hints, redesigned settings with privacy first, and a new icon. 1.0 came in November, followed by shortcuts on the app icon, the Wi-Fi band and channel, the signal in dBm and explanations for every detail of your network.",
+              "None of that would be as fun without everyone who tested it, sent ideas and followed each version along the way. Thank you, truly.",
               "Happy holidays! I hope 2027 brings you lots of health, joy and a strong signal in every room. See you next year!",
             ],
             highlights: [
-              {
-                type: "features",
-                items: ["A message from the developer in About."],
-              },
               {
                 type: "improvements",
                 items: [

@@ -887,7 +887,7 @@ export const pt = {
             title: "Um visual novo para fechar o ano",
             date: "2026-12-28",
             description:
-              "Cores com um toque de verde, uma fonte nova, uma mensagem do desenvolvedor e boas festas!",
+              "Cores com um toque de verde, uma fonte nova e uma retrospectiva do ano. Boas festas!",
           },
           "v1.2.0": {
             title: "Entenda seu Wi-Fi",
@@ -1056,15 +1056,11 @@ export const pt = {
           "v1.3.0": {
             paragraphs: [
               "Esta é a última atualização de 2026, e ela chega com um visual novo: cores com um toque de verde, que combinam com o sinal, e uma fonte nova em todo o app.",
-              "No Sobre, agora tem uma mensagem minha contando por que o Minha Conexão existe.",
-              "Este ano foram 28 versões, a chegada da 1.0, uma tela inicial nova e explicações para cada detalhe da sua rede. Nada disso teria a mesma graça sem quem testou, mandou ideias e acompanhou cada versão pelo caminho. Muito obrigado, de verdade.",
+              "Também é um bom momento para olhar para trás. Este ano foram 28 versões: o app chegou ao Google Play e ganhou um site oficial, uma tela inicial nova com o anel de sinal e as dicas, Configurações redesenhadas com a privacidade em primeiro lugar e um ícone novo. Em novembro veio a 1.0, e depois os atalhos no ícone do app, a banda e o canal do Wi-Fi, o sinal em dBm e explicações para cada detalhe da sua rede.",
+              "Nada disso teria a mesma graça sem quem testou, mandou ideias e acompanhou cada versão pelo caminho. Muito obrigado, de verdade.",
               "Boas festas! Que 2027 traga muita saúde, alegria e sinal forte em todos os cômodos. Até o ano que vem!",
             ],
             highlights: [
-              {
-                type: "features",
-                items: ["Uma mensagem do desenvolvedor no Sobre."],
-              },
               {
                 type: "improvements",
                 items: [

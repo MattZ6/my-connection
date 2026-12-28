@@ -885,7 +885,7 @@ export const es = {
             title: "Un nuevo aspecto para cerrar el año",
             date: "2026-12-28",
             description:
-              "¡Colores con un toque de verde, una fuente nueva, un mensaje del desarrollador y felices fiestas!",
+              "Colores con un toque de verde, una fuente nueva y un repaso del año. ¡Felices fiestas!",
           },
           "v1.2.0": {
             title: "Entiende tu Wi-Fi",
@@ -1054,15 +1054,11 @@ export const es = {
           "v1.3.0": {
             paragraphs: [
               "Esta es la última actualización de 2026, y llega con un aspecto nuevo: colores con un toque de verde, que combinan con la señal, y una fuente nueva en toda la app.",
-              "En Acerca de ahora hay un mensaje mío que cuenta por qué existe Mi Conexión.",
-              "Este año hubo 28 versiones, llegó la 1.0, una pantalla de inicio nueva y explicaciones para cada detalle de tu red. Nada de eso tendría la misma gracia sin quienes la probaron, enviaron ideas y siguieron cada versión en el camino. Muchas gracias, de verdad.",
+              "También es un buen momento para mirar atrás. Este año hubo 28 versiones: la app llegó a Google Play y estrenó un sitio web oficial, una pantalla de inicio nueva con el anillo de señal y los consejos, una configuración rediseñada con la privacidad primero y un icono nuevo. En noviembre llegó la 1.0, y después los atajos en el icono de la app, la banda y el canal del Wi-Fi, la señal en dBm y explicaciones para cada detalle de tu red.",
+              "Nada de eso tendría la misma gracia sin quienes la probaron, enviaron ideas y siguieron cada versión en el camino. Muchas gracias, de verdad.",
               "¡Felices fiestas! Que 2027 te traiga mucha salud, alegría y buena señal en todas las habitaciones. ¡Nos vemos el año que viene!",
             ],
             highlights: [
-              {
-                type: "features",
-                items: ["Un mensaje del desarrollador en Acerca de."],
-              },
               {
                 type: "improvements",
                 items: [
