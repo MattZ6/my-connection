@@ -19,7 +19,7 @@ export function getStyles(theme: ThemeConfig) {
       alignItems: "flex-start",
     },
     texts: {
-      gap: 4
+      gap: 4,
     },
     title: {
       fontFamily: theme.fontFamily.medium,
