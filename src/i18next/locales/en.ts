@@ -875,6 +875,12 @@ export const en = {
       },
       versions: {
         meta: {
+          "v1.3.0": {
+            title: "A new look to close the year",
+            date: "2026-12-28",
+            description:
+              "Colors with a touch of green, a new font, a message from the developer and happy holidays!",
+          },
           "v1.2.0": {
             title: "Know your Wi-Fi",
             date: "2026-12-23",
@@ -1039,6 +1045,30 @@ export const en = {
           },
         },
         content: {
+          "v1.3.0": {
+            paragraphs: [
+              "This is the last update of 2026, and it brings a new look: colors with a touch of green, to match the signal, and a new font across the whole app.",
+              "About now has a short message from me, telling why My Connection exists.",
+              "In March, My Connection started over as a simple idea. Since then, it has had 28 versions, reached 1.0, got a new home screen and learned to explain every detail of your network. None of that would be as fun without everyone who tested it, sent ideas and followed each version along the way. Thank you, truly.",
+              "Happy holidays! I hope 2027 brings you lots of health, joy and a strong signal in every room. See you next year!",
+              "Have thoughts on the new look? Tell me, I'd love to hear them.",
+            ],
+            highlights: [
+              {
+                type: "features",
+                items: ["A message from the developer in About."],
+              },
+              {
+                type: "improvements",
+                items: [
+                  "New colors with a touch of green, in the light and dark themes.",
+                  "A new font across the app: Google Sans, with Roboto Mono for numbers and codes.",
+                  "The app icon's ring now matches the new colors.",
+                  "The check mark animates when you pick an option in Settings.",
+                ],
+              },
+            ],
+          },
           "v1.2.0": {
             paragraphs: [
               "This version is about understanding your Wi-Fi, not just seeing it.",

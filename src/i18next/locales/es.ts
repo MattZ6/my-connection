@@ -881,6 +881,12 @@ export const es = {
       },
       versions: {
         meta: {
+          "v1.3.0": {
+            title: "Un nuevo aspecto para cerrar el año",
+            date: "2026-12-28",
+            description:
+              "¡Colores con un toque de verde, una fuente nueva, un mensaje del desarrollador y felices fiestas!",
+          },
           "v1.2.0": {
             title: "Entiende tu Wi-Fi",
             date: "2026-12-23",
@@ -1045,6 +1051,30 @@ export const es = {
           },
         },
         content: {
+          "v1.3.0": {
+            paragraphs: [
+              "Esta es la última actualización de 2026, y llega con un aspecto nuevo: colores con un toque de verde, que combinan con la señal, y una fuente nueva en toda la app.",
+              "En Acerca de ahora hay un mensaje mío que cuenta por qué existe Mi Conexión.",
+              "En marzo, Mi Conexión volvió a empezar como una idea simple. Desde entonces hubo 28 versiones, llegó la 1.0, una pantalla de inicio nueva y explicaciones para cada detalle de tu red. Nada de eso tendría la misma gracia sin quienes la probaron, enviaron ideas y siguieron cada versión en el camino. Muchas gracias, de verdad.",
+              "¡Felices fiestas! Que 2027 te traiga mucha salud, alegría y buena señal en todas las habitaciones. ¡Nos vemos el año que viene!",
+              "¿Quieres contarme qué te pareció el nuevo aspecto? Escríbeme, me encantará saberlo.",
+            ],
+            highlights: [
+              {
+                type: "features",
+                items: ["Un mensaje del desarrollador en Acerca de."],
+              },
+              {
+                type: "improvements",
+                items: [
+                  "Colores nuevos con un toque de verde, en los temas claro y oscuro.",
+                  "Fuente nueva en toda la app: Google Sans, con Roboto Mono para números y códigos.",
+                  "El anillo del icono de la app ahora combina con los colores nuevos.",
+                  "La marca de selección se anima al elegir una opción en Configuración.",
+                ],
+              },
+            ],
+          },
           "v1.2.0": {
             paragraphs: [
               "Esta versión trata de entender tu Wi-Fi, y no solo de ver los números.",
