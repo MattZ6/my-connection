@@ -1056,7 +1056,8 @@ export const pt = {
           "v1.3.0": {
             paragraphs: [
               "Esta é a última atualização de 2026, e ela chega com um visual novo: cores com um toque de verde, que combinam com o sinal, e uma fonte nova em todo o app.",
-              "Também é um bom momento para olhar para trás. Este ano foram 28 versões: o app chegou ao Google Play e ganhou um site oficial, uma tela inicial nova com o anel de sinal e as dicas, Configurações redesenhadas com a privacidade em primeiro lugar e um ícone novo. Em novembro veio a 1.0, e depois os atalhos no ícone do app, a banda e o canal do Wi-Fi, o sinal em dBm e explicações para cada detalhe da sua rede.",
+              "Também é um bom momento para olhar para trás: foram 28 versões este ano. O ano começou com o Minha Conexão como uma ideia simples, ver o sinal do Wi-Fi sem complicação. No caminho, ele se preparou para chegar ao Google Play, ganhou um site próprio e, em novembro, uma tela inicial toda nova, com o anel de sinal e as dicas. Logo depois vieram as Configurações redesenhadas, com a privacidade como princípio, um ícone novo e, enfim, a 1.0.",
+              "Em dezembro, o foco foi ir além dos números: atalhos no ícone do app, a banda e o canal do Wi-Fi, o sinal em dBm e explicações para cada detalhe, para você entender o que a sua rede está dizendo. E, para fechar, o visual que você está vendo agora.",
               "Nada disso teria a mesma graça sem quem testou, mandou ideias e acompanhou cada versão pelo caminho. Muito obrigado, de verdade.",
               "Boas festas! Que 2027 traga muita saúde, alegria e sinal forte em todos os cômodos. Até o ano que vem!",
             ],
