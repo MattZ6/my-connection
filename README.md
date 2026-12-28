@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./.github/docs/logo.jpg" alt="" width="96" height="96" />
+<img src="./.github/docs/logo.png" alt="" width="96" height="96" />
 
 # My Connection
 
@@ -17,12 +17,31 @@ Find your best Wi-Fi signal.
 
 My Connection is an Android app that shows how good your connection is right now, in plain language. Walk around the house and watch the signal change to find the spot that works best.
 
-- **Signal at a glance:** strength as a percentage and a label (Excellent, Good, Fair, Weak).
-- **Live updates:** refreshes on its own, at an interval you choose.
-- **Details when you want them:** link speed, SSID, BSSID, frequency and IP, ready to copy.
-- **Any connection:** Wi-Fi, cellular, Ethernet, VPN and more, showing only what applies.
-- **Private by default:** no account, no tracking. Crash reports are off unless you turn them on.
+### Signal at a glance
+
+- **Live signal ring** with clear levels, from Excellent to Weak.
+- **Signal in dBm**, with what's ideal for video calls and streaming.
+- **Helpful hints** when the signal is weak or something looks off.
+- **Refreshes at your pace**, from every 5 seconds to every minute.
+
+### Every detail of your network
+
+- **Wi-Fi:** network name (SSID), BSSID, security, Wi-Fi standard (Wi-Fi 5, 6, 6E or 7), band and channel.
+- **Speed:** Wi-Fi link speed for download and upload.
+- **Network:** IP address, subnet mask and properties like metered connections.
+- **Explained and ready to copy:** tap a detail to see what it means, or to copy the network name, BSSID or IP.
+- **Any connection:** Wi-Fi, mobile data, Ethernet and VPN, showing only what applies.
+
+### Made to feel good
+
+- **Light and dark themes**, plus Android Dynamic Colors (Material You).
+- **App shortcuts** on the icon for details, updates, what's new and feedback.
+- **What's new in each version**, right in the app.
 - **Your language:** English, Portuguese and Spanish.
+
+### Private by design
+
+No account, no ads, and your network data stays on your device. Crash reports are optional and off by default.
 
 Android asks for location permission to reveal the Wi-Fi name (SSID and BSSID). The app uses it only for that, and your location is never stored or shared.
 
