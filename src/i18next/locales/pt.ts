@@ -1057,9 +1057,8 @@ export const pt = {
             paragraphs: [
               "Esta é a última atualização de 2026, e ela chega com um visual novo: cores com um toque de verde, que combinam com o sinal, e uma fonte nova em todo o app.",
               "No Sobre, agora tem uma mensagem minha contando por que o Minha Conexão existe.",
-              "Em março, o Minha Conexão recomeçou como uma ideia simples. De lá pra cá foram 28 versões, a chegada da 1.0, uma tela inicial nova e explicações para cada detalhe da sua rede. Nada disso teria a mesma graça sem quem testou, mandou ideias e acompanhou cada versão pelo caminho. Muito obrigado, de verdade.",
+              "Este ano foram 28 versões, a chegada da 1.0, uma tela inicial nova e explicações para cada detalhe da sua rede. Nada disso teria a mesma graça sem quem testou, mandou ideias e acompanhou cada versão pelo caminho. Muito obrigado, de verdade.",
               "Boas festas! Que 2027 traga muita saúde, alegria e sinal forte em todos os cômodos. Até o ano que vem!",
-              "Quer contar o que achou do visual novo? Me manda uma mensagem, vou adorar saber.",
             ],
             highlights: [
               {

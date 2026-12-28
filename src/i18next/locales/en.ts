@@ -1049,9 +1049,8 @@ export const en = {
             paragraphs: [
               "This is the last update of 2026, and it brings a new look: colors with a touch of green, to match the signal, and a new font across the whole app.",
               "About now has a short message from me, telling why My Connection exists.",
-              "In March, My Connection started over as a simple idea. Since then, it has had 28 versions, reached 1.0, got a new home screen and learned to explain every detail of your network. None of that would be as fun without everyone who tested it, sent ideas and followed each version along the way. Thank you, truly.",
+              "This year, My Connection had 28 versions, reached 1.0, got a new home screen and learned to explain every detail of your network. None of that would be as fun without everyone who tested it, sent ideas and followed each version along the way. Thank you, truly.",
               "Happy holidays! I hope 2027 brings you lots of health, joy and a strong signal in every room. See you next year!",
-              "Have thoughts on the new look? Tell me, I'd love to hear them.",
             ],
             highlights: [
               {
