@@ -881,6 +881,12 @@ export const es = {
       },
       versions: {
         meta: {
+          "v1.3.0": {
+            title: "Un nuevo aspecto para cerrar el año",
+            date: "2026-12-28",
+            description:
+              "Colores con un toque de verde, una fuente nueva y un repaso del año. ¡Felices fiestas!",
+          },
           "v1.2.0": {
             title: "Entiende tu Wi-Fi",
             date: "2026-12-23",
@@ -1045,6 +1051,26 @@ export const es = {
           },
         },
         content: {
+          "v1.3.0": {
+            paragraphs: [
+              "Esta es la última actualización de 2026, y llega con un aspecto nuevo: colores con un toque de verde, que combinan con la señal, y una fuente nueva en toda la app.",
+              "También es un buen momento para mirar atrás: este año hubo 28 versiones. El año empezó con Mi Conexión como una idea simple, ver la señal del Wi-Fi sin complicaciones. En el camino, se preparó para llegar a Google Play, estrenó su propio sitio web y, en noviembre, una pantalla de inicio completamente nueva, con el anillo de señal y los consejos. Justo después llegaron la configuración rediseñada, con la privacidad como principio, un icono nuevo y, por fin, la 1.0.",
+              "En diciembre, el foco fue ir más allá de los números: atajos en el icono de la app, la banda y el canal del Wi-Fi, la señal en dBm y explicaciones para cada detalle, para que entiendas lo que tu red te está diciendo. Y, para cerrar, el aspecto que estás viendo ahora.",
+              "Nada de eso tendría la misma gracia sin quienes la probaron, enviaron ideas y siguieron cada versión en el camino. Muchas gracias, de verdad.",
+              "¡Felices fiestas! Que 2027 te traiga mucha salud, alegría y buena señal en todas las habitaciones. ¡Nos vemos el año que viene!",
+            ],
+            highlights: [
+              {
+                type: "improvements",
+                items: [
+                  "Colores nuevos con un toque de verde, en los temas claro y oscuro.",
+                  "Fuente nueva en toda la app: Google Sans, con Roboto Mono para números y códigos.",
+                  "El anillo del icono de la app ahora combina con los colores nuevos.",
+                  "La marca de selección se anima al elegir una opción en Configuración.",
+                ],
+              },
+            ],
+          },
           "v1.2.0": {
             paragraphs: [
               "Esta versión trata de entender tu Wi-Fi, y no solo de ver los números.",

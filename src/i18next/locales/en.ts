@@ -875,6 +875,12 @@ export const en = {
       },
       versions: {
         meta: {
+          "v1.3.0": {
+            title: "A new look to close the year",
+            date: "2026-12-28",
+            description:
+              "Colors with a touch of green, a new font and a look back at the year. Happy holidays!",
+          },
           "v1.2.0": {
             title: "Know your Wi-Fi",
             date: "2026-12-23",
@@ -1039,6 +1045,26 @@ export const en = {
           },
         },
         content: {
+          "v1.3.0": {
+            paragraphs: [
+              "This is the last update of 2026, and it brings a new look: colors with a touch of green, to match the signal, and a new font across the whole app.",
+              "It's also a good moment to look back: there were 28 versions this year. The year began with My Connection as a simple idea, seeing your Wi-Fi signal without the fuss. Along the way, it got ready for Google Play, got its own website and, in November, a brand new home screen with the signal ring and hints. Right after came redesigned settings, with privacy as a principle, a new icon and, at last, 1.0.",
+              "In December, the focus was going beyond the numbers: shortcuts on the app icon, the Wi-Fi band and channel, the signal in dBm and explanations for every detail, so you can understand what your network is telling you. And, to close it out, the look you're seeing now.",
+              "None of that would be as fun without everyone who tested it, sent ideas and followed each version along the way. Thank you, truly.",
+              "Happy holidays! I hope 2027 brings you lots of health, joy and a strong signal in every room. See you next year!",
+            ],
+            highlights: [
+              {
+                type: "improvements",
+                items: [
+                  "New colors with a touch of green, in the light and dark themes.",
+                  "A new font across the app: Google Sans, with Roboto Mono for numbers and codes.",
+                  "The app icon's ring now matches the new colors.",
+                  "The check mark animates when you pick an option in Settings.",
+                ],
+              },
+            ],
+          },
           "v1.2.0": {
             paragraphs: [
               "This version is about understanding your Wi-Fi, not just seeing it.",

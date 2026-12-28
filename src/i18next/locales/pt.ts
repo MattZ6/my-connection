@@ -883,6 +883,12 @@ export const pt = {
       },
       versions: {
         meta: {
+          "v1.3.0": {
+            title: "Um visual novo para fechar o ano",
+            date: "2026-12-28",
+            description:
+              "Cores com um toque de verde, uma fonte nova e uma retrospectiva do ano. Boas festas!",
+          },
           "v1.2.0": {
             title: "Entenda seu Wi-Fi",
             date: "2026-12-23",
@@ -1047,6 +1053,26 @@ export const pt = {
           },
         },
         content: {
+          "v1.3.0": {
+            paragraphs: [
+              "Esta é a última atualização de 2026, e ela chega com um visual novo: cores com um toque de verde, que combinam com o sinal, e uma fonte nova em todo o app.",
+              "Também é um bom momento para olhar para trás: foram 28 versões este ano. O ano começou com o Minha Conexão como uma ideia simples, ver o sinal do Wi-Fi sem complicação. No caminho, ele se preparou para chegar ao Google Play, ganhou um site próprio e, em novembro, uma tela inicial toda nova, com o anel de sinal e as dicas. Logo depois vieram as Configurações redesenhadas, com a privacidade como princípio, um ícone novo e, enfim, a 1.0.",
+              "Em dezembro, o foco foi ir além dos números: atalhos no ícone do app, a banda e o canal do Wi-Fi, o sinal em dBm e explicações para cada detalhe, para você entender o que a sua rede está dizendo. E, para fechar, o visual que você está vendo agora.",
+              "Nada disso teria a mesma graça sem quem testou, mandou ideias e acompanhou cada versão pelo caminho. Muito obrigado, de verdade.",
+              "Boas festas! Que 2027 traga muita saúde, alegria e sinal forte em todos os cômodos. Até o ano que vem!",
+            ],
+            highlights: [
+              {
+                type: "improvements",
+                items: [
+                  "Cores novas com um toque de verde, nos temas claro e escuro.",
+                  "Fonte nova em todo o app: Google Sans, com Roboto Mono para números e códigos.",
+                  "O anel do ícone do app agora combina com as cores novas.",
+                  "O check anima quando você escolhe uma opção nas Configurações.",
+                ],
+              },
+            ],
+          },
           "v1.2.0": {
             paragraphs: [
               "Esta versão é sobre entender o seu Wi-Fi, e não só ver os números.",
