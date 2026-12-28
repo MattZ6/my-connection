@@ -37,7 +37,7 @@ export function getStyles(theme: ThemeConfig) {
       fontFamily: theme.fontFamily.regular,
       fontSize: theme.fontSizes.body.fontSize,
       lineHeight: theme.fontSizes.body.lineHeight,
-      color: theme.colors.content.base,
+      color: theme.colors.content.muted,
     },
     byline: {
       flexDirection: "row",

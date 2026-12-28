@@ -18,7 +18,9 @@ export function getStyles(theme: ThemeConfig) {
       gap: 12,
       alignItems: "flex-start",
     },
-    texts: {},
+    texts: {
+      gap: 4
+    },
     title: {
       fontFamily: theme.fontFamily.medium,
       fontSize: theme.fontSizes.body.fontSize,
@@ -28,7 +30,6 @@ export function getStyles(theme: ThemeConfig) {
     message: {
       fontFamily: theme.fontFamily.regular,
       fontSize: theme.fontSizes.bodySmall.fontSize,
-      lineHeight: theme.fontSizes.bodySmall.lineHeight,
       color: theme.colors.content.muted,
     },
     actions: {
