@@ -11,7 +11,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { AppState } from "react-native";
+
+import { useIsAppActive } from "@/hooks/use-is-app-active";
 
 import { getWifiDetails, type WifiDetails } from "@/libs/wifi-details";
 
@@ -39,8 +40,9 @@ export function NetworkUpdatesProvider({
 }: NetworkUpdatesProviderTypes.Props) {
   const isRefreshingRef = useRef(false);
 
-  const [appState, setAppState] = useState(AppState.currentState);
-  const appStateRef = useRef(AppState.currentState);
+  const isAppActive = useIsAppActive();
+  const isAppActiveRef = useRef(isAppActive);
+  isAppActiveRef.current = isAppActive;
 
   const [netInfo, setNetInfo] = useState<NetInfoState | null>(null);
   const [wifiDetails, setWifiDetails] = useState<WifiDetails | null>(null);
@@ -125,41 +127,35 @@ export function NetworkUpdatesProvider({
   }, [refresh]);
 
   useEffect(() => {
-    if (appState !== "active" || !automaticUpdatesOn) {
+    // Nothing runs while the app is away (readings there are ignored too).
+    if (!isAppActive) {
       return;
     }
 
+    // Coming back to the app (even with automatic updates off) or changing
+    // the update settings reads right away, so the screen is never stale.
     safeRefresh();
 
+    if (!automaticUpdatesOn) {
+      return;
+    }
+
     const intervalDuration = mapUpdateFrequencyToMilliseconds(updateFrequency);
-
-    const intervalId = setInterval(() => {
-      if (appStateRef.current !== "active") {
-        return;
-      }
-
-      safeRefresh();
-    }, intervalDuration);
+    const intervalId = setInterval(safeRefresh, intervalDuration);
 
     return () => clearInterval(intervalId);
-  }, [automaticUpdatesOn, updateFrequency, safeRefresh, appState]);
-
-  useEffect(() => {
-    const changeSubscription = AppState.addEventListener(
-      "change",
-      (nextState) => {
-        setAppState(nextState);
-        appStateRef.current = nextState;
-      },
-    );
-
-    return () => changeSubscription.remove();
-  }, []);
+  }, [automaticUpdatesOn, updateFrequency, safeRefresh, isAppActive]);
 
   useEffect(() => {
     // Every NetInfo reading (refreshes included) also reads the Wi-Fi details
     // NetInfo does not share, so both always describe the same moment.
     const unsubscribe = NetInfo.addEventListener(async (state) => {
+      // Network changes still arrive while the app is away. They are skipped
+      // (no Wi-Fi details read, no re-render): coming back reads again.
+      if (!isAppActiveRef.current) {
+        return;
+      }
+
       const readId = ++readIdRef.current;
 
       const details =
