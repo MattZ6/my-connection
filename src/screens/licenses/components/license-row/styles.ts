@@ -33,6 +33,7 @@ export function getStyles(theme: ThemeConfig) {
     version: {
       fontFamily: theme.fontFamily.mono.regular,
       fontSize: theme.fontSizes.label.fontSize,
+      color: theme.colors.content.muted,
     },
     icon: {
       tintColor: theme.colors.content.muted,

@@ -41,17 +41,10 @@ export function LicenseRow({ name, version, licenses, onPress }: Props) {
         <Text style={styles.name}>
           {scope ? <Text style={styles.scope}>{scope}/</Text> : null}
           {packageName}
+          {version ? <Text style={styles.version}> {version}</Text> : null}
         </Text>
 
-        <Text style={styles.details}>
-          {version ? (
-            <>
-              <Text style={styles.version}>{version}</Text>
-              {" · "}
-            </>
-          ) : null}
-          {licenses}
-        </Text>
+        <Text style={styles.details}>{licenses}</Text>
       </View>
 
       <SymbolView
