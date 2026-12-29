@@ -24,6 +24,10 @@ export function LicenseRow({ name, version, licenses, onPress }: Props) {
 
   const details = [version, licenses].filter(Boolean).join(" · ");
 
+  const scopeSeparator = name.startsWith("@") ? name.indexOf("/") : -1;
+  const scope = scopeSeparator > 0 ? name.substring(0, scopeSeparator) : null;
+  const packageName = scope ? name.substring(scopeSeparator + 1) : name;
+
   return (
     <Pressable
       android_disableSound
@@ -34,8 +38,20 @@ export function LicenseRow({ name, version, licenses, onPress }: Props) {
       style={styles.container}
     >
       <View style={styles.content}>
-        <Text style={styles.name}>{name}</Text>
-        <Text style={styles.details}>{details}</Text>
+        <Text style={styles.name}>
+          {scope ? <Text style={styles.scope}>{scope}/</Text> : null}
+          {packageName}
+        </Text>
+
+        <Text style={styles.details}>
+          {version ? (
+            <>
+              <Text style={styles.version}>{version}</Text>
+              {" · "}
+            </>
+          ) : null}
+          {licenses}
+        </Text>
       </View>
 
       <SymbolView
