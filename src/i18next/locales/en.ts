@@ -695,7 +695,6 @@ export const en = {
 
     licenses: {
       meta: { title: "Licenses" },
-      description: "{{count}} open source packages make {{app_name}} possible.",
     },
 
     about: {

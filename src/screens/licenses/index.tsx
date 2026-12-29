@@ -2,7 +2,6 @@ import { LegendList } from "@legendapp/list/react-native";
 import { Link, Stack } from "expo-router";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { Text } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import licenses from "@/assets/licenses.json";
@@ -14,8 +13,6 @@ import {
 
 import { useStyles } from "@/hooks/use-styles";
 import { useTheme } from "@/hooks/use-theme";
-
-import { environment } from "@/utils/environment";
 
 import { LicenseRow } from "./components/license-row";
 
@@ -101,15 +98,6 @@ export function LicensesScreen() {
         renderItem={renderItem}
         estimatedItemSize={72}
         ItemSeparatorComponent={SettingsSectionDivider}
-        ListHeaderComponent={
-          <Text style={styles.description}>
-            {t("licenses.description", {
-              count: parsedLicenses.length,
-              app_name: t(`app.${environment}.name`),
-            })}
-          </Text>
-        }
-        ListHeaderComponentStyle={styles.header}
         contentInsetAdjustmentBehavior="automatic"
         fadingEdgeLength={32}
         style={styles.container}
