@@ -1,7 +1,7 @@
 import { Stack } from "expo-router";
 import { useLayoutEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Platform, ScrollView } from "react-native";
+import { ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useLastVersionViewed } from "@/hooks/use-last-version-viewed";
@@ -70,10 +70,7 @@ export function VersionScreen({ version }: Props) {
       <Stack.Screen.BackButton displayMode="minimal" />
       <Stack.Screen.Title
         style={{
-          fontFamily: Platform.select({
-            android: fontFamily.medium,
-            ios: fontFamily.semiBold,
-          }),
+          fontFamily: fontFamily.medium,
           color: colors.content.base.toString(),
         }}
       >

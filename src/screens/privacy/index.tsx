@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { Platform, ScrollView } from "react-native";
+import { ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useStyles } from "@/hooks/use-styles";
@@ -21,10 +21,7 @@ export function PrivacyScreen() {
       <Stack.Screen.BackButton displayMode="minimal" />
       <Stack.Screen.Title
         style={{
-          fontFamily: Platform.select({
-            android: fontFamily.semiBold,
-            ios: fontFamily.semiBold,
-          }),
+          fontFamily: fontFamily.medium,
           color: colors.content.base.toString(),
         }}
       >
