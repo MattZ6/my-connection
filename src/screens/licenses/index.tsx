@@ -2,7 +2,7 @@ import { LegendList } from "@legendapp/list/react-native";
 import { Link, Stack } from "expo-router";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { Platform, Text } from "react-native";
+import { Text } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import licenses from "@/assets/licenses.json";
@@ -88,10 +88,7 @@ export function LicensesScreen() {
       <Stack.Screen.BackButton displayMode="minimal" />
       <Stack.Screen.Title
         style={{
-          fontFamily: Platform.select({
-            android: fontFamily.medium,
-            ios: fontFamily.semiBold,
-          }),
+          fontFamily: fontFamily.medium,
           color: colors.content.base.toString(),
         }}
       >

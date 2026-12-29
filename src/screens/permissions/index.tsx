@@ -2,7 +2,7 @@ import { Stack } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { Platform, ScrollView, Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useHaptics } from "@/hooks/use-haptics";
@@ -66,10 +66,7 @@ export function PermissionsScreen() {
       <Stack.Screen.BackButton displayMode="minimal" />
       <Stack.Screen.Title
         style={{
-          fontFamily: Platform.select({
-            android: fontFamily.semiBold,
-            ios: fontFamily.semiBold,
-          }),
+          fontFamily: fontFamily.medium,
           color: colors.content.base.toString(),
         }}
       >

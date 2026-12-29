@@ -2,7 +2,7 @@ import { LegendList } from "@legendapp/list/react-native";
 import { Stack, useRouter } from "expo-router";
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Platform, View } from "react-native";
+import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import {
@@ -87,10 +87,7 @@ export function ChangelogScreen() {
       <Stack.Screen.BackButton displayMode="minimal" />
       <Stack.Screen.Title
         style={{
-          fontFamily: Platform.select({
-            android: fontFamily.medium,
-            ios: fontFamily.semiBold,
-          }),
+          fontFamily: fontFamily.medium,
           color: colors.content.base.toString(),
         }}
       >
