@@ -21,9 +21,6 @@ export function getStyles(theme: ThemeConfig) {
       lineHeight: theme.fontSizes.body.lineHeight,
       color: theme.colors.content.base,
     },
-    scope: {
-      color: theme.colors.content.muted,
-    },
     details: {
       fontFamily: theme.fontFamily.regular,
       fontSize: theme.fontSizes.bodySmall.fontSize,

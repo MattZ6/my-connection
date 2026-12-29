@@ -12,6 +12,11 @@ import { androidRippleConfig } from "@/theme/android-ripple";
 
 import { getStyles } from "./styles";
 
+/** "MIT AND OFL-1.1" → "MIT + OFL-1.1", same as the website. */
+function formatLicenses(value: string) {
+  return value.replace(/\s+AND\s+/g, " + ").replace(/^\((.*)\)$/, "$1");
+}
+
 type Props = {
   name: string;
   version: string | null;
@@ -22,11 +27,7 @@ type Props = {
 export function LicenseRow({ name, version, licenses, onPress }: Props) {
   const styles = useStyles(getStyles);
 
-  const details = [version, licenses].filter(Boolean).join(" · ");
-
-  const scopeSeparator = name.startsWith("@") ? name.indexOf("/") : -1;
-  const scope = scopeSeparator > 0 ? name.substring(0, scopeSeparator) : null;
-  const packageName = scope ? name.substring(scopeSeparator + 1) : name;
+  const details = [version, formatLicenses(licenses)].filter(Boolean).join(" · ");
 
   return (
     <Pressable
@@ -39,12 +40,11 @@ export function LicenseRow({ name, version, licenses, onPress }: Props) {
     >
       <View style={styles.content}>
         <Text style={styles.name}>
-          {scope ? <Text style={styles.scope}>{scope}/</Text> : null}
-          {packageName}
+          {name}
           {version ? <Text style={styles.version}> {version}</Text> : null}
         </Text>
 
-        <Text style={styles.details}>{licenses}</Text>
+        <Text style={styles.details}>{formatLicenses(licenses)}</Text>
       </View>
 
       <SymbolView
