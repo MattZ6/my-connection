@@ -46,6 +46,14 @@ export const HapticsService = {
   performSuccessFeedback: () => {
     perform(AndroidHaptics.Confirm, AndroidHaptics.Virtual_Key);
   },
+  /** The connection dropped: a single soft tick, it is not the user's fault. */
+  performConnectionLostFeedback: () => {
+    perform(AndroidHaptics.Clock_Tick, AndroidHaptics.Clock_Tick);
+  },
+  /** The connection came back. */
+  performConnectionBackFeedback: () => {
+    perform(AndroidHaptics.Confirm, AndroidHaptics.Virtual_Key);
+  },
   /** Something the user asked for did not work. */
   performFailureFeedback: () => {
     perform(AndroidHaptics.Reject, AndroidHaptics.Long_Press);
