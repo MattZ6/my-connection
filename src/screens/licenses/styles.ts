@@ -14,14 +14,5 @@ export function getStyles(theme: ThemeConfig, insets: EdgeInsets) {
       paddingBottom: insets.bottom + 24,
       paddingHorizontal: 16,
     },
-    header: {
-      paddingBottom: 24,
-    },
-    description: {
-      paddingHorizontal: 4,
-      fontFamily: theme.fontFamily.regular,
-      fontSize: theme.fontSizes.bodySmall.fontSize,
-      color: theme.colors.content.muted,
-    },
   });
 }

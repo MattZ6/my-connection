@@ -14,18 +14,22 @@ export function getStyles(theme: ThemeConfig) {
     },
     content: {
       flex: 1,
-      gap: 2,
     },
     name: {
-      fontFamily: theme.fontFamily.mono.regular,
-      fontSize: theme.fontSizes.bodySmall.fontSize,
-      lineHeight: theme.fontSizes.bodySmall.lineHeight,
+      fontFamily: theme.fontFamily.regular,
+      fontSize: theme.fontSizes.body.fontSize,
+      lineHeight: theme.fontSizes.body.lineHeight,
       color: theme.colors.content.base,
     },
     details: {
       fontFamily: theme.fontFamily.regular,
       fontSize: theme.fontSizes.bodySmall.fontSize,
       lineHeight: theme.fontSizes.bodySmall.lineHeight,
+      color: theme.colors.content.muted,
+    },
+    version: {
+      fontFamily: theme.fontFamily.mono.regular,
+      fontSize: theme.fontSizes.label.fontSize,
       color: theme.colors.content.muted,
     },
     icon: {
