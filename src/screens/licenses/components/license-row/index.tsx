@@ -27,7 +27,9 @@ type Props = {
 export function LicenseRow({ name, version, licenses, onPress }: Props) {
   const styles = useStyles(getStyles);
 
-  const details = [version, formatLicenses(licenses)].filter(Boolean).join(" · ");
+  const details = [version, formatLicenses(licenses)]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <Pressable
