@@ -35,6 +35,7 @@ Before opening a pull request, run the same checks as CI:
 ```bash
 bun typecheck
 bun lint:ci
+bun run test
 bunx expo-doctor
 ```
 
