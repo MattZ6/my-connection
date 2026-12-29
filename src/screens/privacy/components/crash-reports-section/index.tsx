@@ -11,12 +11,12 @@ export function CrashReportsSection() {
     keyPrefix: "privacy.sections.crash_reports",
   });
   const { crashReportsEnabled, toggleCrashReports } = usePreferences();
-  const { performSelectFeedback } = useHaptics();
+  const { performToggleFeedback } = useHaptics();
 
   const handleToggleCrashReports = useCallback(() => {
-    performSelectFeedback();
+    performToggleFeedback(!crashReportsEnabled);
     toggleCrashReports();
-  }, [performSelectFeedback, toggleCrashReports]);
+  }, [crashReportsEnabled, performToggleFeedback, toggleCrashReports]);
 
   return (
     <SettingsSection title={t("title")}>
@@ -27,7 +27,6 @@ export function CrashReportsSection() {
         trailing="none"
         control={<Switch value={crashReportsEnabled} />}
         onPress={handleToggleCrashReports}
-        silent
       />
     </SettingsSection>
   );

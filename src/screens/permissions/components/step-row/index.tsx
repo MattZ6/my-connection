@@ -1,7 +1,6 @@
 import { SymbolView } from "expo-symbols";
 import { Pressable, Text, View } from "react-native";
 
-import { useHaptics } from "@/hooks/use-haptics";
 import { useStyles } from "@/hooks/use-styles";
 
 import { androidRippleConfig } from "@/theme/android-ripple";
@@ -28,13 +27,6 @@ export function StepRow({
   onAction,
 }: Props) {
   const styles = useStyles(getStyles);
-  const { performTapFeedback } = useHaptics();
-
-  const handleAction = () => {
-    performTapFeedback();
-    onAction?.();
-  };
-
   return (
     <View style={[styles.container, state === "locked" && styles.locked]}>
       {state === "done" ? (
@@ -72,7 +64,7 @@ export function StepRow({
 
       {state === "active" && !!actionTitle && !!onAction && (
         <Pressable
-          onPress={handleAction}
+          onPress={onAction}
           android_disableSound
           android_ripple={androidRippleConfig}
           accessibilityRole="button"

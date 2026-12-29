@@ -34,10 +34,14 @@ export function ThemeSection() {
 
   const handleSelect = useCallback(
     (option: ThemeOption) => {
+      if (option === theme) {
+        return;
+      }
+
       performSelectFeedback();
       changeTheme(option);
     },
-    [changeTheme, performSelectFeedback],
+    [theme, changeTheme, performSelectFeedback],
   );
 
   return (
@@ -54,7 +58,6 @@ export function ThemeSection() {
           control={<SelectionCheck isSelected={theme === value} />}
           selected={theme === value}
           onPress={() => handleSelect(value)}
-          silent
         />
       ))}
     </SettingsSection>

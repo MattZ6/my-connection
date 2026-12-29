@@ -7,7 +7,6 @@ import Animated, {
   LinearTransition,
 } from "react-native-reanimated";
 
-import { useHaptics } from "@/hooks/use-haptics";
 import { useStyles } from "@/hooks/use-styles";
 import { useTheme } from "@/hooks/use-theme";
 
@@ -47,7 +46,6 @@ const ACTION_HANDLERS: Record<HintAction, () => void> = {
 export function HintCard({ hint, onDismiss, onLearnMore }: Props) {
   const theme = useTheme();
   const styles = useStyles(getStyles);
-  const { performTapFeedback } = useHaptics();
   const { t } = useTranslation("translation", {
     keyPrefix: "home.hints",
   });
@@ -61,18 +59,7 @@ export function HintCard({ hint, onDismiss, onLearnMore }: Props) {
       return;
     }
 
-    performTapFeedback();
     ACTION_HANDLERS[hint.action]();
-  };
-
-  const handleLearnMore = () => {
-    performTapFeedback();
-    onLearnMore?.();
-  };
-
-  const handleDismiss = () => {
-    performTapFeedback();
-    onDismiss();
   };
 
   return (
@@ -115,7 +102,7 @@ export function HintCard({ hint, onDismiss, onLearnMore }: Props) {
                 <Pressable
                   style={styles.learnMore}
                   android_ripple={androidRippleConfig}
-                  onPress={handleLearnMore}
+                  onPress={onLearnMore}
                   accessibilityRole="button"
                 >
                   <Text style={styles.learnMoreLabel}>
@@ -132,7 +119,7 @@ export function HintCard({ hint, onDismiss, onLearnMore }: Props) {
         <Pressable
           style={styles.dismiss}
           hitSlop={8}
-          onPress={handleDismiss}
+          onPress={onDismiss}
           accessibilityRole="button"
           accessibilityLabel={t("dismiss")}
         >

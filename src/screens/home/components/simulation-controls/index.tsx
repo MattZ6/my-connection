@@ -23,7 +23,7 @@ import { getStyles } from "./styles";
 export function SimulationControls() {
   const styles = useStyles(getStyles);
   const router = useRouter();
-  const { performTapFeedback, performSelectFeedback } = useHaptics();
+  const { performSelectFeedback } = useHaptics();
   const { simulation, changeSimulation } = useNetworkUpdates();
   const { t } = useTranslation();
 
@@ -37,7 +37,6 @@ export function SimulationControls() {
   };
 
   const handleOpenList = () => {
-    performTapFeedback();
     router.navigate("/settings/network-simulation");
   };
 

@@ -25,10 +25,9 @@ export function StatusSection() {
   });
   const { lastUpdated } = useNetworkUpdates();
   const seconds = useElapsedSeconds(lastUpdated);
-  const { performTapFeedback, notifySuccess, notifyFailure } = useHaptics();
+  const { notifySuccess, notifyFailure } = useHaptics();
 
   const { isRefreshing, refresh, animatedStyle } = useAnimatedNetworkUpdates({
-    onBefore: performTapFeedback,
     onSuccess: notifySuccess,
     onFailure: notifyFailure,
   });

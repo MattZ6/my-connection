@@ -1,5 +1,4 @@
 import { SymbolView } from "expo-symbols";
-import { useCallback } from "react";
 import {
   type GestureResponderEvent,
   Pressable,
@@ -7,7 +6,6 @@ import {
   View,
 } from "react-native";
 
-import { useHaptics } from "@/hooks/use-haptics";
 import { useStyles } from "@/hooks/use-styles";
 
 import { androidRippleConfig } from "@/theme/android-ripple";
@@ -23,15 +21,6 @@ type Props = {
 
 export function LicenseRow({ name, version, licenses, onPress }: Props) {
   const styles = useStyles(getStyles);
-  const { performTapFeedback } = useHaptics();
-
-  const handlePress = useCallback(
-    (event: GestureResponderEvent) => {
-      performTapFeedback();
-      onPress?.(event);
-    },
-    [onPress, performTapFeedback],
-  );
 
   const details = [version, licenses].filter(Boolean).join(" · ");
 
@@ -41,7 +30,7 @@ export function LicenseRow({ name, version, licenses, onPress }: Props) {
       android_ripple={androidRippleConfig}
       accessibilityRole="link"
       accessibilityLabel={`${name}, ${details}`}
-      onPress={handlePress}
+      onPress={onPress ?? undefined}
       style={styles.container}
     >
       <View style={styles.content}>

@@ -18,12 +18,12 @@ export function AutomaticUpdatesSection({ onOpenFrequency }: Props) {
   });
   const { automaticUpdatesOn, toggleAutomaticUpdates, updateFrequency } =
     useNetworkUpdates();
-  const { performSelectFeedback } = useHaptics();
+  const { performToggleFeedback } = useHaptics();
 
   const handleToggle = useCallback(() => {
-    performSelectFeedback();
+    performToggleFeedback(!automaticUpdatesOn);
     toggleAutomaticUpdates();
-  }, [performSelectFeedback, toggleAutomaticUpdates]);
+  }, [automaticUpdatesOn, performToggleFeedback, toggleAutomaticUpdates]);
 
   return (
     <SettingsSection title={t("title")}>
@@ -34,7 +34,6 @@ export function AutomaticUpdatesSection({ onOpenFrequency }: Props) {
         trailing="none"
         control={<Switch value={automaticUpdatesOn} />}
         onPress={handleToggle}
-        silent
       />
 
       <SettingsRow

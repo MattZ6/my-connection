@@ -42,7 +42,7 @@ export function useNetworkNameRequest() {
     refreshStatus,
   } = useLocation();
   const { refresh } = useNetworkUpdates();
-  const { performTapFeedback } = useHaptics();
+  const { notifySuccess } = useHaptics();
   const { t } = useTranslation("translation", {
     keyPrefix: "home.network_name.handling",
   });
@@ -53,21 +53,18 @@ export function useNetworkNameRequest() {
   }, []);
 
   const handleRequestPermission = useCallback(() => {
-    performTapFeedback();
     requestPermission();
-  }, [performTapFeedback, requestPermission]);
+  }, [requestPermission]);
 
   const handleOpenAppSettings = useCallback(() => {
-    performTapFeedback();
     LocationUtils.openAppSettings();
     close();
-  }, [close, performTapFeedback]);
+  }, [close]);
 
   const handleOpenLocationSettings = useCallback(() => {
-    performTapFeedback();
     LocationUtils.openDeviceLocationSettings();
     close();
-  }, [close, performTapFeedback]);
+  }, [close]);
 
   const stepKey = getMissingStep({
     permission,
@@ -132,8 +129,6 @@ export function useNetworkNameRequest() {
   const sheet = isOpen ? (step ?? lastSheetRef.current) : null;
 
   const request = useCallback(async () => {
-    performTapFeedback();
-
     // The state may be stale: location can be turned on from the quick
     // settings without the app noticing, so read it again before choosing.
     const status = await refreshStatus();
@@ -145,14 +140,16 @@ export function useNetworkNameRequest() {
     }
 
     refresh();
-  }, [stepKey, performTapFeedback, refresh, refreshStatus]);
+  }, [stepKey, refresh, refreshStatus]);
 
   // Everything is granted now: close the sheet and read the network again.
+  // The user went through the steps to get here, so it is worth a confirm.
   useEffect(() => {
     if (isOpen && !step) {
+      notifySuccess();
       close().then(refresh);
     }
-  }, [isOpen, step, close, refresh]);
+  }, [isOpen, step, close, refresh, notifySuccess]);
 
   return { sheet, sheetRef, request, close };
 }
