@@ -19,6 +19,10 @@ export function LanguageSection() {
 
   const handleSelect = useCallback(
     (language: string) => {
+      if (language === i18n.language) {
+        return;
+      }
+
       performSelectFeedback();
       SettingsRepository.saveLanguage(language);
       i18n.changeLanguage(language);
@@ -41,7 +45,6 @@ export function LanguageSection() {
             control={<SelectionCheck isSelected={isSelected} />}
             selected={isSelected}
             onPress={() => handleSelect(language)}
-            silent
           />
         );
       })}

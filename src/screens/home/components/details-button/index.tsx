@@ -7,7 +7,6 @@ import Animated, {
   LinearTransition,
 } from "react-native-reanimated";
 
-import { useHaptics } from "@/hooks/use-haptics";
 import { useStyles } from "@/hooks/use-styles";
 
 import { androidRippleConfig } from "@/theme/android-ripple";
@@ -20,13 +19,11 @@ type Props = {
 
 export function DetailsButton({ onPress }: Props) {
   const styles = useStyles(getStyles);
-  const { performTapFeedback } = useHaptics();
   const { t } = useTranslation("translation", {
     keyPrefix: "home.details",
   });
 
   const handlePress = () => {
-    performTapFeedback();
     onPress();
   };
 

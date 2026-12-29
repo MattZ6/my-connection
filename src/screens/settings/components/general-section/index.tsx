@@ -4,20 +4,20 @@ import { useTranslation } from "react-i18next";
 import { SettingsRow } from "@/components/ui/settings-row";
 import { SettingsSection } from "@/components/ui/settings-section";
 import { Switch } from "@/components/ui/switch";
-import { useHaptics } from "@/hooks/use-haptics";
 import { usePreferences } from "@/hooks/use-preferences";
 import { useTheme } from "@/hooks/use-theme";
+import { HapticsService } from "@/services/device/haptics";
 
 export function GeneralSection() {
   const { t, i18n } = useTranslation("translation");
   const { theme } = useTheme();
   const { hapticsEnabled, toggleHaptics } = usePreferences();
-  const { performSelectFeedback } = useHaptics();
-
+  // Plays even while haptics are off, so turning them on is felt right away
+  // and turning them off gets one last tick.
   const handleToggleHaptics = useCallback(() => {
-    performSelectFeedback();
+    HapticsService.performToggleFeedback(!hapticsEnabled);
     toggleHaptics();
-  }, [performSelectFeedback, toggleHaptics]);
+  }, [hapticsEnabled, toggleHaptics]);
 
   const languageValue = t(
     `language.sections.language.fields.language.${i18n.language}.title`,
@@ -48,7 +48,6 @@ export function GeneralSection() {
         trailing="none"
         control={<Switch value={hapticsEnabled} />}
         onPress={handleToggleHaptics}
-        silent
       />
     </SettingsSection>
   );

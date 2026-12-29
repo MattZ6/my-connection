@@ -9,7 +9,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { StyleSheet } from "react-native";
 
 import { SheetDragHandle } from "@/components/ui/sheet-drag-handle";
-import { useHaptics } from "@/hooks/use-haptics";
 import { useTheme } from "@/hooks/use-theme";
 
 import type { ConnectionDetails } from "../../utils/connection-details";
@@ -34,7 +33,6 @@ export function ConnectionDetailsSheet({
 }: Props) {
   const sheetRef = useRef<ModalBottomSheetRef>(null);
   const { resolvedTheme, colors } = useTheme();
-  const { performTapFeedback } = useHaptics();
   // Only the kind is kept, so the info sheet follows the live reading (and
   // closes when the row goes away, such as on a network without it).
   const [infoKind, setInfoKind] = useState<DetailInfoTopic["kind"] | null>(
@@ -60,7 +58,6 @@ export function ConnectionDetailsSheet({
     : null;
 
   const handleOpenInfo = (topic: DetailInfoTopic) => {
-    performTapFeedback();
     setInfoKind(topic.kind);
   };
 

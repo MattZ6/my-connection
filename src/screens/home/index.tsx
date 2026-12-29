@@ -18,6 +18,7 @@ import { InternetStatus } from "./components/internet-status";
 import { NetworkNameSheet } from "./components/network-name-sheet";
 import { SimulationControls } from "./components/simulation-controls";
 import { ToolbarActions } from "./components/toolbar-actions";
+import { useConnectionHaptics } from "./hooks/use-connection-haptics";
 import { useConnectionHint } from "./hooks/use-connection-hint";
 import { useNetworkNameRequest } from "./hooks/use-network-name-request";
 import { useQuickActions } from "./hooks/use-quick-actions";
@@ -31,6 +32,7 @@ export function HomeScreen() {
 
   const { netInfo, wifiDetails } = useNetworkUpdates();
   const { hint, dismiss } = useConnectionHint(netInfo, wifiDetails);
+  useConnectionHaptics(netInfo);
   const networkName = useNetworkNameRequest();
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [isDetailsPending, setIsDetailsPending] = useState(false);

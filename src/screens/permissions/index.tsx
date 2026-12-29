@@ -1,9 +1,11 @@
 import { Stack } from "expo-router";
 import { SymbolView } from "expo-symbols";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useHaptics } from "@/hooks/use-haptics";
 import { useLocation } from "@/hooks/use-location";
 import { useStyles } from "@/hooks/use-styles";
 import { useTheme } from "@/hooks/use-theme";
@@ -45,6 +47,19 @@ export function PermissionsScreen() {
   const doneSteps = [permissionState, precisionState, servicesState].filter(
     (state) => state === "done",
   ).length;
+
+  // A step only gets done here after the user acts on it (the permission
+  // prompt or the system settings), so each new one is worth a confirm.
+  const { notifySuccess } = useHaptics();
+  const previousDoneStepsRef = useRef(doneSteps);
+
+  useEffect(() => {
+    if (doneSteps > previousDoneStepsRef.current) {
+      notifySuccess();
+    }
+
+    previousDoneStepsRef.current = doneSteps;
+  }, [doneSteps, notifySuccess]);
 
   return (
     <>

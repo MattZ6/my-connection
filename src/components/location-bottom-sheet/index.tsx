@@ -20,7 +20,6 @@ import {
 import type { Ref } from "react";
 import type { ImageSourcePropType } from "react-native";
 import { SheetDragHandle } from "@/components/ui/sheet-drag-handle";
-import { useHaptics } from "@/hooks/use-haptics";
 import { useTheme } from "@/hooks/use-theme";
 
 type Props = {
@@ -50,17 +49,10 @@ export function LocationBottomSheet({
   footnote,
 }: Props) {
   const { colors, fontSizes, fontFamily, radii } = useTheme();
-  const { performTapFeedback } = useHaptics();
 
   if (!isOpen) {
     return null;
   }
-
-  // Only the button gives feedback; a swipe or a tap outside closes silently.
-  const handleDismiss = () => {
-    performTapFeedback();
-    onCloseRequest();
-  };
 
   return (
     <ModalBottomSheet
@@ -158,7 +150,7 @@ export function LocationBottomSheet({
                 modifiers={[fillMaxWidth()]}
                 contentPadding={{ bottom: 16, top: 16 }}
                 colors={{ contentColor: colors.content.base }}
-                onClick={handleDismiss}
+                onClick={onCloseRequest}
               >
                 <Text
                   style={{

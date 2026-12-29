@@ -71,10 +71,14 @@ export function NetworkSimulationScreen() {
 
   const handleSelect = useCallback(
     (scenario: SimulationScenario | null) => {
+      if (scenario === simulation) {
+        return;
+      }
+
       performSelectFeedback();
       changeSimulation(scenario);
     },
-    [changeSimulation, performSelectFeedback],
+    [simulation, changeSimulation, performSelectFeedback],
   );
 
   const renderItem = useCallback(

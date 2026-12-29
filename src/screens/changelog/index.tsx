@@ -11,7 +11,6 @@ import {
   SettingsSectionItem,
 } from "@/components/ui/settings-section";
 
-import { useHaptics } from "@/hooks/use-haptics";
 import { useLastVersionViewed } from "@/hooks/use-last-version-viewed";
 import { useStyles } from "@/hooks/use-styles";
 import { useTheme } from "@/hooks/use-theme";
@@ -34,7 +33,6 @@ export function ChangelogScreen() {
   const { colors, fontFamily } = useTheme();
   const insets = useSafeAreaInsets();
   const styles = useStyles((s) => getStyles(s, insets));
-  const { performTapFeedback } = useHaptics();
   const router = useRouter();
   const { t, i18n } = useTranslation("translation", { keyPrefix: "changelog" });
   const { hasNews } = useLastVersionViewed();
@@ -66,10 +64,9 @@ export function ChangelogScreen() {
 
   const handleOpenVersion = useCallback(
     (version: string) => {
-      performTapFeedback();
       router.push(`/settings/changelog/${version}`);
     },
-    [performTapFeedback, router.push],
+    [router.push],
   );
 
   const renderItem = useCallback(

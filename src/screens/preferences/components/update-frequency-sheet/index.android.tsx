@@ -51,12 +51,15 @@ export function UpdateFrequencySheet({
 
   const handleSelect = useCallback(
     async (option: Frequency) => {
-      performSelectFeedback();
+      if (option !== value) {
+        performSelectFeedback();
+      }
+
       onSelect(option);
       await sheetRef.current?.hide();
       onClose();
     },
-    [onClose, onSelect, performSelectFeedback],
+    [value, onClose, onSelect, performSelectFeedback],
   );
 
   if (!isOpen) {

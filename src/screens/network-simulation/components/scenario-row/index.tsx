@@ -29,7 +29,6 @@ export function ScenarioRow({ scenario, isSelected, onSelect }: Props) {
       }
       selected={isSelected}
       onPress={() => onSelect(scenario)}
-      silent
     />
   );
 }

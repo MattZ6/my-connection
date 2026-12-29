@@ -10,7 +10,7 @@ import { useTheme } from "@/hooks/use-theme";
 
 /** Material You dynamic colors, only where Android supports them. */
 export function ColorsSection() {
-  const { performSelectFeedback } = useHaptics();
+  const { performToggleFeedback } = useHaptics();
   const { t } = useTranslation("translation", {
     keyPrefix: "appearance.sections.android_dynamic_colors",
   });
@@ -22,9 +22,13 @@ export function ColorsSection() {
   } = useTheme();
 
   const handleToggle = useCallback(() => {
-    performSelectFeedback();
+    performToggleFeedback(!isUsingAndroidDynamicColors);
     toggleAndroidDynamicColors();
-  }, [toggleAndroidDynamicColors, performSelectFeedback]);
+  }, [
+    isUsingAndroidDynamicColors,
+    toggleAndroidDynamicColors,
+    performToggleFeedback,
+  ]);
 
   if (!isAndroidDynamicColorsAvailable) {
     return null;
@@ -49,7 +53,6 @@ export function ColorsSection() {
         }
         onPress={handleToggle}
         disabled={!enabled}
-        silent
       />
     </SettingsSection>
   );

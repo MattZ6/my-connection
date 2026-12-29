@@ -1,5 +1,5 @@
 import { type AndroidSymbol, type SFSymbol, SymbolView } from "expo-symbols";
-import { type ReactNode, useCallback } from "react";
+import type { ReactNode } from "react";
 import {
   type ColorValue,
   type GestureResponderEvent,
@@ -8,7 +8,6 @@ import {
   View,
 } from "react-native";
 
-import { useHaptics } from "@/hooks/use-haptics";
 import { useStyles } from "@/hooks/use-styles";
 
 import { androidRippleConfig } from "@/theme/android-ripple";
@@ -38,8 +37,6 @@ type Props = {
   trailing?: Trailing;
   accessibilityHint?: string;
   onPress?: ((event: GestureResponderEvent) => void) | null | undefined;
-  /** Skips the default tap feedback, for rows that give their own. */
-  silent?: boolean;
   /** Renders a plain row that only shows information (no press). */
   readOnly?: boolean;
   /** Dims the row and ignores presses. */
@@ -60,25 +57,11 @@ export function SettingsRow({
   trailing = "chevron",
   accessibilityHint,
   onPress,
-  silent,
   readOnly,
   disabled,
   selected,
 }: Props) {
   const styles = useStyles(getStyles);
-  const { performTapFeedback } = useHaptics();
-
-  const handlePress = useCallback(
-    (event: GestureResponderEvent) => {
-      if (!silent) {
-        performTapFeedback();
-      }
-
-      onPress?.(event);
-    },
-    [onPress, performTapFeedback, silent],
-  );
-
   const content = (
     <>
       {renderIcon ? (
@@ -141,7 +124,7 @@ export function SettingsRow({
 
   return (
     <Pressable
-      onPress={handlePress}
+      onPress={onPress ?? undefined}
       disabled={disabled}
       android_disableSound
       android_ripple={androidRippleConfig}

@@ -10,7 +10,6 @@ import { Stack, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import { useHaptics } from "@/hooks/use-haptics";
 import { useLastVersionViewed } from "@/hooks/use-last-version-viewed";
 import { useStyles } from "@/hooks/use-styles";
 import { useTheme } from "@/hooks/use-theme";
@@ -21,12 +20,10 @@ export function ToolbarActions() {
   const styles = useStyles(getStyles);
   const { colors, resolvedTheme } = useTheme();
   const { t } = useTranslation("translation", { keyPrefix: "home.toolbar" });
-  const { performTapFeedback } = useHaptics();
   const { hasNews } = useLastVersionViewed();
   const router = useRouter();
 
   const handleNavigate = () => {
-    performTapFeedback();
     router.navigate("/settings");
   };
 
