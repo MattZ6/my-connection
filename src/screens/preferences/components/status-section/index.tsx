@@ -13,7 +13,7 @@ import { useHaptics } from "@/hooks/use-haptics";
 import { useNetworkUpdates } from "@/hooks/use-network-updates";
 import { useStyles } from "@/hooks/use-styles";
 
-import { androidRippleConfig } from "@/theme/android-ripple";
+import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
 
 import { useElapsedSeconds } from "./hooks/use-elapsed-seconds";
 import { getStyles } from "./styles";
@@ -45,6 +45,7 @@ export function StatusSection() {
           disabled={isRefreshing}
           android_disableSound
           android_ripple={androidRippleConfig}
+          unstable_pressDelay={scrollPressDelay}
           accessibilityRole="button"
           accessibilityState={{ busy: isRefreshing }}
           style={styles.refreshButton}

@@ -9,7 +9,7 @@ import { useHaptics } from "@/hooks/use-haptics";
 import { useNetworkUpdates } from "@/hooks/use-network-updates";
 import { useStyles } from "@/hooks/use-styles";
 
-import { androidRippleConfig } from "@/theme/android-ripple";
+import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
 
 import { isTestingBuild } from "@/utils/environment";
 
@@ -53,6 +53,7 @@ export function SimulationControls() {
           style={styles.arrow}
           android_disableSound
           android_ripple={androidRippleConfig}
+          unstable_pressDelay={scrollPressDelay}
           onPress={() => handleStep(-1)}
           accessibilityRole="button"
           accessibilityLabel={t("home.simulation.previous")}
@@ -70,6 +71,7 @@ export function SimulationControls() {
           style={styles.label}
           android_disableSound
           android_ripple={androidRippleConfig}
+          unstable_pressDelay={scrollPressDelay}
           onPress={handleOpenList}
           accessibilityRole="button"
         >
@@ -87,6 +89,7 @@ export function SimulationControls() {
           style={styles.arrow}
           android_disableSound
           android_ripple={androidRippleConfig}
+          unstable_pressDelay={scrollPressDelay}
           onPress={() => handleStep(1)}
           accessibilityRole="button"
           accessibilityLabel={t("home.simulation.next")}

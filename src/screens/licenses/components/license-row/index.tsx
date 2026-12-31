@@ -8,7 +8,7 @@ import {
 
 import { useStyles } from "@/hooks/use-styles";
 
-import { androidRippleConfig } from "@/theme/android-ripple";
+import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
 
 import { getStyles } from "./styles";
 
@@ -35,6 +35,7 @@ export function LicenseRow({ name, version, licenses, onPress }: Props) {
     <Pressable
       android_disableSound
       android_ripple={androidRippleConfig}
+      unstable_pressDelay={scrollPressDelay}
       accessibilityRole="link"
       accessibilityLabel={`${name}, ${details}`}
       onPress={onPress ?? undefined}

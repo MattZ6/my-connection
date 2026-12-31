@@ -10,7 +10,7 @@ import {
 
 import { useStyles } from "@/hooks/use-styles";
 
-import { androidRippleConfig } from "@/theme/android-ripple";
+import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
 
 import { getStyles } from "./styles";
 
@@ -128,6 +128,7 @@ export function SettingsRow({
       disabled={disabled}
       android_disableSound
       android_ripple={androidRippleConfig}
+      unstable_pressDelay={scrollPressDelay}
       accessibilityRole={trailing === "external" ? "link" : "button"}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: !!disabled, selected }}

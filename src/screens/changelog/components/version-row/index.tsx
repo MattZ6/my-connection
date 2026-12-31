@@ -3,7 +3,7 @@ import { Pressable, Text } from "react-native";
 
 import { useStyles } from "@/hooks/use-styles";
 
-import { androidRippleConfig } from "@/theme/android-ripple";
+import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
 
 import { getStyles } from "./styles";
 
@@ -20,6 +20,7 @@ export function VersionRow({ version, title, onPress }: Props) {
     <Pressable
       android_disableSound
       android_ripple={androidRippleConfig}
+      unstable_pressDelay={scrollPressDelay}
       accessibilityRole="button"
       accessibilityLabel={`${version}, ${title}`}
       onPress={onPress}

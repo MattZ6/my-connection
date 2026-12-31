@@ -7,7 +7,7 @@ import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 import { useStyles } from "@/hooks/use-styles";
 import { useTheme } from "@/hooks/use-theme";
 
-import { androidRippleConfig } from "@/theme/android-ripple";
+import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
 
 import { useCopyToClipboard } from "../../../../hooks/use-copy-to-clipboard";
 import type {
@@ -61,6 +61,7 @@ export function DetailsContent({ details, onAllowAccess }: Props) {
                     disabled={!copyValue}
                     onPress={() => copyValue && copy(row.label, copyValue)}
                     android_ripple={androidRippleConfig}
+                    unstable_pressDelay={scrollPressDelay}
                     style={[
                       styles.row,
                       index < group.rows.length - 1 && styles.rowDivider,
@@ -208,6 +209,7 @@ function HiddenNetworkNote({ onAllowAccess }: { onAllowAccess: () => void }) {
           <Pressable
             style={styles.allowButton}
             android_ripple={androidRippleConfig}
+            unstable_pressDelay={scrollPressDelay}
             onPress={onAllowAccess}
             accessibilityRole="button"
           >
