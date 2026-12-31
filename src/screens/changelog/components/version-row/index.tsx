@@ -1,9 +1,10 @@
 import { SymbolView } from "expo-symbols";
 import { Pressable, Text } from "react-native";
 
+import { useAndroidRipple } from "@/hooks/use-android-ripple";
 import { useStyles } from "@/hooks/use-styles";
 
-import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
+import { scrollPressDelay } from "@/theme/android-ripple";
 
 import { getStyles } from "./styles";
 
@@ -15,11 +16,12 @@ type Props = {
 
 export function VersionRow({ version, title, onPress }: Props) {
   const styles = useStyles(getStyles);
+  const ripple = useAndroidRipple();
 
   return (
     <Pressable
       android_disableSound
-      android_ripple={androidRippleConfig}
+      android_ripple={ripple}
       unstable_pressDelay={scrollPressDelay}
       accessibilityRole="button"
       accessibilityLabel={`${version}, ${title}`}

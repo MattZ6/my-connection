@@ -4,12 +4,12 @@ import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 
 import { getAdjacentScenario } from "@/contexts/network-updates/simulation";
-
+import { useAndroidRipple } from "@/hooks/use-android-ripple";
 import { useHaptics } from "@/hooks/use-haptics";
 import { useNetworkUpdates } from "@/hooks/use-network-updates";
 import { useStyles } from "@/hooks/use-styles";
 
-import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
+import { scrollPressDelay } from "@/theme/android-ripple";
 
 import { isTestingBuild } from "@/utils/environment";
 
@@ -22,6 +22,7 @@ import { getStyles } from "./styles";
  */
 export function SimulationControls() {
   const styles = useStyles(getStyles);
+  const ripple = useAndroidRipple();
   const router = useRouter();
   const { performSelectFeedback } = useHaptics();
   const { simulation, changeSimulation } = useNetworkUpdates();
@@ -52,7 +53,7 @@ export function SimulationControls() {
         <Pressable
           style={styles.arrow}
           android_disableSound
-          android_ripple={androidRippleConfig}
+          android_ripple={ripple}
           unstable_pressDelay={scrollPressDelay}
           onPress={() => handleStep(-1)}
           accessibilityRole="button"
@@ -70,7 +71,7 @@ export function SimulationControls() {
         <Pressable
           style={styles.label}
           android_disableSound
-          android_ripple={androidRippleConfig}
+          android_ripple={ripple}
           unstable_pressDelay={scrollPressDelay}
           onPress={handleOpenList}
           accessibilityRole="button"
@@ -88,7 +89,7 @@ export function SimulationControls() {
         <Pressable
           style={styles.arrow}
           android_disableSound
-          android_ripple={androidRippleConfig}
+          android_ripple={ripple}
           unstable_pressDelay={scrollPressDelay}
           onPress={() => handleStep(1)}
           accessibilityRole="button"

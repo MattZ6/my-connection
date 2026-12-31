@@ -11,9 +11,8 @@ import Animated, {
   LinearTransition,
 } from "react-native-reanimated";
 
+import { useAndroidRipple } from "@/hooks/use-android-ripple";
 import { useStyles } from "@/hooks/use-styles";
-
-import { androidRippleConfig } from "@/theme/android-ripple";
 
 import { ConnectionTypeIcon } from "./components/connection-type-icon";
 
@@ -36,6 +35,7 @@ type Subtitle =
 
 export function ConnectionTypeHeader({ netInfo, onShowNetworkName }: Props) {
   const styles = useStyles(getStyles);
+  const ripple = useAndroidRipple();
   const { t } = useTranslation("translation", {
     keyPrefix: "home.header",
   });
@@ -88,7 +88,7 @@ export function ConnectionTypeHeader({ netInfo, onShowNetworkName }: Props) {
           >
             <Pressable
               style={styles.chip}
-              android_ripple={androidRippleConfig}
+              android_ripple={ripple}
               onPress={onShowNetworkName}
               accessibilityRole="button"
             >

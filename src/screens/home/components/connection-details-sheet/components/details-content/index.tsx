@@ -4,10 +4,11 @@ import { useTranslation } from "react-i18next";
 import { type ColorValue, Pressable, Text, View } from "react-native";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 
+import { useAndroidRipple } from "@/hooks/use-android-ripple";
 import { useStyles } from "@/hooks/use-styles";
 import { useTheme } from "@/hooks/use-theme";
 
-import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
+import { scrollPressDelay } from "@/theme/android-ripple";
 
 import { useCopyToClipboard } from "../../../../hooks/use-copy-to-clipboard";
 import type {
@@ -29,6 +30,7 @@ type Props = {
 
 export function DetailsContent({ details, onAllowAccess }: Props) {
   const styles = useStyles(getStyles);
+  const ripple = useAndroidRipple();
   const { t } = useTranslation("translation", {
     keyPrefix: "home.details",
   });
@@ -60,7 +62,7 @@ export function DetailsContent({ details, onAllowAccess }: Props) {
                     // its "Copied" feedback.
                     disabled={!copyValue}
                     onPress={() => copyValue && copy(row.label, copyValue)}
-                    android_ripple={androidRippleConfig}
+                    android_ripple={ripple}
                     unstable_pressDelay={scrollPressDelay}
                     style={[
                       styles.row,
@@ -192,6 +194,7 @@ function IconValue({ icon, iconColor, label, labelColor }: IconValueProps) {
 function HiddenNetworkNote({ onAllowAccess }: { onAllowAccess: () => void }) {
   const theme = useTheme();
   const styles = useStyles(getStyles);
+  const inverseRipple = useAndroidRipple("inverse");
   const { t } = useTranslation("translation", {
     keyPrefix: "home.details.notes",
   });
@@ -208,7 +211,7 @@ function HiddenNetworkNote({ onAllowAccess }: { onAllowAccess: () => void }) {
         <View style={styles.allowContainer}>
           <Pressable
             style={styles.allowButton}
-            android_ripple={androidRippleConfig}
+            android_ripple={inverseRipple}
             unstable_pressDelay={scrollPressDelay}
             onPress={onAllowAccess}
             accessibilityRole="button"

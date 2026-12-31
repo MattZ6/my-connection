@@ -6,9 +6,10 @@ import {
   View,
 } from "react-native";
 
+import { useAndroidRipple } from "@/hooks/use-android-ripple";
 import { useStyles } from "@/hooks/use-styles";
 
-import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
+import { scrollPressDelay } from "@/theme/android-ripple";
 
 import { getStyles } from "./styles";
 
@@ -26,6 +27,7 @@ type Props = {
 
 export function LicenseRow({ name, version, licenses, onPress }: Props) {
   const styles = useStyles(getStyles);
+  const ripple = useAndroidRipple();
 
   const details = [version, formatLicenses(licenses)]
     .filter(Boolean)
@@ -34,7 +36,7 @@ export function LicenseRow({ name, version, licenses, onPress }: Props) {
   return (
     <Pressable
       android_disableSound
-      android_ripple={androidRippleConfig}
+      android_ripple={ripple}
       unstable_pressDelay={scrollPressDelay}
       accessibilityRole="link"
       accessibilityLabel={`${name}, ${details}`}

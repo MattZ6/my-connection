@@ -4,9 +4,8 @@ import { Pressable, Text, View } from "react-native";
 
 import { NewBadge } from "@/components/ui/new-badge";
 
+import { useAndroidRipple } from "@/hooks/use-android-ripple";
 import { useStyles } from "@/hooks/use-styles";
-
-import { androidRippleConfig } from "@/theme/android-ripple";
 
 import type { ChangelogVersion } from "../../types";
 import { getStyles } from "./styles";
@@ -25,6 +24,7 @@ export function LatestVersionCard({
   onPress,
 }: Props) {
   const styles = useStyles(getStyles);
+  const ripple = useAndroidRipple();
   const { t } = useTranslation("translation", {
     keyPrefix: "changelog.sections.latest_version",
   });
@@ -33,7 +33,7 @@ export function LatestVersionCard({
     <View style={styles.card}>
       <Pressable
         android_disableSound
-        android_ripple={androidRippleConfig}
+        android_ripple={ripple}
         accessibilityRole="button"
         accessibilityLabel={`${t("title")}, ${version}, ${title}`}
         onPress={onPress}

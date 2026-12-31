@@ -7,19 +7,20 @@ import Animated from "react-native-reanimated";
 
 import { SettingsRow } from "@/components/ui/settings-row";
 import { SettingsSection } from "@/components/ui/settings-section";
-
+import { useAndroidRipple } from "@/hooks/use-android-ripple";
 import { useAnimatedNetworkUpdates } from "@/hooks/use-animated-network-updates";
 import { useHaptics } from "@/hooks/use-haptics";
 import { useNetworkUpdates } from "@/hooks/use-network-updates";
 import { useStyles } from "@/hooks/use-styles";
 
-import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
+import { scrollPressDelay } from "@/theme/android-ripple";
 
 import { useElapsedSeconds } from "./hooks/use-elapsed-seconds";
 import { getStyles } from "./styles";
 
 export function StatusSection() {
   const styles = useStyles(getStyles);
+  const ripple = useAndroidRipple();
   const { t } = useTranslation("translation", {
     keyPrefix: "preferences.sections.status",
   });
@@ -44,7 +45,7 @@ export function StatusSection() {
           onPress={handleRefresh}
           disabled={isRefreshing}
           android_disableSound
-          android_ripple={androidRippleConfig}
+          android_ripple={ripple}
           unstable_pressDelay={scrollPressDelay}
           accessibilityRole="button"
           accessibilityState={{ busy: isRefreshing }}
