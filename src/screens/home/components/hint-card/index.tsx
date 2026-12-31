@@ -10,7 +10,7 @@ import Animated, {
 import { useStyles } from "@/hooks/use-styles";
 import { useTheme } from "@/hooks/use-theme";
 
-import { androidRippleConfig } from "@/theme/android-ripple";
+import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
 
 import { NetworkSettingsUtils } from "@/utils/network-settings";
 
@@ -87,6 +87,7 @@ export function HintCard({ hint, onDismiss, onLearnMore }: Props) {
                 <Pressable
                   style={styles.action}
                   android_ripple={androidRippleConfig}
+                  unstable_pressDelay={scrollPressDelay}
                   onPress={handleAction}
                   accessibilityRole="button"
                 >
@@ -102,6 +103,7 @@ export function HintCard({ hint, onDismiss, onLearnMore }: Props) {
                 <Pressable
                   style={styles.learnMore}
                   android_ripple={androidRippleConfig}
+                  unstable_pressDelay={scrollPressDelay}
                   onPress={onLearnMore}
                   accessibilityRole="button"
                 >
@@ -119,6 +121,7 @@ export function HintCard({ hint, onDismiss, onLearnMore }: Props) {
         <Pressable
           style={styles.dismiss}
           hitSlop={8}
+          unstable_pressDelay={scrollPressDelay}
           onPress={onDismiss}
           accessibilityRole="button"
           accessibilityLabel={t("dismiss")}

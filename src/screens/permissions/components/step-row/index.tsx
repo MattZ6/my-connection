@@ -3,7 +3,7 @@ import { Pressable, Text, View } from "react-native";
 
 import { useStyles } from "@/hooks/use-styles";
 
-import { androidRippleConfig } from "@/theme/android-ripple";
+import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
 
 import { getStyles } from "./styles";
 
@@ -67,6 +67,7 @@ export function StepRow({
           onPress={onAction}
           android_disableSound
           android_ripple={androidRippleConfig}
+          unstable_pressDelay={scrollPressDelay}
           accessibilityRole="button"
           style={styles.action}
         >
