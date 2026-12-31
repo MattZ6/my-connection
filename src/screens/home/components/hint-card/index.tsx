@@ -7,10 +7,11 @@ import Animated, {
   LinearTransition,
 } from "react-native-reanimated";
 
+import { useAndroidRipple } from "@/hooks/use-android-ripple";
 import { useStyles } from "@/hooks/use-styles";
 import { useTheme } from "@/hooks/use-theme";
 
-import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
+import { scrollPressDelay } from "@/theme/android-ripple";
 
 import { NetworkSettingsUtils } from "@/utils/network-settings";
 
@@ -46,6 +47,8 @@ const ACTION_HANDLERS: Record<HintAction, () => void> = {
 export function HintCard({ hint, onDismiss, onLearnMore }: Props) {
   const theme = useTheme();
   const styles = useStyles(getStyles);
+  const ripple = useAndroidRipple();
+  const inverseRipple = useAndroidRipple("inverse");
   const { t } = useTranslation("translation", {
     keyPrefix: "home.hints",
   });
@@ -86,7 +89,7 @@ export function HintCard({ hint, onDismiss, onLearnMore }: Props) {
               <View style={styles.actionContainer}>
                 <Pressable
                   style={styles.action}
-                  android_ripple={androidRippleConfig}
+                  android_ripple={inverseRipple}
                   unstable_pressDelay={scrollPressDelay}
                   onPress={handleAction}
                   accessibilityRole="button"
@@ -102,7 +105,7 @@ export function HintCard({ hint, onDismiss, onLearnMore }: Props) {
               <View style={styles.actionContainer}>
                 <Pressable
                   style={styles.learnMore}
-                  android_ripple={androidRippleConfig}
+                  android_ripple={ripple}
                   unstable_pressDelay={scrollPressDelay}
                   onPress={onLearnMore}
                   accessibilityRole="button"

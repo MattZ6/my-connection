@@ -8,9 +8,10 @@ import {
   View,
 } from "react-native";
 
+import { useAndroidRipple } from "@/hooks/use-android-ripple";
 import { useStyles } from "@/hooks/use-styles";
 
-import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
+import { scrollPressDelay } from "@/theme/android-ripple";
 
 import { getStyles } from "./styles";
 
@@ -62,6 +63,7 @@ export function SettingsRow({
   selected,
 }: Props) {
   const styles = useStyles(getStyles);
+  const ripple = useAndroidRipple();
   const content = (
     <>
       {renderIcon ? (
@@ -127,7 +129,7 @@ export function SettingsRow({
       onPress={onPress ?? undefined}
       disabled={disabled}
       android_disableSound
-      android_ripple={androidRippleConfig}
+      android_ripple={ripple}
       unstable_pressDelay={scrollPressDelay}
       accessibilityRole={trailing === "external" ? "link" : "button"}
       accessibilityHint={accessibilityHint}

@@ -7,9 +7,10 @@ import Animated, {
   LinearTransition,
 } from "react-native-reanimated";
 
+import { useAndroidRipple } from "@/hooks/use-android-ripple";
 import { useStyles } from "@/hooks/use-styles";
 
-import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
+import { scrollPressDelay } from "@/theme/android-ripple";
 
 import { getStyles } from "./styles";
 
@@ -19,6 +20,7 @@ type Props = {
 
 export function DetailsButton({ onPress }: Props) {
   const styles = useStyles(getStyles);
+  const ripple = useAndroidRipple();
   const { t } = useTranslation("translation", {
     keyPrefix: "home.details",
   });
@@ -38,7 +40,7 @@ export function DetailsButton({ onPress }: Props) {
     >
       <Pressable
         style={styles.button}
-        android_ripple={androidRippleConfig}
+        android_ripple={ripple}
         unstable_pressDelay={scrollPressDelay}
         onPress={handlePress}
         accessibilityRole="button"

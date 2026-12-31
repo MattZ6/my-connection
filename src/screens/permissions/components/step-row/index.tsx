@@ -1,9 +1,10 @@
 import { SymbolView } from "expo-symbols";
 import { Pressable, Text, View } from "react-native";
 
+import { useAndroidRipple } from "@/hooks/use-android-ripple";
 import { useStyles } from "@/hooks/use-styles";
 
-import { androidRippleConfig, scrollPressDelay } from "@/theme/android-ripple";
+import { scrollPressDelay } from "@/theme/android-ripple";
 
 import { getStyles } from "./styles";
 
@@ -27,6 +28,7 @@ export function StepRow({
   onAction,
 }: Props) {
   const styles = useStyles(getStyles);
+  const inverseRipple = useAndroidRipple("inverse");
   return (
     <View style={[styles.container, state === "locked" && styles.locked]}>
       {state === "done" ? (
@@ -66,7 +68,7 @@ export function StepRow({
         <Pressable
           onPress={onAction}
           android_disableSound
-          android_ripple={androidRippleConfig}
+          android_ripple={inverseRipple}
           unstable_pressDelay={scrollPressDelay}
           accessibilityRole="button"
           style={styles.action}
